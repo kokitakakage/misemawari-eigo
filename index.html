@@ -489,7 +489,34 @@ const ACCENT = [
  {t:"口ぐせ：Ei・oh・paa・Chale",d:"Ei! は驚き、文末の oh は強調、paa は「とても」（トウィ語）、Chale は「ねえ」。意味は軽いので、聞き取れなくても本題を逃さない。",ex:[["Ei! It's too much oh.","エイ！イッツ・トゥー・マッチ・オー"],["It's nice paa.","イッツ・ナイス・パー"]]}
 ];
 
-const REAL=null;
+/*REAL-START*/
+/* 本物のガーナ英語（2026-11-30 の WhatsApp 音声）。公開版にも入れる（鷹影さんが自分のスマホで使うだけ。2026-12-02 了承） */
+const REAL={src:"voice-1130.mp4",title:"動画で宣伝してくれる人の音声（11/30）",lead:"ガーナ人のクリエイターが、Kofi Rice を自分の動画で宣伝したいと話している音声です。文字は自動で起こしたもので、聞き違いがあるかもしれません（印の付いた行）。",
+segs:[
+ {s:2.2,e:14.5,en:"So, for the smallest thing I've done, it's just like part of the promotion I want to do for you guys.",jp:"で、ぼくがやったちょっとしたことは、君たちのためにやりたい宣伝の一部みたいなものなんだ。",note:"you guys＝君たち（親しい言い方の複数の you）",unsure:1},
+ {s:15.9,e:22.6,en:"You see, I've made my mind that I will do this thing for you guys, for you, you see.",jp:"いいかい、君たちのためにこれをやるって決めたんだ。",note:"I've made my mind＝決めた（標準は made up my mind。up が落ちている）。You see は「いいかい・ほら」の口ぐせ"},
+ {s:23.6,e:29.0,en:"So, all my videos, that's what I'm going to do.",jp:"だから、ぼくの動画は全部そうするつもり。"},
+ {s:29.4,e:44.0,en:"So, if I'm going to do any video, any video I'm going to do, if I do the video, either in the middle or the end of the video, I will do some advert for you guys.",jp:"動画を作るときは、途中か最後に、君たちの宣伝を入れるよ。",note:"advert＝広告（イギリス・ガーナ英語。アメリカでは ad）。言い直しながら話を進めるので、最後まで聞いてから意味を取る"},
+ {s:45.5,e:49.5,en:"But I don't know that you put it on Facebook, TikTok.",jp:"でも、君たちが Facebook や TikTok に載せてるかは知らないんだけど。",note:"I don't know that ~ は、次の文で I don't know if ~ に言い直している",unsure:1},
+ {s:51.6,e:55.7,en:"So, I don't know if you put it on Facebook, Instagram, Twitter, maybe.",jp:"Facebook や Instagram、Twitter とかに載せてるかどうか分からなくて。"},
+ {s:59.5,e:61.8,en:"After that, I will be tagging you guys.",jp:"そのあと、君たちをタグ付けしていくよ。",note:"will be ~ing＝これから続けて〜していく"},
+ {s:61.9,e:68.4,en:"So, the only thing is, if I do the video, I tag you guys, you repost it. That's the best thing.",jp:"大事なのは、ぼくが動画を出して君たちをタグ付けしたら、君たちがリポストすること。それが一番いい。",note:"the only thing is ~＝ひとつだけ言うと・大事なのは"},
+ {s:69.5,e:71.9,en:"Then, like, most of the people will get it.",jp:"そうすれば、ほとんどの人に届く。",note:"get it＝（情報を）見る・受け取る"},
+ {s:71.9,e:78.2,en:"I need to find time. I wanted to come there myself. I will come there myself.",jp:"時間を作らないと。自分でそっちに行きたかったんだ。自分で行くよ。"},
+ {s:79.2,e:80.0,en:"Maybe that is the matter.",jp:"たぶん、それが問題で。",unsure:1},
+ {s:80.8,e:85.8,en:"Before, if I vacate from here, I'm going to my hometown. I will find time and come there.",jp:"ここを出て地元に帰る前に、時間を作ってそっちへ行くよ。",note:"vacate＝（場所を）離れる。少し固い語が日常会話にも出てくる"},
+ {s:86.1,e:91.8,en:"Then, maybe I will come and buy something that I will do with you. Then, you'll see the stuff.",jp:"それで、たぶん行って何か買って、君たちと一緒に撮るよ。そうしたら分かるよ。",unsure:1},
+ {s:92.0,e:95.3,en:"But right now, that's what I wanted to do for now.",jp:"でも今のところは、それがやりたいこと。"},
+ {s:96.1,e:106.7,en:"So, any video that I'm going to do, that I will mention you guys inside, I'll put your price list down. I'll put it inside the video and stuff.",jp:"だから、君たちの名前を出す動画には、値段表を下に載せるよ。動画の中に入れたりとかね。",note:"and stuff＝〜とか（ぼかす言い方）。price list＝値段表"},
+ {s:108.0,e:110.7,en:"So, if anything, I will let you know.",jp:"何かあったら知らせるよ。",note:"I will let you know＝知らせるね。営業の最後にも使える"}
+],
+points:[
+ ["文の最初の So, ／ Then, ／ You see","話の区切りごとに入る。意味は軽いので、そのあとの本題を聞く"],
+ ["同じことを言い直す","any video I'm going to do, if I do the video… のように言い直しながら進む。最初の言い方で決めつけず、最後まで聞く"],
+ ["advert・vacate・hometown","イギリス寄りの語や少し固い語が会話に出る。ad＝advert、leave＝vacate"],
+ ["you guys","相手の店（Kofi Rice）全体を指す「君たち」。営業先でもよく聞く"]
+]};
+/*REAL-END*/
 if(REAL) REAL.segs.forEach((x,i)=>x.id="r"+i);
 
 VOCAB.forEach((v,i)=>v.id="v"+i);

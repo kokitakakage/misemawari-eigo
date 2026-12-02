@@ -1,6 +1,6 @@
 // 店まわり英語帳：一度開けば電波が無くても使えるようにする
-const CACHE = "misemawari-20261202024443";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "misemawari-20261202025128";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./voice-1130.mp4"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
