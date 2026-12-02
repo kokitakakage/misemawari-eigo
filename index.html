@@ -489,6 +489,9 @@ const ACCENT = [
  {t:"口ぐせ：Ei・oh・paa・Chale",d:"Ei! は驚き、文末の oh は強調、paa は「とても」（トウィ語）、Chale は「ねえ」。意味は軽いので、聞き取れなくても本題を逃さない。",ex:[["Ei! It's too much oh.","エイ！イッツ・トゥー・マッチ・オー"],["It's nice paa.","イッツ・ナイス・パー"]]}
 ];
 
+const REAL=null;
+if(REAL) REAL.segs.forEach((x,i)=>x.id="r"+i);
+
 VOCAB.forEach((v,i)=>v.id="v"+i);
 PHRASES.forEach((p,i)=>p.id="p"+i);
 NGOK.forEach((p,i)=>p.id="n"+i);
@@ -714,17 +717,53 @@ function render(){
 }
 
 /* ---------------- listening tab ---------------- */
-const L={set:"owner",sub:"after",rep:1,idx:0,playing:false,phase:"",hide:true,shown:{}};
+const L={set:REAL?"real":"owner",sub:"after",rep:1,idx:0,playing:false,phase:"",hide:true,shown:{},whole:false,cur:null};
 let playTimer=null;
-function listenList(){return L.set==="owner"?OWNER:L.set==="phrase"?PHRASES:NGOK.map(n=>({id:n.id,en:n.ok,jp:n.okjp}));}
-function stopPlay(){L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){}}
+function listenList(){return L.set==="real"&&REAL?REAL.segs:L.set==="owner"?OWNER:L.set==="phrase"?PHRASES:NGOK.map(n=>({id:n.id,en:n.ok,jp:n.okjp}));}
+
+/* 本物の音声：区間を切って鳴らす */
+let realAudio=null, segEnd=null, segCb=null;
+let audioReady=null;
+/* 音声を丸ごと読み込んでから鳴らす（どのサーバーでも途中から再生できるように） */
+function withAudio(fn){
+  const a=audioEl(); if(!a) return;
+  if(!audioReady){
+    audioReady=fetch(REAL.src).then(r=>{if(!r.ok) throw 0; return r.blob();}).then(b=>{a.src=URL.createObjectURL(b); return new Promise(res=>{a.addEventListener("loadedmetadata",()=>res(),{once:true}); a.load();});}).catch(()=>{audioReady=null; toast("音声を読み込めませんでした");throw 0;});
+    toast("音声を読み込んでいます…");
+  }
+  audioReady.then(()=>fn(a)).catch(()=>{});
+}
+function audioEl(){
+  if(!REAL) return null;
+  if(!realAudio){
+    realAudio=new Audio(); realAudio.preload="auto";
+    realAudio.addEventListener("timeupdate",()=>{ if(segEnd!==null&&realAudio.currentTime>=segEnd){ realAudio.pause(); segEnd=null; const cb=segCb; segCb=null; L.cur=null; if(cb) cb(); else render(); } });
+    realAudio.addEventListener("ended",()=>{ segEnd=null; L.whole=false; L.cur=null; const cb=segCb; segCb=null; if(cb) cb(); else render(); });
+    realAudio.addEventListener("error",()=>toast("音声を読み込めませんでした"));
+  }
+  return realAudio;
+}
+function playSeg(x,cb){
+  try{speechSynthesis.cancel();}catch(e){}
+  L.whole=false; L.cur=x.id;
+  withAudio(a=>{
+    if(L.cur!==x.id) return;
+    segCb=cb||null; segEnd=x.e+0.15;
+    a.playbackRate=S.slow?0.75:1;
+    a.currentTime=Math.max(0,x.s-0.1);
+    const p=a.play(); if(p&&p.catch) p.catch(()=>toast("再生できませんでした。もう一度押してください"));
+  });
+}
+function stopAudio(){ if(realAudio){realAudio.pause();} segEnd=null; segCb=null; L.whole=false; L.cur=null; }
+function stopPlay(){L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){} stopAudio();}
 function playStep(){
   clearTimeout(playTimer);
   const list=listenList(); if(L.idx>=list.length){stopPlay();L.idx=0;render();toast("最後まで聞きました");return;}
   const x=list[L.idx]; let left=L.rep;
-  const once=()=>{L.phase="listen";render();say(x.en,()=>{left--; if(!L.playing) return; if(left>0){playTimer=setTimeout(once,600);return;}
+  const speak=(t,cb)=> (L.set==="real"&&REAL) ? playSeg(x,cb) : say(t,cb);
+  const once=()=>{L.phase="listen";render();speak(x.en,()=>{left--; if(!L.playing) return; if(left>0){playTimer=setTimeout(once,600);return;}
     L.phase="repeat";render();
-    const words=x.en.split(" ").length; const pause=Math.max(1800,words*520)*(S.slow?1.35:1);
+    const words=x.en.split(" ").length; const pause=(L.set==="real"&&x.e? Math.max(1800,(x.e-x.s)*1000*0.9) : Math.max(1800,words*520))*(S.slow?1.35:1);
     playTimer=setTimeout(()=>{if(!L.playing) return; L.idx++; playStep();},pause);});};
   once();
 }
@@ -738,14 +777,29 @@ function voicePanel(){
   else if(!has("wa")) h+=`<p class="lead">この端末にはアフリカ英語の声がまだありません。<br>・Android：設定 →「音声出力（テキスト読み上げ）」→ Google 音声サービス → 音声データをインストール → 英語（ナイジェリア）を入れる<br>・PC：Microsoft Edge で開くと、ナイジェリアやケニアの声が出ます<br>・iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、南アフリカなどの声を足せます（ナイジェリアは無いことが多い）<br>入れたら、このページを開き直してください。</p>`;
   return h+`</section>`;
 }
+function realPanel(){
+  if(!REAL) return "";
+  if(!audioReady) setTimeout(()=>withAudio(()=>{}),0);
+  let h=`<section class="panel"><h2>本物のガーナ英語：${esc(REAL.title)}</h2><p class="lead">${esc(REAL.lead)}まず文字を見ずに通して聞き、次に1文ずつ聞いて、押して答え合わせ。「ゆっくり」にすると0.75倍で流れます。</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="rwhole">${L.whole?"止める":"通して聞く（1分50秒）"}</button><button class="btn" data-act="lhide" aria-pressed="${L.hide}">${L.hide?"文字を全部出す":"文字を隠す"}</button></div><div class="list">`;
+  REAL.segs.forEach((o,i)=>{
+    const open=!L.hide||L.shown[o.id]; const now=L.cur===o.id;
+    h+=`<div class="row" style="grid-template-columns:auto 1fr"><button class="icon" data-act="rseg" data-v="${i}" aria-label="この文を聞く" style="${now?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${SPK}</button><button class="reveal" data-act="lshow" data-v="${o.id}" aria-expanded="${!!open}"><span class="mono" style="color:var(--muted)">${Math.floor(o.s/60)}:${String(Math.floor(o.s%60)).padStart(2,"0")}${o.unsure?"　聞き違いかも":""}</span><span class="en ${open?"":"hide"}" style="font-weight:600">${esc(o.en)}</span>${open?`<span class="jp" style="font-size:13.5px;color:var(--muted)">${esc(o.jp)}</span>`:`<span style="font-size:12.5px;color:var(--muted)">聞いてから押すと文字が出る</span>`}</button>`;
+    if(open&&o.note) h+=`<div class="detail"><div class="note">${esc(o.note)}</div></div>`;
+    h+=`</div>`;
+  });
+  h+=`</div><div class="tip" style="border-top:0;padding-top:4px"><b>この人の話し方で気づくこと</b></div>`;
+  REAL.points.forEach(p=>h+=`<div class="tip"><b style="font-size:14px">${esc(p[0])}</b><p>${esc(p[1])}</p></div>`);
+  return h+`</section>`;
+}
 function renderListen(){
-  let h=voicePanel();
+  let h=realPanel()+voicePanel();
   // 聞き流し・シャドーイング
   const list=listenList(); if(L.idx>=list.length) L.idx=0; const x=list[L.idx];
   const showEn = L.sub==="always" || (L.sub==="after"&&L.phase==="repeat");
   const showJp = showEn && L.sub!=="never";
   h+=`<section class="panel"><h2>聞き流し・シャドーイング</h2><p class="lead">英語が流れたあと、少し間があきます。その間に同じように声に出してまねします。字幕は「あとで出す」から始めて、慣れたら「出さない」に。</p>
-  <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="聞く物"><button data-act="lset" data-v="owner" aria-pressed="${L.set==="owner"}">相手のセリフ</button><button data-act="lset" data-v="phrase" aria-pressed="${L.set==="phrase"}">自分のフレーズ</button><button data-act="lset" data-v="ok" aria-pressed="${L.set==="ok"}">言いすぎOK文</button></div></div>
+  <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="聞く物" style="flex-wrap:wrap">${REAL?`<button data-act="lset" data-v="real" aria-pressed="${L.set==="real"}">本物の音声</button>`:""}<button data-act="lset" data-v="owner" aria-pressed="${L.set==="owner"}">相手のセリフ</button><button data-act="lset" data-v="phrase" aria-pressed="${L.set==="phrase"}">自分のフレーズ</button><button data-act="lset" data-v="ok" aria-pressed="${L.set==="ok"}">言いすぎOK文</button></div></div>
   <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="字幕"><button data-act="lsub" data-v="after" aria-pressed="${L.sub==="after"}">字幕あとで</button><button data-act="lsub" data-v="always" aria-pressed="${L.sub==="always"}">ずっと</button><button data-act="lsub" data-v="never" aria-pressed="${L.sub==="never"}">出さない</button></div><div class="seg" role="group" aria-label="回数"><button data-act="lrep" data-v="1" aria-pressed="${L.rep===1}">1回</button><button data-act="lrep" data-v="2" aria-pressed="${L.rep===2}">2回ずつ</button></div></div>
   <div class="player"><div class="screen" aria-live="polite"><span class="mono state">${L.idx+1} / ${list.length}　${L.phase==="listen"?"聞いて…":L.phase==="repeat"?"まねして言う":"止まっています"}</span>`;
   if(L.sub==="never") h+=`<div class="en ${L.playing?"veil":""}">${L.playing?"・・・":esc(x.en)}</div>${L.playing?"":`<div>${esc(x.jp)}</div>`}`;
@@ -813,7 +867,9 @@ document.addEventListener("click",e=>{
   if(a==="lprev"){L.idx=Math.max(0,L.idx-1); if(L.playing){playStep();return;}}
   if(a==="lnext"){L.idx=Math.min(listenList().length-1,L.idx+1); if(L.playing){playStep();return;}}
   if(a==="lhide"){L.hide=!L.hide; L.shown={};}
-  if(a==="lshow"){L.shown[v]=!L.shown[v]; if(L.shown[v]){const o=OWNER.find(x=>x.id===v); if(o) say(o.en);}}
+  if(a==="lshow"){L.shown[v]=!L.shown[v]; if(L.shown[v]&&v[0]==="o"){const o=OWNER.find(x=>x.id===v); if(o) say(o.en);}}
+  if(a==="rseg"){stopPlay(); playSeg(REAL.segs[+v]);}
+  if(a==="rwhole"){ if(L.whole){stopPlay();} else {stopPlay(); L.whole=true; withAudio(au=>{ if(!L.whole) return; au.playbackRate=S.slow?0.75:1; au.currentTime=0; const p=au.play(); if(p&&p.catch) p.catch(()=>{L.whole=false;toast("再生できませんでした");render();}); }); } }
   render();
 });
 render();
