@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f">
+<meta name="description" content="飲食店に店まわりアプリを売りに行くときの英語を、単語・フレーズ・文法・テストで覚える英語帳">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英語帳">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font-size:14px;font-family:system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</head>
+<body>
+<title>店まわり英語帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column like a phone in the hand. Header with a stamp-card progress meter, sticky tabs, then the deck. */
+:root{
+  --bg:#f3f5ef; --surface:#ffffff; --surface-2:#e9ede3;
+  --ink:#18221d; --muted:#5d6a62; --line:#d5dccf;
+  --accent:#0b6e4f; --accent-ink:#ffffff; --accent-soft:#d8ebe2;
+  --gold:#c98a12; --gold-soft:#f6e7c4;
+  --ng:#b8322a; --ng-soft:#f8dedb; --ok:#1d7a46; --ok-soft:#dbefe2;
+  --f-display:"Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  --f-en:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-jp:"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Consolas", monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111814; --surface:#18221d; --surface-2:#202c26;
+  --ink:#e8eee9; --muted:#9aa89f; --line:#2f3d35;
+  --accent:#3fbf8c; --accent-ink:#06140e; --accent-soft:#183a2d;
+  --gold:#e8b44a; --gold-soft:#3a2f17;
+  --ng:#ef7b70; --ng-soft:#3d1e1b; --ok:#5fd08f; --ok-soft:#173726;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#111814; --surface:#18221d; --surface-2:#202c26;
+  --ink:#e8eee9; --muted:#9aa89f; --line:#2f3d35;
+  --accent:#3fbf8c; --accent-ink:#06140e; --accent-soft:#183a2d;
+  --gold:#e8b44a; --gold-soft:#3a2f17;
+  --ng:#ef7b70; --ng-soft:#3d1e1b; --ok:#5fd08f; --ok-soft:#173726;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-jp);font-size:15px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 64px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.en{font-family:var(--f-en)}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* header */
+header.top{display:grid;gap:14px;padding-bottom:16px}
+.brand{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.brand h1{font-family:var(--f-jp);font-weight:700;font-size:26px;line-height:1.2;margin:0;text-wrap:balance}
+.brand .sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.speed{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.speed button{border:0;background:none;padding:6px 12px;font-size:12px}
+.speed button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.stampcard{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;flex-wrap:wrap}
+.stamps{display:grid;grid-template-columns:repeat(10, 22px);gap:6px}
+.stamp{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line)}
+.stamp.on{border:0;background:var(--gold);box-shadow:inset 0 0 0 3px var(--gold-soft)}
+.stampcard .count{font-size:13px;color:var(--muted)}
+.stampcard .count b{color:var(--ink);font-family:var(--f-en);font-variant-numeric:tabular-nums;font-size:16px}
+
+/* tabs */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding-block:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+nav.tabs button{border:0;background:none;padding:8px 0;border-radius:8px;font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+
+/* chips + toolbar */
+.toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:500}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--surface-2);font-weight:700}
+.hint{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+
+/* listening */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px;margin-bottom:14px}
+.panel h2{margin:0;font-size:16px;line-height:1.4}
+.panel .lead{margin:0;font-size:13px;color:var(--muted)}
+.voices{display:flex;flex-wrap:wrap;gap:6px}
+.voices .chip[disabled]{opacity:.4;cursor:default}
+.nowvoice{font-size:12.5px;color:var(--muted)}
+.nowvoice b{color:var(--ink);font-family:var(--f-en);font-weight:500}
+.player{display:grid;gap:10px}
+.screen{min-height:120px;background:var(--surface-2);border-radius:10px;padding:16px;display:grid;align-content:center;gap:6px;text-align:center}
+.screen .en{font-size:19px;font-weight:600;line-height:1.4}
+.screen .state{color:var(--muted)}
+.screen .veil{filter:blur(6px);user-select:none}
+.reveal{border:0;background:none;padding:0;text-align:left;display:grid;gap:2px;min-width:0}
+.reveal .en.hide{filter:blur(6px)}
+.tip{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.tip:first-of-type{border-top:0;padding-top:0}
+.tip b{font-size:14.5px}
+.tip p{margin:0;font-size:13.5px}
+.tip .ex{display:flex;gap:8px;align-items:center}
+.tip .ex .en{font-size:15px}
+.tip .ex .sound{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.blank{display:inline-block;min-width:4em;border-bottom:2px solid var(--accent);color:var(--accent)}
+
+/* list rows */
+.list{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;padding:10px 10px 10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row-main{border:0;background:none;text-align:left;padding:0;min-width:0;display:grid;gap:2px}
+.row-main .en{font-size:16px;font-weight:600;line-height:1.35}
+.row-main .jp{font-size:13.5px;color:var(--muted)}
+.row-main .they{font-size:12.5px;color:var(--muted)}
+.row-main .they i{font-family:var(--f-en);font-style:normal;color:var(--ink)}
+.detail{grid-column:1 / -1;background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:14px;display:grid;gap:6px}
+.detail .ex{display:flex;gap:8px;align-items:flex-start}
+.detail .ex > div{min-width:0}
+.detail .ex .en{font-size:15px}
+.detail .note{color:var(--muted);font-size:13px}
+.icon{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:30px;height:30px}
+.knowbtn{width:36px;height:36px;border-radius:50%;border:1.5px dashed var(--line);background:none;font-size:11px;color:var(--muted);display:grid;place-items:center;font-weight:700}
+.knowbtn[aria-pressed="true"]{border:0;background:var(--gold);color:#fff;transform:rotate(-12deg)}
+
+/* flashcard */
+.cardwrap{display:grid;gap:12px}
+.flash{min-height:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:grid;align-content:center;gap:12px;text-align:center;position:relative;border:0;width:100%;box-shadow:0 1px 0 var(--line), 0 0 0 1px var(--line)}
+.flash .tag{position:absolute;top:12px;left:14px;color:var(--muted)}
+.flash .pos{position:absolute;top:12px;right:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.flash .front{font-size:24px;font-weight:600;line-height:1.35;text-wrap:balance}
+.flash .front.jpface{font-family:var(--f-jp);font-size:21px}
+.flash .back{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
+.flash .back .main{font-size:17px;font-weight:500}
+.flash .back .sm{font-size:13.5px;color:var(--muted)}
+.flash .tap{color:var(--muted);font-size:12px}
+.cardctl{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* grammar */
+.gram{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;margin-bottom:12px}
+.gram h3{margin:0;font-size:16px;line-height:1.4}
+.gram .pattern{font-family:var(--f-mono);font-size:13px;background:var(--accent-soft);padding:6px 10px;border-radius:6px;justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.gram p{margin:0;font-size:14px}
+.gram .exs{display:grid;gap:8px}
+
+/* ng ok */
+.pair{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.pair .side{padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.pair .side > div{min-width:0;display:grid;gap:2px}
+.pair .lab{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;padding:2px 7px;border-radius:4px;flex:none;margin-top:3px}
+.pair .ngs{background:var(--ng-soft)}
+.pair .ngs .lab{background:var(--ng);color:#fff}
+.pair .ngs .en{text-decoration:line-through;text-decoration-color:var(--ng);text-decoration-thickness:1.5px}
+.pair .oks{background:var(--ok-soft)}
+.pair .oks .lab{background:var(--ok);color:#fff}
+.pair .en{font-size:15px;font-weight:500}
+.pair .jp{font-size:13px;color:var(--muted)}
+.pair .why{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* test */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.mode{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;text-align:left;display:grid;gap:4px}
+.mode b{font-size:15px}
+.mode span{font-size:12.5px;color:var(--muted)}
+.mode[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.poolrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.qbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.bar{height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.prompt{font-size:21px;font-weight:600;line-height:1.4;text-wrap:balance}
+.prompt.jpface{font-family:var(--f-jp);font-size:19px}
+.prompt-sub{font-size:13px;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;text-align:left;font-size:15px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--ng-soft);border-color:var(--ng)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.built{border-bottom:2px solid var(--line);padding-bottom:8px}
+.tile{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px;font-family:var(--f-en);font-size:15px}
+.tile.used{visibility:hidden}
+.feedback{border-radius:10px;padding:12px 14px;font-size:14px;display:grid;gap:4px}
+.feedback.good{background:var(--ok-soft)}
+.feedback.bad{background:var(--ng-soft)}
+.feedback .en{font-weight:600}
+.result{text-align:center;display:grid;gap:10px;justify-items:center}
+.result .big{font-family:var(--f-display);font-weight:800;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.missed{width:100%;text-align:left}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:20;max-width:calc(100% - 32px)}
+.foot{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div>
+        <h1>店まわり英語帳</h1>
+        <p class="sub">アクラの飲食店に、店まわりアプリ（外食SaaS）を売りに行くときの英語</p>
+      </div>
+      <div class="speed" role="group" aria-label="読み上げの速さ">
+        <button id="sp-normal" data-act="speed" data-v="0">ふつう</button>
+        <button id="sp-slow" data-act="speed" data-v="1">ゆっくり</button>
+      </div>
+    </div>
+    <div class="stampcard" id="stampcard"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-act="tab" data-v="vocab">単語</button>
+    <button role="tab" data-act="tab" data-v="phrase">フレーズ</button>
+    <button role="tab" data-act="tab" data-v="grammar">文法</button>
+    <button role="tab" data-act="tab" data-v="listen">聞く</button>
+    <button role="tab" data-act="tab" data-v="ngok">言いすぎ</button>
+    <button role="tab" data-act="tab" data-v="test">テスト</button>
+  </nav>
+
+  <main id="view"></main>
+
+  <p class="foot">まだ無い機能・予定の機能は、フレーズでも「ある」と言わない形にしてあります。アプリは毎週変わるので、言い方が古くなっていたらチームに確かめてください。覚えた印はこの端末のブラウザにだけ残ります。一度開けば電波が無くても使えます（ホーム画面に追加すると便利です）。</p>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const VOCAB_CATS = ["お店の現場","お金・数字","アプリの機能","営業・料金","集客・常連","ガーナの言葉"];
+const VOCAB = [
+ // お店の現場
+ {c:0,en:"clock in / clock out",jp:"出勤・退勤の打刻をする",ex:"Staff clock in on the shop phone.",exjp:"スタッフは店のスマホで出勤を打刻します。"},
+ {c:0,en:"shift",jp:"シフト（勤務の時間帯）",ex:"Who is on the morning shift today?",exjp:"今日の朝のシフトは誰ですか？"},
+ {c:0,en:"come in late",jp:"遅れて来る・遅刻する",ex:"Do your staff ever come in late?",exjp:"スタッフが遅れて来ることはありますか？"},
+ {c:0,en:"attendance",jp:"出勤（の記録）",ex:"How do you check attendance now?",exjp:"今、出勤はどう確認していますか？"},
+ {c:0,en:"stock / inventory",jp:"在庫",ex:"How do you keep track of your stock?",exjp:"在庫はどうやって把握していますか？",note:"店主との会話では stock の方がよく通じる。inventory は少し硬い"},
+ {c:0,en:"count the stock",jp:"在庫を数える",ex:"After closing, staff count the stock.",exjp:"閉店後にスタッフが在庫を数えます。"},
+ {c:0,en:"run out of ~",jp:"〜を切らす",ex:"Do you ever run out of chicken at lunchtime?",exjp:"お昼に鶏肉を切らすことはありますか？"},
+ {c:0,en:"out of stock",jp:"品切れ",ex:"When jollof is out of stock, customers go elsewhere.",exjp:"ジョロフが品切れだと、お客さんはよそへ行きます。"},
+ {c:0,en:"reorder level",jp:"発注点（アプリの🔴ライン）",ex:"Only items below the reorder level go on the shopping list.",exjp:"発注点を下回った物だけが買い物リストに出ます。",note:"お客さんには the red line（赤い線）と言ってもよい"},
+ {c:0,en:"shopping list",jp:"買い物リスト",ex:"The app makes the shopping list for you.",exjp:"アプリが買い物リストを作ります。"},
+ {c:0,en:"supplier",jp:"仕入れ先",ex:"Who is your main supplier for rice?",exjp:"お米の主な仕入れ先はどこですか？"},
+ {c:0,en:"throw away",jp:"捨てる",ex:"How much food do you throw away in a week?",exjp:"1週間でどのくらい食べ物を捨てていますか？"},
+ {c:0,en:"go bad / spoil",jp:"傷む・腐る",ex:"Tomatoes go bad quickly in this heat.",exjp:"この暑さだとトマトはすぐ傷みます。"},
+ {c:0,en:"waste",jp:"廃棄（捨てた物）",ex:"Staff can record waste in the app.",exjp:"スタッフはアプリに廃棄を記録できます。"},
+ {c:0,en:"portion",jp:"1人前の量・盛り",ex:"If every portion is a little bigger, the profit disappears.",exjp:"毎回少し多く盛ると、儲けが消えていきます。"},
+ {c:0,en:"recipe",jp:"レシピ（1皿に何をどれだけ使うか）",ex:"We need the recipe for each dish to work out the cost.",exjp:"原価を出すには、料理ごとのレシピが要ります。"},
+ {c:0,en:"ingredient",jp:"食材・材料",ex:"Which ingredient went up in price?",exjp:"どの食材が値上がりしましたか？"},
+ {c:0,en:"staff meal",jp:"まかない",ex:"Staff meals also come out of your stock.",exjp:"まかないも在庫から出ています。"},
+ {c:0,en:"takeaway",jp:"持ち帰り",ex:"Most of our customers buy takeaway.",exjp:"うちのお客さんはほとんど持ち帰りです。"},
+ {c:0,en:"shop phone",jp:"店の共用スマホ",ex:"You only need one shop phone or tablet.",exjp:"店のスマホかタブレットが1台あれば大丈夫です。"},
+ // お金・数字
+ {c:1,en:"sales",jp:"売上",ex:"Roughly how much are your daily sales?",exjp:"1日の売上はだいたいどのくらいですか？"},
+ {c:1,en:"average spend",jp:"客単価",ex:"In the example shop, the average spend is 50 cedis.",exjp:"例の店では、客単価は50セディです。"},
+ {c:1,en:"food cost",jp:"食材原価",ex:"The app shows the food cost of each dish.",exjp:"アプリは料理ごとの食材原価を出します。"},
+ {c:1,en:"food cost percentage",jp:"原価率",ex:"The food cost percentage went from 40 to 45 percent.",exjp:"原価率が40%から45%に上がりました。"},
+ {c:1,en:"profit",jp:"儲け・利益",ex:"Sales stay the same, but the profit goes down.",exjp:"売上は同じでも、儲けが減ります。"},
+ {c:1,en:"profit and loss (P&L)",jp:"損益（月の儲けの表）",ex:"You can see your monthly profit and loss.",exjp:"月の損益が見られます。"},
+ {c:1,en:"wages",jp:"給料（スタッフに払うお金）",ex:"You still pay wages for the time they were late.",exjp:"遅れた時間の分も給料を払っています。"},
+ {c:1,en:"minimum wage",jp:"最低賃金",ex:"The minimum wage this year is 21.77 cedis a day.",exjp:"今年の最低賃金は1日21.77セディです。"},
+ {c:1,en:"till",jp:"レジ（の現金）",ex:"Who looks after the till?",exjp:"レジは誰が見ていますか？"},
+ {c:1,en:"cash-up / close the till",jp:"レジ締め・レジを締める",ex:"Who does the cash-up at night?",exjp:"夜のレジ締めは誰がしますか？"},
+ {c:1,en:"starting cash",jp:"朝レジに入れるお釣り",ex:"Starting cash plus cash sales, minus paid out.",exjp:"朝のお釣り＋現金売上−レジから出した現金。"},
+ {c:1,en:"paid out",jp:"レジから出した現金（市場での買い物など）",ex:"If you buy tomatoes with till money, record it as paid out.",exjp:"レジのお金でトマトを買ったら、paid out として記録します。"},
+ {c:1,en:"expected cash",jp:"あるはずの現金",ex:"The app works out the expected cash.",exjp:"アプリが、あるはずの現金を計算します。"},
+ {c:1,en:"over / short",jp:"（レジが）多い／足りない",ex:"The till was 20 cedis short yesterday.",exjp:"昨日はレジが20セディ足りませんでした。"},
+ {c:1,en:"safe",jp:"金庫",ex:"After the cash-up, the money goes into the safe.",exjp:"レジ締めのあと、お金は金庫に入ります。"},
+ {c:1,en:"go missing",jp:"（お金・物が）なくなる",ex:"Has money ever gone missing from the till?",exjp:"レジのお金がなくなったことはありますか？",note:"steal（盗む）より角が立たない言い方"},
+ {c:1,en:"MoMo (mobile money)",jp:"モバイルマネー",ex:"Do most customers pay with cash or MoMo?",exjp:"お客さんは現金とMoMo、どちらが多いですか？"},
+ {c:1,en:"cedi / pesewa",jp:"セディ／ペセワ（1セディ＝100ペセワ）",ex:"Two cedis fifty pesewas.",exjp:"2セディ50ペセワ（GH₵2.50）"},
+ {c:1,en:"a month / per month",jp:"月に・1か月あたり",ex:"It's 150 cedis a month.",exjp:"月150セディです。"},
+ {c:1,en:"estimate",jp:"推計・見積もり",ex:"These numbers are an estimate for an example shop.",exjp:"この数字は例の店の推計です。"},
+ // アプリの機能
+ {c:2,en:"feature",jp:"機能",ex:"Which feature would help you the most?",exjp:"どの機能が一番助かりますか？"},
+ {c:2,en:"turn on / turn off",jp:"（機能を）ON にする／OFF にする",ex:"You only turn on the features you need.",exjp:"要る機能だけ ON にします。"},
+ {c:2,en:"set up / setup",jp:"設定する／初期設定",ex:"We do all the setup for you.",exjp:"初期設定は全部こちらでやります。",note:"動詞は set up（2語）、名詞は setup（1語）"},
+ {c:2,en:"keep track of ~",jp:"〜を把握し続ける・管理する",ex:"It helps you keep track of your cash.",exjp:"現金の管理がしやすくなります。"},
+ {c:2,en:"record",jp:"記録する／記録",ex:"Every sale is recorded one by one.",exjp:"売上は1件ずつ記録されます。",note:"動詞は re-CORD、名詞は REC-ord と強く読む所が変わる"},
+ {c:2,en:"notification",jp:"通知",ex:"You get a notification on your phone.",exjp:"スマホに通知が来ます。"},
+ {c:2,en:"offline",jp:"回線なしで・オフラインで",ex:"The POS keeps working offline.",exjp:"POS は回線が無くても動きます。"},
+ {c:2,en:"connection",jp:"（ネットの）回線・接続",ex:"It sends the data when the connection comes back.",exjp:"回線が戻ったらデータを送ります。"},
+ {c:2,en:"browser",jp:"ブラウザ",ex:"It runs in the browser, so there's nothing to install.",exjp:"ブラウザで動くので、インストールは要りません。"},
+ {c:2,en:"front camera",jp:"前のカメラ（自撮り側）",ex:"The front camera takes one photo.",exjp:"前のカメラが写真を1枚撮ります。"},
+ {c:2,en:"tap",jp:"（画面を）押す・タップする",ex:"Staff just tap their name.",exjp:"スタッフは名前を押すだけです。"},
+ {c:2,en:"at a glance",jp:"ひと目で",ex:"You can see today's sales at a glance.",exjp:"今日の売上がひと目で分かります。"},
+ {c:2,en:"from home",jp:"家から・家にいても",ex:"You can check everything from home.",exjp:"家にいても全部確認できます。"},
+ // 営業・料金
+ {c:3,en:"owner",jp:"オーナー・店主",ex:"Is the owner around?",exjp:"オーナーさんはいらっしゃいますか？"},
+ {c:3,en:"in charge (of ~)",jp:"（〜の）担当・責任者",ex:"Who is in charge of the shop today?",exjp:"今日のお店の責任者はどなたですか？"},
+ {c:3,en:"demo",jp:"デモ（実際に動かして見せること）",ex:"Can I show you a quick demo?",exjp:"少しデモをお見せしてもいいですか？"},
+ {c:3,en:"monthly fee",jp:"月額料金",ex:"The monthly fee is the same for every feature.",exjp:"月額料金は、どの機能を使っても同じです。"},
+ {c:3,en:"food stall",jp:"屋台",ex:"For a food stall, it's 50 cedis a month.",exjp:"屋台なら月50セディです。"},
+ {c:3,en:"discount",jp:"値引き",ex:"I can't decide on a discount myself.",exjp:"値引きは私の判断ではできません。"},
+ {c:3,en:"free of charge",jp:"無料で",ex:"We make your website free of charge.",exjp:"ホームページを無料で作ります。"},
+ {c:3,en:"concern",jp:"心配なこと・気がかり",ex:"What's your biggest concern about it?",exjp:"一番気になる点は何ですか？"},
+ {c:3,en:"headache",jp:"頭痛の種・困りごと",ex:"What's the biggest headache in running the shop?",exjp:"店を回していて一番困ることは何ですか？"},
+ {c:3,en:"get back to you",jp:"（あとで）折り返し連絡する",ex:"I'll check and get back to you today.",exjp:"確認して、今日中にご連絡します。"},
+ {c:3,en:"come back",jp:"出直す・また来る",ex:"When can I come back?",exjp:"いつ出直せばいいですか？"},
+ {c:3,en:"worth it",jp:"それだけの価値がある",ex:"Many owners ask if it's worth it.",exjp:"それだけの価値があるか、多くの店主が気にします。"},
+ // 集客・常連
+ {c:4,en:"regular (customer)",jp:"常連さん",ex:"Regulars come back again and again.",exjp:"常連さんは何度も来てくれます。"},
+ {c:4,en:"repeat customer",jp:"リピーター・また来るお客さん",ex:"How many of your customers are repeat customers?",exjp:"お客さんのうち、また来る人はどのくらいですか？"},
+ {c:4,en:"stamp card / loyalty card",jp:"スタンプカード",ex:"Their phone number works as a stamp card.",exjp:"電話番号がスタンプカードの代わりになります。"},
+ {c:4,en:"reward",jp:"ごほうび・特典",ex:"After ten visits, they get a reward.",exjp:"10回来るとごほうびがもらえます。"},
+ {c:4,en:"visit",jp:"来店（する）",ex:"Each visit gets one stamp.",exjp:"1回の来店でスタンプが1つ付きます。"},
+ {c:4,en:"send to everyone at once",jp:"一斉送信する",ex:"You can send an SMS to everyone at once.",exjp:"SMS を全員に一斉送信できます。",note:"SMS の一斉送信は今はまだ使えない。「言いすぎ」タブも見る"},
+ {c:4,en:"opt in / agree to receive",jp:"受け取りに同意する",ex:"Only customers who opt in get the SMS.",exjp:"受け取りに同意した人だけに SMS が届きます。"},
+ {c:4,en:"sign up",jp:"登録する",ex:"Customers scan the QR code to sign up.",exjp:"お客さんは QR を読んで登録します。"},
+ {c:4,en:"website",jp:"ホームページ（サイト全体）",ex:"We'll make a website for your shop.",exjp:"お店のホームページを作ります。",note:"英語の homepage はサイトの「トップページ」の意味。店のサイトは website と言う"},
+ {c:4,en:"business profile",jp:"Google の店の情報（ビジネスプロフィール）",ex:"We set up your Google business profile.",exjp:"Google の店の情報を作ります。"},
+ {c:4,en:"verification",jp:"本人確認",ex:"Google needs a verification step first.",exjp:"まず Google の本人確認が要ります。"},
+ {c:4,en:"feedback",jp:"お客さんの声・感想",ex:"Customers can leave feedback with the QR code.",exjp:"お客さんは QR から感想を送れます。"},
+ {c:4,en:"word of mouth",jp:"口コミ（人づて）",ex:"Most new customers come by word of mouth.",exjp:"新しいお客さんはほとんど口コミで来ます。"},
+ {c:4,en:"delivery",jp:"配達",ex:"The delivery site is still being built.",exjp:"配達のサイトはまだ作っているところです。"},
+ // ガーナの言葉
+ {c:5,en:"chop bar",jp:"地元の大衆食堂",ex:"Is this app good for a chop bar too?",exjp:"このアプリは大衆食堂にも合いますか？",note:"chop はガーナ英語で「食べる・食べ物」"},
+ {c:5,en:"lights off / dumsor",jp:"停電",ex:"What happens when there's lights off?",exjp:"停電したらどうなるの？",note:"dumsor はトウィ語で「消えたりついたり」。停電の話でよく出る"},
+ {c:5,en:"okada",jp:"バイクタクシー（配達にも使う）",ex:"The food is delivered by okada.",exjp:"料理は okada で届きます。"},
+ {c:5,en:"I'm coming",jp:"ちょっと待ってて（すぐ戻る）",ex:"\"Please wait, I'm coming.\"",exjp:"「ちょっと待ってて、すぐ戻るから」",note:"ガーナでは「今そっちへ行く」ではなく「少し席を外す」の意味で使われることが多い。聞き取り用"},
+ {c:5,en:"small small",jp:"少しずつ",ex:"We can start small small, one feature at a time.",exjp:"1つずつ、少しずつ始められます。"},
+ {c:5,en:"Madam / Boss",jp:"（呼びかけ）女性の店主へ／男性の店主へ",ex:"Good afternoon, Madam.",exjp:"こんにちは（女性の店主に）",note:"名前が分からない相手への丁寧な呼びかけとしてよく使われる"},
+ {c:5,en:"Please, ~",jp:"（文頭で）すみません、〜",ex:"Please, I'm looking for the owner.",exjp:"すみません、オーナーさんを探しています。",note:"ガーナ英語では文の最初に Please を置いて丁寧に切り出すことが多い"},
+ {c:5,en:"Maakye / Maaha / Maadwo",jp:"（トウィ語）おはよう／こんにちは／こんばんは",ex:"Maakye! We're from Japan Tech Ghana.",exjp:"おはようございます！Japan Tech Ghana から来ました。",note:"最初のひとことに入れると場がなごむ"},
+ {c:5,en:"Medaase",jp:"（トウィ語）ありがとう",ex:"Medaase, thank you for your time.",exjp:"ありがとうございます、お時間をいただいて。"}
+];
+
+const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング"];
+const PHRASES = [
+ // 入店
+ {s:0,en:"Good morning! Is the owner around?",jp:"おはようございます。オーナーさんはいらっしゃいますか？",note:"around は「近くにいる・今ここにいる」"},
+ {s:0,en:"Hi, I'm from Japan Tech Ghana.",jp:"こんにちは、Japan Tech Ghana から来ました。",note:"名前を言うなら Hi, I'm ＿＿ from Japan Tech Ghana."},
+ {s:0,en:"We also run a restaurant here in Accra, called Kofi Rice.",jp:"私たちもアクラで Kofi Rice という飲食店をやっています。",note:"「自分たちの店を回して分かったこと」が提案の根拠になる"},
+ {s:0,en:"Do you have five minutes?",jp:"5分だけお時間いただけますか？"},
+ {s:0,en:"Is now a good time, or should I come back later?",jp:"今大丈夫ですか？それとも後で出直しましょうか？"},
+ {s:0,en:"When is the best time to talk to the owner?",jp:"オーナーさんと話すなら、いつがいいですか？"},
+ {s:0,en:"I'll keep it short.",jp:"手短にします。"},
+ // ヒアリング
+ {s:1,en:"How do you keep track of attendance, stock and cash right now?",jp:"今、出勤・在庫・現金をどうやって管理していますか？",note:"お店の今のやり方が一番よく分かる質問"},
+ {s:1,en:"Who records it, when, and with what?",jp:"誰が・いつ・何で記録していますか？"},
+ {s:1,en:"Could you show me how you do it?",jp:"実際のやり方を見せてもらえますか？"},
+ {s:1,en:"How did your customers find this shop?",jp:"お客さんはどうやってこの店を知りましたか？",note:"聞いた答えはメモして、チームに共有する"},
+ {s:1,en:"Do you ever run out of anything during the day?",jp:"営業中に何かを切らすことはありますか？"},
+ {s:1,en:"How much food do you throw away in a week?",jp:"1週間でどのくらい食べ物を捨てていますか？"},
+ {s:1,en:"Who closes the till at night?",jp:"夜のレジ締めは誰がしていますか？"},
+ {s:1,en:"Has money ever gone missing from the till?",jp:"レジのお金がなくなったことはありますか？",note:"話が温まってから聞く"},
+ {s:1,en:"How many staff do you have?",jp:"スタッフは何人いますか？"},
+ {s:1,en:"Do your staff ever come in late?",jp:"スタッフが遅れて来ることはありますか？"},
+ {s:1,en:"Do most customers pay with cash or MoMo?",jp:"お客さんは現金とMoMo、どちらが多いですか？"},
+ {s:1,en:"Are you using a POS at the moment?",jp:"今、レジのアプリ（POS）は使っていますか？"},
+ {s:1,en:"What's the biggest headache in running the shop?",jp:"店を回していて一番困っていることは何ですか？"},
+ {s:1,en:"Do you have a website or a Google Maps listing?",jp:"ホームページや Google マップの掲載はありますか？"},
+ // 機能
+ {s:2,en:"Staff tap their name on the shop phone to clock in.",jp:"スタッフは店のスマホで自分の名前を押して出勤します。"},
+ {s:2,en:"The front camera takes a photo at the same time.",jp:"同時に前のカメラが写真を1枚撮ります。",note:"顔を自動で見分ける機能は無い。写真はオーナーが見て確かめる"},
+ {s:2,en:"If someone isn't in 15 minutes after their shift starts, you get a notification.",jp:"シフト開始から15分たっても来ていない人がいると、通知が来ます。"},
+ {s:2,en:"You can see who came in, and when, even from home.",jp:"家にいても、誰が何時に来たかが分かります。"},
+ {s:2,en:"After closing, staff count the stock.",jp:"閉店後に、スタッフが在庫を数えます。"},
+ {s:2,en:"Only items below the red line go on the shopping list.",jp:"🔴ラインを下回った物だけが買い物リストに出ます。"},
+ {s:2,en:"Staff can't clock out until they've counted the stock.",jp:"在庫を数えるまで、スタッフは退勤できません。"},
+ {s:2,en:"The POS keeps working even when the internet is down.",jp:"ネットが切れていても POS は使えます。",note:"打刻・レジ締め・経費は回線が要る"},
+ {s:2,en:"It takes cash, MoMo and card.",jp:"現金・MoMo・カードで払えます。"},
+ {s:2,en:"You can keep your current POS if you like.",jp:"今の POS をそのまま使ってもかまいません。"},
+ {s:2,en:"At closing, staff enter the cash they counted first.",jp:"閉店のレジ締めでは、スタッフが先に数えた額を入れます。"},
+ {s:2,en:"Then the app shows how much should be there.",jp:"そのあとで、アプリが「あるはずの額」を出します。",note:"先に答えを見せないので、数字を合わせにいけない"},
+ {s:2,en:"If the till is short, you'll see who closed it.",jp:"レジが足りない日は、誰が締めたかが分かります。"},
+ {s:2,en:"It shows the food cost of each dish.",jp:"料理ごとの原価が出ます。"},
+ {s:2,en:"It shows you where to look when your food cost goes up.",jp:"原価が上がったとき、どこを見ればいいかが分かります。"},
+ {s:2,en:"We'll make a website and a Google Maps profile for your shop.",jp:"お店のホームページと Google マップの情報を作ります。"},
+ {s:2,en:"The customer's phone number works as their stamp card.",jp:"お客さんの電話番号がスタンプカードの代わりになります。"},
+ {s:2,en:"After ten visits, they get one item free.",jp:"10回来ると、1品無料になります。",note:"何回で何をあげるかは店が決める"},
+ {s:2,en:"Customers scan the QR code at the counter to sign up.",jp:"お客さんはカウンターの QR を読んで登録します。"},
+ {s:2,en:"You only turn on the features you need.",jp:"要る機能だけ ON にして使えます。"},
+ // 料金・導入
+ {s:3,en:"It's 150 cedis a month per restaurant.",jp:"飲食店は1店で月150セディです。"},
+ {s:3,en:"For a food stall, it's 50 cedis a month, with the same features.",jp:"屋台なら月50セディで、機能は同じです。"},
+ {s:3,en:"The website and Google Maps profile are free if you join now.",jp:"今入っていただければ、ホームページと Google マップは無料です。"},
+ {s:3,en:"We do all the setup for you.",jp:"初期設定は全部こちらでやります。"},
+ {s:3,en:"Just tell us about your shop, and we'll set everything up.",jp:"お店のことを教えていただければ、あとはこちらで設定します。"},
+ {s:3,en:"One phone or tablet in the shop is enough. You don't need to buy a new one.",jp:"店にスマホかタブレットが1台あれば十分です。新しく買う必要はありません。"},
+ {s:3,en:"It runs in the browser, so there's nothing to install.",jp:"ブラウザで動くので、インストールは要りません。"},
+ {s:3,en:"These numbers are for an example shop, not yours.",jp:"この数字は例の店のもので、お宅の店の数字ではありません。"},
+ // 反論
+ {s:4,they:"It's too expensive.",en:"I understand. That's why you can start with just one feature.",jp:"（高いね）分かります。だから、まず1つの機能から始められます。"},
+ {s:4,they:"My staff aren't good with phones.",en:"They just tap their name. That's all.",jp:"（うちのスタッフはスマホが苦手で）名前を押すだけです。それだけです。"},
+ {s:4,they:"What happens when there's lights off?",en:"You can still sell. It sends the data when the connection comes back.",jp:"（停電したら？）それでも売れます。回線が戻ったらデータを送ります。",note:"打刻・レジ締め・経費は回線が要る、と聞かれたら正直に"},
+ {s:4,they:"We already use a notebook.",en:"That's fine. The app adds everything up for you, so you don't have to.",jp:"（ノートでやってるよ）大丈夫です。アプリが全部足し算するので、手で計算しなくてよくなります。"},
+ {s:4,they:"I'm busy right now.",en:"No problem. When can I come back?",jp:"（今忙しい）大丈夫です。いつ出直せばいいですか？"},
+ {s:4,they:"Can staff clock in from home?",en:"No. They clock in on the shop phone, so they have to be in the shop.",jp:"（家から打刻できちゃう？）できません。店のスマホで打刻するので、店にいないと押せません。"},
+ {s:4,they:"Can it send WhatsApp messages to all my customers?",en:"Not automatically. There's a button that opens each customer's chat.",jp:"（WhatsApp で全員に送れる？）自動ではできません。お客さんごとのトークを開くボタンがあります。"},
+ {s:4,they:"Let me think about it.",en:"Of course. Can I send you the details on WhatsApp?",jp:"（考えておくよ）もちろんです。詳しいことを WhatsApp で送ってもいいですか？"},
+ {s:4,they:"Is this too much for a small shop?",en:"You can start with one thing, like clock-in only.",jp:"（小さい店には多すぎない？）打刻だけ、のように1つから始められます。"},
+ // 持ち帰り
+ {s:5,en:"Good question. Let me check and send you the answer on WhatsApp today.",jp:"いい質問ですね。確認して、今日中に WhatsApp で答えを送ります。",note:"答えられない質問は、その場で作らずこれで持ち帰る"},
+ {s:5,en:"I'm not 100% sure. I'll check with my team and get back to you.",jp:"はっきりとは分かりません。チームに確認してご連絡します。"},
+ {s:5,en:"I can't decide on a discount myself. Let me ask my boss.",jp:"値引きは私の判断ではできません。上司に聞いてみます。"},
+ {s:5,en:"That's not available yet, but we're working on it.",jp:"それはまだ無いのですが、今作っているところです。"},
+ {s:5,en:"Can I write that down?",jp:"メモしてもいいですか？"},
+ // クロージング
+ {s:6,en:"Which feature would help you the most?",jp:"どの機能が一番助かりますか？"},
+ {s:6,en:"Would you like to start with just one feature?",jp:"まず1つの機能から始めてみませんか？"},
+ {s:6,en:"Can I have your WhatsApp number?",jp:"WhatsApp の番号を教えてもらえますか？"},
+ {s:6,en:"Can I come back on Friday and show you a demo?",jp:"金曜日にまた来て、デモをお見せしてもいいですか？"},
+ {s:6,en:"Thank you for your time.",jp:"お時間をいただき、ありがとうございました。"}
+];
+
+const GRAMMAR = [
+ {t:"今のやり方を聞く：現在形 ＋ right now",p:"How do you ~ right now?",d:"毎日くり返していることは現在形で聞く。right now / at the moment を付けると「今は」がはっきりする。答えも現在形で返ってくる（We usually ~）。",ex:[["How do you count the stock right now?","今、在庫はどうやって数えていますか？"],["Who closes the till?","レジは誰が締めますか？"],["We usually write it in a notebook.","いつもはノートに書いています。（相手の答え）"]]},
+ {t:"困った経験を聞く：Do you ever ~? / Have you ever ~?",p:"Do you ever ~? ／ Have you ever + 過去分詞?",d:"ever は「たまにでも・一度でも」。Do you ever ~? は今もときどき起きるか、Have you ever ~? はこれまでに一度でもあったかを聞く。",ex:[["Do you ever run out of rice?","お米を切らすことはありますか？"],["Have you ever lost money from the till?","レジのお金がなくなったことはありますか？"],["Do your staff ever come in late?","スタッフが遅れて来ることはありますか？"]]},
+ {t:"仕組みを説明する：If ＋ 現在形, 現在形",p:"If A happens, B happens.",d:"アプリの「いつもこう動く」は if のあとも主文も現在形でよい。will を入れなくても通じる。",ex:[["If someone is late, you get a notification.","誰かが遅れたら、通知が来ます。"],["If the till is short, you see who closed it.","レジが足りなければ、誰が締めたか分かります。"],["If the internet goes down, the POS still works.","ネットが切れても、POS は動きます。"]]},
+ {t:"物が主語の説明：受け身 be ＋ 過去分詞",p:"~ is recorded / is taken / is deleted",d:"「誰がやるか」より「何が起きるか」を言いたい時に使う。アプリの説明で一番よく使う形。",ex:[["Every sale is recorded.","売上は全部記録されます。"],["A photo is taken when staff clock in.","打刻すると写真が撮られます。"],["Photos are deleted after 60 days.","写真は60日で消えます。"]]},
+ {t:"〜するまで…できない：can't A until B",p:"can't A until + 主語 + have 過去分詞",d:"until のあとは「終わったこと」なので現在完了をよく使う。在庫カウントとレジ締めの説明で使える。",ex:[["Staff can't clock out until they've counted the stock.","在庫を数えるまで退勤できません。"],["You can't see the expected cash until you enter your count.","数えた額を入れるまで、あるはずの額は見えません。"]]},
+ {t:"「〜だけ」：only の位置",p:"Only A ~ ／ You only ~",d:"only は限定したい語のすぐ前に置く。Only items below the red line（🔴ラインより下の物だけ）、You only turn on（ON にするだけ）。",ex:[["Only items below the red line go on the list.","🔴ラインより下の物だけがリストに出ます。"],["You only turn on what you need.","要る物だけ ON にします。"],["Only customers who opt in get the SMS.","同意したお客さんだけに SMS が届きます。"]]},
+ {t:"丁寧にお願いする：Could you ~? / Can I ~? / Would you mind ~ing?",p:"Could you + 動詞? ／ Can I + 動詞? ／ Would you mind + 動詞ing?",d:"Could you は相手にしてもらう、Can I は自分がしてよいかを聞く。Would you mind ~ing? は一番やわらかく、答えの No は「いいですよ」の意味になる。",ex:[["Could you show me your stock sheet?","在庫の表を見せてもらえますか？"],["Can I take a quick look?","ちょっと見てもいいですか？"],["Would you mind showing me the till?","レジを見せていただいてもいいですか？"]]},
+ {t:"その場で約束する：I'll ~ / Let me ~",p:"I'll + 動詞 ／ Let me + 動詞",d:"その場で決めたことは will（I'll）。Let me ~ は「〜させてください」で、確認や説明を申し出るときに便利。",ex:[["Let me check.","確認させてください。"],["I'll send you the answer today.","今日中に答えを送ります。"],["Let me show you how it works.","どう動くかお見せします。"]]},
+ {t:"正直に言う：not ~ yet / be working on / It depends on ~",p:"~ isn't ready yet. ／ We're working on ~. ／ It depends on ~.",d:"まだ無い機能や、日数が約束できないことを、嘘にせず言う形。営業で言いすぎないための文法。",ex:[["The monthly report isn't ready yet.","月のレポートはまだできていません。"],["We're working on the delivery site.","配達のサイトは今作っています。"],["It depends on Google's verification.","Google の本人確認しだいです。"]]},
+ {t:"理由・目的をつなぐ：so ／ so that",p:"A, so B（だからB）／ A so that B（Bになるように A）",d:"so は結果、so that は目的。どちらも説明を1文で済ませられる。",ex:[["It runs in the browser, so there's nothing to install.","ブラウザで動くので、インストールは要りません。"],["Staff use the shop phone so that they can't clock in from home.","家から打刻できないように、店のスマホを使います。"]]},
+ {t:"お金と数字の読み方",p:"GH₵150 → a hundred and fifty cedis",d:"小数のお金は「セディ＋ペセワ」で読む。1,500 は fifteen hundred とも言う。% は percent。",ex:[["It's a hundred and fifty cedis a month.","月150セディです。（GH₵150）"],["Two cedis fifty per plate.","1皿2.50セディ。（GH₵2.50）"],["Fifteen hundred cedis a day.","1日1,500セディ。（GH₵1,500）"],["From forty to forty-five percent.","40%から45%へ。"]]},
+ {t:"比べる：比較級・最上級",p:"more ~ than ／ the most ~",d:"どの機能が一番役立つか、どちらが多いかを聞くときに使う。",ex:[["Which feature would help you the most?","どの機能が一番助かりますか？"],["Is lunch busier than dinner?","お昼は夜より忙しいですか？"],["Is MoMo more common than card here?","ここではカードより MoMo が多いですか？"]]}
+];
+
+const NGOK = [
+ {ng:"It tells you exactly why your food cost went up.",ok:"It shows you where to look when your food cost goes up.",okjp:"原価が上がったとき、どこを見ればいいかが分かります。",why:"差は出るが、盛りすぎ・まかない・廃棄・抜き取りのどれかまでは分からない"},
+ {ng:"It catches all staff theft.",ok:"If the till is short, you'll see it that day, and who closed it.",okjp:"レジが足りなければその日に分かり、誰が締めたかも出ます。",why:"個人の MoMo へ払わせる抜き・レジに打たない売上は見えない"},
+ {ng:"You'll get a monthly report every month.",ok:"We're building a monthly report. It isn't ready yet.",okjp:"月のレポートは今作っているところで、まだできていません。",why:"スライドの画面はイメージ"},
+ {ng:"Everyone in Ghana finds restaurants on their phone.",ok:"From running our own shop, we think more people are finding food on their phones.",okjp:"自分たちの店を回してみて、スマホで食べ物を探す人が増えていると考えています。",why:"数字の裏付けはまだ無い。逆に How did your customers find you? と聞いて集める"},
+ {ng:"You'll be on Google Maps in three days.",ok:"It depends on Google's verification, so I can't promise a date.",okjp:"Google の本人確認しだいなので、日にちは約束できません。",why:"確認の方法も日数も未確認"},
+ {ng:"You can get delivery orders through our food site.",ok:"Right now, the website and Google Maps work. The delivery site is still being built.",okjp:"今すぐ効くのはホームページと Google マップです。配達のサイトは作っているところです。",why:"サイトはまだ無い"},
+ {ng:"Regulars bring in half of your sales.",ok:"In the US, regulars bring in about half of restaurant sales.",okjp:"アメリカでは、常連が飲食店の売上の約半分を作っています。",why:"米国の数字で、アクラの数字ではない"},
+ {ng:"You can send SMS to all your customers today.",ok:"SMS isn't connected yet. We're still setting up the SMS service.",okjp:"SMS はまだつながっていません。業者とつなぐ準備をしています。",why:"SMS の業者がまだつながっていない"},
+ {ng:"Staff can clock in on their own phones.",ok:"Right now, staff clock in on the shop phone. Personal phones are planned.",okjp:"今は店のスマホで打刻します。個人のスマホは予定です。",why:"個人のスマホでの打刻はまだ無い"},
+ {ng:"It recognises your staff's faces automatically.",ok:"It takes a photo, and you check the face yourself.",okjp:"写真を撮るので、顔はオーナーが見て確かめます。",why:"顔を自動で見分ける機能は無い"},
+ {ng:"You're losing 10,000 cedis a month.",ok:"These are estimates for an example shop. Your numbers will be different.",okjp:"これは例の店での推計です。お宅の数字は違います。",why:"スライドの金額はすべて例の店の推計"},
+ {ng:"OK, I'll give you 20% off.",ok:"I can't decide on a discount myself. Let me ask my boss.",okjp:"値引きは私の判断ではできません。上司に聞いてみます。",why:"値引きはその場でしない"}
+];
+
+/* お店の人が言いそうなこと（聞き取り用）。ガーナ英語の言い回しを少し混ぜてある */
+const OWNER = [
+ {en:"Please, how much is it?",jp:"すみません、いくらですか？",note:"Please を文頭に置くのはガーナ英語の丁寧な切り出し"},
+ {en:"How much do I pay every month?",jp:"毎月いくら払うの？",reply:"It's 150 cedis a month per restaurant."},
+ {en:"Is it by force to use everything?",jp:"全部使わないといけないの？",note:"by force＝強制で（ガーナ英語）",reply:"You only turn on the features you need."},
+ {en:"My boys don't know phone well.",jp:"うちの若い子たちはスマホに詳しくないよ。",note:"my boys / my girls＝自分の店のスタッフ。a phone の a が落ちることがある",reply:"They just tap their name. That's all."},
+ {en:"The light goes off every time. How will it work?",jp:"しょっちゅう停電するけど、どうやって動くの？",reply:"You can still sell. It sends the data when the connection comes back."},
+ {en:"We are managing with the book.",jp:"ノートでなんとかやってるよ。",note:"We are managing＝なんとかやっている",reply:"That's fine. The app adds everything up for you, so you don't have to."},
+ {en:"Chale, I don't have time now. Come back tomorrow.",jp:"ねえ、今は時間ないよ。明日また来て。",note:"Chale＝親しい呼びかけ（ねえ・おい）"},
+ {en:"Who are you people?",jp:"あなたたちはどこの人？",note:"you people は失礼な意味ではなく「あなたたち」"},
+ {en:"Is it free?",jp:"無料なの？",reply:"The website and Google Maps profile are free if you join now."},
+ {en:"What if my phone spoils?",jp:"スマホが壊れたらどうなるの？",note:"spoil＝壊れる（ガーナ英語では機械にも使う）",reply:"Good question. Let me check and send you the answer on WhatsApp today."},
+ {en:"The madam is not around. She will come later.",jp:"オーナー（女性）は今いないよ。あとで来る。",note:"madam＝店の女主人"},
+ {en:"Let me tell my madam first.",jp:"まずオーナーに話してみるよ。",reply:"Of course. Can I send you the details on WhatsApp?"},
+ {en:"Last last, how much will I gain?",jp:"結局、どれくらい得するの？",note:"last last＝結局（ガーナ英語）",reply:"These numbers are for an example shop, not yours."},
+ {en:"I'm coming. Wait small.",jp:"ちょっと待ってて、すぐ戻るから。",note:"I'm coming＝少し席を外す、wait small＝少し待って"},
+ {en:"Can you show me on your phone?",jp:"あなたのスマホで見せてくれる？"},
+ {en:"My customers don't like to give their number.",jp:"うちのお客さんは番号を教えたがらないよ。",reply:"Customers scan the QR code at the counter to sign up."},
+ {en:"We already have POS from the bank.",jp:"銀行のPOSはもうあるよ。",reply:"You can keep your current POS if you like."},
+ {en:"Ei! That one is too much oh.",jp:"えっ！それは高すぎるよ。",note:"Ei＝驚きの声。文末の oh は強調",reply:"I understand. That's why you can start with just one feature."},
+ {en:"Is your company here in Ghana?",jp:"あなたの会社はガーナにあるの？",reply:"We also run a restaurant here in Accra, called Kofi Rice."},
+ {en:"How long does it take to set up?",jp:"準備にどのくらいかかるの？",reply:"I'm not 100% sure. I'll check with my team and get back to you."},
+ {en:"Who will teach my staff?",jp:"スタッフには誰が教えてくれるの？",reply:"Good question. Let me check and send you the answer on WhatsApp today."},
+ {en:"If I don't like it, can I stop?",jp:"気に入らなかったらやめられる？",reply:"Good question. Let me check and send you the answer on WhatsApp today.",note:"やめ方は資料に書いていない。持ち帰る"},
+ {en:"We don't count stock. My cook knows everything.",jp:"在庫は数えてないよ。料理人が全部分かってるから。",reply:"How much food do you throw away in a week?"},
+ {en:"Sales are not moving these days.",jp:"最近は売上が伸びないね。",note:"not moving＝売れない・動かない",reply:"How did your customers find this shop?"},
+ {en:"Do you people take MoMo?",jp:"あなたたちへの支払いは MoMo でいいの？",note:"支払い方法は資料に無い。持ち帰る",reply:"I'm not 100% sure. I'll check with my team and get back to you."}
+];
+
+/* ガーナ英語の聞き取りのコツ（よく言われる特徴。人によって違う） */
+const ACCENT = [
+ {t:"th が t・d に聞こえる",d:"think は「ティンク」、this は「ディス」のように聞こえることが多い。three と tree が同じに聞こえても慌てない。",ex:[["I think so.","アイ・ティンク・ソー"],["This one is good.","ディス・ワン・イズ・グッド"],["Three days.","トゥリー・デイズ"]]},
+ {t:"1音ずつ、はっきり同じ長さで言う",d:"アメリカ英語のように弱い所をつぶさず、音節を均等に並べるリズム。弱くなるはずの to・for・the もはっきり聞こえる。",ex:[["It is not available.","イット・イズ・ノット・アヴェイラブル"],["Comfortable","コン・フォ・タ・ブル"]]},
+ {t:"「アー」の音が「エ」や「ア」寄り",d:"work・first・girl の母音が「ウェーク」「フェスト」「ゲル」に近くなる。",ex:[["My girls work hard.","マイ・ゲルズ・ウェーク・ハード"],["First time.","フェスト・タイム"]]},
+ {t:"r をあまり響かせない",d:"イギリス英語に近く、語尾の r は消える。water は「ウォタ」、car は「カー」。",ex:[["A bottle of water.","ア・ボトル・オブ・ウォタ"],["Your number, please.","ヨー・ナンバ・プリーズ"]]},
+ {t:"語尾の子音が落ちる",d:"last week は「ラス・ウィーク」、don't know は「ドン・ノウ」。最後の t・d が聞こえなくても、前後で判断する。",ex:[["Last week.","ラス・ウィーク"],["I don't know.","アイ・ドン・ノウ"]]},
+ {t:"口ぐせ：Ei・oh・paa・Chale",d:"Ei! は驚き、文末の oh は強調、paa は「とても」（トウィ語）、Chale は「ねえ」。意味は軽いので、聞き取れなくても本題を逃さない。",ex:[["Ei! It's too much oh.","エイ！イッツ・トゥー・マッチ・オー"],["It's nice paa.","イッツ・ナイス・パー"]]}
+];
+
+VOCAB.forEach((v,i)=>v.id="v"+i);
+PHRASES.forEach((p,i)=>p.id="p"+i);
+NGOK.forEach((p,i)=>p.id="n"+i);
+OWNER.forEach((p,i)=>p.id="o"+i);
+
+/* ---------------- state ---------------- */
+const LS="misemawari-eigo-v1";
+let S={known:{},weak:{},slow:false,dir:"en",tab:"vocab"};
+try{const s=JSON.parse(localStorage.getItem(LS)||"null"); if(s) S=Object.assign(S,s);}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+const UI={vocab:{f:-1,mode:"list",i:0,flip:false,open:null,onlyNew:false},phrase:{f:-1,mode:"list",i:0,flip:false,open:null,onlyNew:false},test:null,testMode:"v-en",testPool:"all"};
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function spkBtn(text,sm){return `<button class="icon${sm?" sm":""}" data-act="say" data-v="${esc(text)}" aria-label="読み上げ">${SPK}</button>`;}
+
+/* ---------------- speech ---------------- */
+/* なまりの選択：端末に入っている声から選ぶ。ガーナ英語の声は少ないので、近い西アフリカ（ナイジェリア）を優先 */
+const ACCENTS=[
+ {k:"wa",t:"西アフリカ",re:/en[-_](GH|NG)|Ghana|Nigeria/i},
+ {k:"ea",t:"東アフリカ",re:/en[-_](KE|TZ|UG)|Kenya|Tanzania/i},
+ {k:"za",t:"南アフリカ",re:/en[-_]ZA|South Africa/i},
+ {k:"gb",t:"イギリス",re:/en[-_]GB|United Kingdom|British/i},
+ {k:"us",t:"アメリカ",re:/en[-_]US|United States/i}
+];
+let VOICES=[];
+function loadVoices(){
+  if(!("speechSynthesis" in window)) return;
+  VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+}
+function voicesFor(k){const a=ACCENTS.find(x=>x.k===k); return a?VOICES.filter(v=>a.re.test(v.lang+" "+v.name)):[];}
+function bestVoice(v){return v.slice().sort((a,b)=>(/Natural|Online|Google/i.test(b.name)?1:0)-(/Natural|Online|Google/i.test(a.name)?1:0))[0];}
+function currentVoice(){
+  if(S.voiceName){const v=VOICES.find(x=>x.name===S.voiceName); if(v) return v;}
+  const order=[S.accent||"wa","wa","za","ea","gb","us"];
+  for(const k of order){const v=voicesFor(k); if(v.length) return bestVoice(v);}
+  return VOICES[0]||null;
+}
+if("speechSynthesis" in window){loadVoices(); speechSynthesis.onvoiceschanged=()=>{loadVoices(); if(S.tab==="listen") render();};}
+let sayToken=0;
+function say(text,onend){
+  if(!("speechSynthesis" in window)){toast("この画面では読み上げが使えません");return;}
+  try{
+    speechSynthesis.cancel(); const my=++sayToken;
+    const u=new SpeechSynthesisUtterance(text.replace(/[“”"]/g,""));
+    const v=currentVoice(); u.lang=v?v.lang:"en-GB"; if(v) u.voice=v;
+    u.rate=S.slow?0.72:0.95;
+    if(onend){u.onend=()=>{if(my===sayToken) onend();}; u.onerror=()=>{if(my===sayToken) onend();};}
+    speechSynthesis.speak(u);
+  }catch(e){toast("読み上げに失敗しました");}
+}
+let toastT;
+function toast(msg){let t=document.querySelector(".toast"); if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t);} t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2200);}
+
+/* ---------------- header ---------------- */
+function renderStamps(){
+  const items=[...VOCAB,...PHRASES]; const total=items.length;
+  const n=items.filter(x=>S.known[x.id]).length;
+  const filled=Math.floor(n/total*10);
+  let st=""; for(let i=0;i<10;i++) st+=`<span class="stamp${i<filled?" on":""}"></span>`;
+  document.getElementById("stampcard").innerHTML=`<div class="stamps" aria-hidden="true">${st}</div><div class="count">覚えた <b>${n}</b> / ${total}　<span class="mono">単語 ${VOCAB.filter(x=>S.known[x.id]).length} · フレーズ ${PHRASES.filter(x=>S.known[x.id]).length}</span></div>`;
+  document.getElementById("sp-normal").setAttribute("aria-pressed",!S.slow);
+  document.getElementById("sp-slow").setAttribute("aria-pressed",S.slow);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.tab));
+}
+
+/* ---------------- decks ---------------- */
+function deckItems(kind){
+  const u=UI[kind]; const all=kind==="vocab"?VOCAB:PHRASES; const key=kind==="vocab"?"c":"s";
+  return all.filter(x=>(u.f<0||x[key]===u.f)&&(!u.onlyNew||!S.known[x.id]));
+}
+function renderDeck(kind){
+  const u=UI[kind]; const groups=kind==="vocab"?VOCAB_CATS:SCENES; const items=deckItems(kind);
+  let h=`<div class="chips" role="group" aria-label="しぼりこみ"><button class="chip" data-act="filter" data-k="${kind}" data-v="-1" aria-pressed="${u.f<0}">すべて</button>`;
+  groups.forEach((g,i)=>h+=`<button class="chip" data-act="filter" data-k="${kind}" data-v="${i}" aria-pressed="${u.f===i}">${g}</button>`);
+  h+=`</div><div class="toolbar"><div class="seg" role="group" aria-label="表示"><button data-act="mode" data-k="${kind}" data-v="list" aria-pressed="${u.mode==="list"}">一覧</button><button data-act="mode" data-k="${kind}" data-v="card" aria-pressed="${u.mode==="card"}">カード</button></div>`;
+  h+=`<div class="seg" role="group" aria-label="対象"><button data-act="onlynew" data-k="${kind}" data-v="0" aria-pressed="${!u.onlyNew}">全部</button><button data-act="onlynew" data-k="${kind}" data-v="1" aria-pressed="${u.onlyNew}">まだの物だけ</button></div></div>`;
+  if(!items.length){return h+`<p class="hint">ここにある物は全部「覚えた」になっています。「全部」に切り替えると見直せます。</p>`;}
+  if(u.mode==="list"){
+    h+=`<p class="hint">行を押すと例文と使い方。丸を押すと「覚えた」のスタンプ。</p><div class="list">`;
+    items.forEach(x=>{
+      const open=u.open===x.id;
+      h+=`<div class="row"><button class="row-main" data-act="open" data-k="${kind}" data-v="${x.id}" aria-expanded="${open}">`;
+      if(x.they) h+=`<span class="they">相手：<i>${esc(x.they)}</i></span>`;
+      h+=`<span class="en">${esc(x.en)}</span><span class="jp">${esc(x.jp)}</span></button>${spkBtn(x.en)}<button class="knowbtn" data-act="know" data-v="${x.id}" aria-pressed="${!!S.known[x.id]}" aria-label="覚えた">${S.known[x.id]?"済":""}</button>`;
+      if(open){
+        h+=`<div class="detail">`;
+        if(x.ex) h+=`<div class="ex">${spkBtn(x.ex,1)}<div><div class="en">${esc(x.ex)}</div><div>${esc(x.exjp)}</div></div></div>`;
+        if(x.they) h+=`<div class="ex">${spkBtn(x.they,1)}<div><div class="en">${esc(x.they)}</div><div class="note">相手がこう言ったら</div></div></div>`;
+        if(x.note) h+=`<div class="note">${esc(x.note)}</div>`;
+        if(!x.ex&&!x.they&&!x.note) h+=`<div class="note">「ゆっくり」にして、まねして声に出してみましょう。</div>`;
+        h+=`</div>`;
+      }
+      h+=`</div>`;
+    });
+    return h+`</div>`;
+  }
+  // card mode
+  if(u.i>=items.length) u.i=0;
+  const x=items[u.i]; const enFront=S.dir==="en";
+  h+=`<div class="toolbar"><div class="seg" role="group" aria-label="出す向き"><button data-act="dir" data-v="en" aria-pressed="${enFront}">英→日</button><button data-act="dir" data-v="jp" aria-pressed="${!enFront}">日→英（言う練習）</button></div></div>`;
+  const tag=kind==="vocab"?VOCAB_CATS[x.c]:SCENES[x.s];
+  h+=`<div class="cardwrap"><button class="flash" data-act="flip" data-k="${kind}" aria-label="カードをめくる"><span class="tag mono">${esc(tag)}</span><span class="pos mono">${u.i+1} / ${items.length}</span>`;
+  if(x.they) h+=`<div class="prompt-sub">相手：<span class="en">${esc(x.they)}</span></div>`;
+  h+= enFront?`<div class="front en">${esc(x.en)}</div>`:`<div class="front jpface">${esc(x.jp)}</div>`;
+  if(u.flip){
+    h+=`<div class="back">`+(enFront?`<div class="main">${esc(x.jp)}</div>`:`<div class="main en">${esc(x.en)}</div>`);
+    if(x.ex) h+=`<div class="sm en">${esc(x.ex)}</div><div class="sm">${esc(x.exjp)}</div>`;
+    if(x.note) h+=`<div class="sm">${esc(x.note)}</div>`;
+    h+=`</div>`;
+  } else h+=`<div class="tap">${enFront?"意味を思い出してから押す":"英語で言ってから押す"}</div>`;
+  h+=`</button><div class="cardctl"><button class="btn" data-act="next" data-k="${kind}" data-v="0">まだ</button>${spkBtn(x.en)}<button class="btn gold" data-act="next" data-k="${kind}" data-v="1">覚えた</button></div></div>`;
+  return h;
+}
+
+/* ---------------- grammar & ngok ---------------- */
+function renderGrammar(){
+  let h=`<p class="hint">営業でよく使う形を12個。例文は🔈で聞けます。</p>`;
+  GRAMMAR.forEach(g=>{
+    h+=`<section class="gram"><h3>${esc(g.t)}</h3><div class="pattern">${esc(g.p)}</div><p>${esc(g.d)}</p><div class="exs">`;
+    g.ex.forEach(e=>h+=`<div class="ex" style="display:flex;gap:8px;align-items:flex-start">${spkBtn(e[0],1)}<div style="min-width:0"><div class="en">${esc(e[0])}</div><div class="note" style="color:var(--muted);font-size:13px">${esc(e[1])}</div></div></div>`);
+    h+=`</div></section>`;
+  });
+  return h;
+}
+function renderNgok(){
+  let h=`<p class="hint">資料にあっても、まだ無い・確かでないことは言いすぎになります。赤が言わない言い方、緑が代わりに言う言い方です。</p>`;
+  NGOK.forEach(p=>{
+    h+=`<div class="pair"><div class="side ngs"><span class="lab">NG</span><div><span class="en">${esc(p.ng)}</span></div></div><div class="side oks"><span class="lab">OK</span><div><span class="en">${esc(p.ok)}</span><span class="jp">${esc(p.okjp)}</span></div>${spkBtn(p.ok,1)}</div><div class="why">${esc(p.why)}</div></div>`;
+  });
+  return h;
+}
+
+/* ---------------- test ---------------- */
+const MODES=[
+ {k:"v-en",t:"単語：英→日",d:"英語を見て、意味を4つから選ぶ"},
+ {k:"v-jp",t:"単語：日→英",d:"日本語を見て、英語を4つから選ぶ"},
+ {k:"listen",t:"聞き取り",d:"お店の人のセリフやフレーズを聞いて、意味を選ぶ"},
+ {k:"dict",t:"穴埋めリスニング",d:"聞いて、文の空いている語を選ぶ"},
+ {k:"order",t:"並べかえ",d:"日本語に合うように英語を組み立てる"},
+ {k:"ngok",t:"どっちを言う？",d:"お客さんに言っていい方を選ぶ"}
+];
+const LISTEN_ITEMS=()=>[...OWNER,...PHRASES];
+const isAudio=m=>m==="listen"||m==="dict";
+const cleanWord=w=>w.replace(/[.,!?;:"“”]/g,"");
+function poolFor(mode,pool){
+  let base= mode.startsWith("v")?VOCAB : mode==="ngok"?NGOK : mode==="order"?PHRASES.filter(p=>p.en.split(" ").length<=12) : isAudio(mode)?LISTEN_ITEMS() : PHRASES;
+  let p=base;
+  if(pool==="weak") p=base.filter(x=>S.weak[x.id]);
+  if(pool==="new") p=base.filter(x=>!S.known[x.id]);
+  return p;
+}
+function buildTest(mode,pool){
+  const p=poolFor(mode,pool); if(!p.length) return null;
+  const picks=shuffle(p).slice(0,10); const base=mode.startsWith("v")?VOCAB:mode==="ngok"?NGOK:isAudio(mode)?LISTEN_ITEMS():PHRASES;
+  return picks.map(x=>{
+    if(mode==="ngok") return {x,opts:shuffle([{t:x.ok,ok:true},{t:x.ng,ok:false}])};
+    if(mode==="dict"){
+      const words=x.en.split(" ");
+      const cand=words.map((w,i)=>({w:cleanWord(w),i})).filter(o=>o.w.length>=4&&!/^(Please|Japan|Tech|Ghana|Accra|Kofi|Rice|WhatsApp|Google|Maps)$/i.test(o.w));
+      const target=cand.length?cand[Math.floor(Math.random()*cand.length)]:{w:cleanWord(words[0]),i:0};
+      const pool=[...new Set(base.flatMap(y=>y.en.split(" ").map(cleanWord)).filter(w=>w.length>=3&&w.toLowerCase()!==target.w.toLowerCase()))];
+      const near=pool.filter(w=>Math.abs(w.length-target.w.length)<=2);
+      const wrong=shuffle(near.length>=3?near:pool).slice(0,3);
+      return {x,blank:target.i,opts:shuffle([{t:target.w,ok:true},...wrong.map(w=>({t:w,ok:false}))])};
+    }
+    if(mode==="order"){const words=x.en.split(" ");return {x,tiles:shuffle(words.map((w,i)=>({w,i}))),built:[]};}
+    const field = mode==="v-jp"?"en":"jp";
+    const same = base.filter(y=>y!==x && (mode.startsWith("v")?y.c===x.c:true));
+    const others = shuffle(same.length>=3?same:base.filter(y=>y!==x)).slice(0,3);
+    return {x,opts:shuffle([x,...others]).map(y=>({t:y[field],ok:y===x}))};
+  });
+}
+function renderTest(){
+  const T=UI.test;
+  if(!T){
+    let h=`<p class="hint">1回10問。まちがえた物は「苦手」に入り、あとで苦手だけを出せます。</p><div class="modes">`;
+    MODES.forEach(m=>h+=`<button class="mode" data-act="tmode" data-v="${m.k}" aria-pressed="${UI.testMode===m.k}"><b>${m.t}</b><span>${m.d}</span></button>`);
+    const weakN=poolFor(UI.testMode,"weak").length;
+    h+=`</div><div class="poolrow"><div class="seg" role="group" aria-label="出題範囲"><button data-act="tpool" data-v="all" aria-pressed="${UI.testPool==="all"}">全部から</button><button data-act="tpool" data-v="new" aria-pressed="${UI.testPool==="new"}">まだの物</button><button data-act="tpool" data-v="weak" aria-pressed="${UI.testPool==="weak"}">苦手だけ（${weakN}）</button></div></div><button class="btn primary" data-act="tstart">始める</button>`;
+    return h;
+  }
+  if(T.i>=T.qs.length){
+    const missed=T.qs.filter(q=>q.res===false);
+    let h=`<div class="qbox result"><span class="mono">結果</span><div class="big">${T.score}<span style="font-size:24px;color:var(--muted)"> / ${T.qs.length}</span></div><p style="margin:0">${T.score===T.qs.length?"全問正解。スタンプ1つ分の前進です。":missed.length+"問を苦手に入れました。"}</p>`;
+    if(missed.length){h+=`<div class="missed list">`;missed.forEach(q=>{const x=q.x;h+=`<div class="row" style="grid-template-columns:1fr auto"><div class="row-main" style="cursor:default"><span class="en">${esc(x.ok||x.en)}</span><span class="jp">${esc(x.okjp||x.jp)}</span></div>${spkBtn(x.ok||x.en)}</div>`;});h+=`</div>`;}
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn primary" data-act="tagain">もう一度</button><button class="btn" data-act="tquit">テストを選び直す</button></div></div>`;
+    return h;
+  }
+  const q=T.qs[T.i]; const x=q.x; const mode=T.mode;
+  let h=`<div class="qbox"><div class="qhead"><span class="mono">${MODES.find(m=>m.k===mode).t}</span><span class="mono">${T.i+1} / ${T.qs.length}　正解 ${T.score}</span></div><div class="bar"><i style="width:${T.i/T.qs.length*100}%"></i></div>`;
+  if(mode==="v-en") h+=`<div style="display:flex;gap:10px;align-items:center"><div class="prompt en" style="flex:1">${esc(x.en)}</div>${spkBtn(x.en)}</div>`;
+  if(mode==="v-jp") h+=`<div class="prompt jpface">${esc(x.jp)}</div>`;
+  if(isAudio(mode)) h+=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" data-act="say" data-v="${esc(x.en)}">${SPK.replace('aria-hidden="true"','aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px;margin-right:6px"')}もう一度聞く</button><span class="prompt-sub">${mode==="listen"?"聞こえた英語の意味は？":"空いている所に入る語は？"}</span></div>`;
+  if(mode==="dict") h+=`<div class="prompt en">${x.en.split(" ").map((w,i)=>i===q.blank?(q.done?`<span class="blank">${esc(w)}</span>`:`<span class="blank">&nbsp;</span>`+esc(w.replace(/^[A-Za-z'’-]+/,""))):esc(w)).join(" ")}</div>`;
+  if(mode==="ngok") h+=`<div class="prompt-sub">お客さんに言っていいのはどっち？</div>`;
+  if(mode==="order"){
+    h+=`<div class="prompt jpface">${esc(x.jp)}</div><div class="tiles built" aria-label="組み立て中">${q.built.map((t,k)=>`<button class="tile" data-act="unpick" data-v="${k}" ${q.done?"disabled":""}>${esc(t.w)}</button>`).join("")||'<span class="prompt-sub">下の語を順に押す</span>'}</div><div class="tiles">${q.tiles.map((t,k)=>`<button class="tile${q.built.includes(t)?" used":""}" data-act="pick" data-v="${k}" ${q.done?"disabled":""}>${esc(t.w)}</button>`).join("")}</div>`;
+    if(!q.done) h+=`<div style="display:flex;gap:8px"><button class="btn" data-act="oreset">やり直す</button><button class="btn primary" data-act="ocheck" ${q.built.length<q.tiles.length?"disabled":""}>答え合わせ</button></div>`;
+  } else {
+    h+=`<div class="opts">`;
+    q.opts.forEach((o,k)=>{let cls="opt"; if(q.done){ if(o.ok) cls+=" right"; else if(q.pick===k) cls+=" wrong";} h+=`<button class="${cls}${mode!=="v-en"&&mode!=="listen"?" en":""}" data-act="answer" data-v="${k}" ${q.done?"disabled":""}>${esc(o.t)}</button>`;});
+    h+=`</div>`;
+  }
+  if(q.done){
+    h+=`<div class="feedback ${q.res?"good":"bad"}"><b>${q.res?"正解":"ざんねん"}</b>`;
+    if(mode==="ngok") h+=`<div class="en">${esc(x.ok)}</div><div>${esc(x.okjp)}</div><div class="prompt-sub">${esc(x.why)}</div>`;
+    else h+=`<div class="en">${esc(x.en)}</div><div>${esc(x.jp)}</div>${x.ex?`<div class="prompt-sub en">${esc(x.ex)}</div>`:""}${x.note?`<div class="prompt-sub">${esc(x.note)}</div>`:""}${x.reply?`<div class="prompt-sub">返し方：<span class="en">${esc(x.reply)}</span></div>`:""}`;
+    h+=`</div><button class="btn primary" data-act="tnext">${T.i+1<T.qs.length?"次へ":"結果を見る"}</button>`;
+  }
+  return h+`</div>`;
+}
+function grade(q,ok){
+  q.done=true; q.res=ok; const T=UI.test; if(ok){T.score++; if(S.weak[q.x.id]) delete S.weak[q.x.id];} else S.weak[q.x.id]=(S.weak[q.x.id]||0)+1; save();
+}
+
+/* ---------------- render & events ---------------- */
+function render(){
+  renderStamps();
+  const v=document.getElementById("view");
+  v.innerHTML = S.tab==="vocab"?renderDeck("vocab") : S.tab==="phrase"?renderDeck("phrase") : S.tab==="grammar"?renderGrammar() : S.tab==="ngok"?renderNgok() : S.tab==="listen"?renderListen() : renderTest();
+}
+
+/* ---------------- listening tab ---------------- */
+const L={set:"owner",sub:"after",rep:1,idx:0,playing:false,phase:"",hide:true,shown:{}};
+let playTimer=null;
+function listenList(){return L.set==="owner"?OWNER:L.set==="phrase"?PHRASES:NGOK.map(n=>({id:n.id,en:n.ok,jp:n.okjp}));}
+function stopPlay(){L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){}}
+function playStep(){
+  clearTimeout(playTimer);
+  const list=listenList(); if(L.idx>=list.length){stopPlay();L.idx=0;render();toast("最後まで聞きました");return;}
+  const x=list[L.idx]; let left=L.rep;
+  const once=()=>{L.phase="listen";render();say(x.en,()=>{left--; if(!L.playing) return; if(left>0){playTimer=setTimeout(once,600);return;}
+    L.phase="repeat";render();
+    const words=x.en.split(" ").length; const pause=Math.max(1800,words*520)*(S.slow?1.35:1);
+    playTimer=setTimeout(()=>{if(!L.playing) return; L.idx++; playStep();},pause);});};
+  once();
+}
+function voicePanel(){
+  const v=currentVoice(); const has=k=>voicesFor(k).length>0;
+  const sel=S.accent||"wa";
+  let h=`<section class="panel"><h2>声のなまりを選ぶ</h2><p class="lead">この端末に入っている英語の声から選びます。ガーナの声はほとんどの端末に無いので、近い西アフリカ（ナイジェリア）の声を使います。</p><div class="voices" role="group" aria-label="なまり">`;
+  ACCENTS.forEach(a=>{const n=voicesFor(a.k).length; h+=`<button class="chip" data-act="accent" data-v="${a.k}" aria-pressed="${sel===a.k}" ${n?"":"disabled"}>${a.t}${n?"":"（無し）"}</button>`;});
+  h+=`</div><div class="nowvoice">いまの声：<b>${v?esc(v.name)+" · "+esc(v.lang):"見つかりません"}</b></div>`;
+  if(!("speechSynthesis" in window)) h+=`<p class="lead">このブラウザは読み上げに対応していません。Chrome か Edge で開いてください。</p>`;
+  else if(!has("wa")) h+=`<p class="lead">この端末にはアフリカ英語の声がまだありません。<br>・Android：設定 →「音声出力（テキスト読み上げ）」→ Google 音声サービス → 音声データをインストール → 英語（ナイジェリア）を入れる<br>・PC：Microsoft Edge で開くと、ナイジェリアやケニアの声が出ます<br>・iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、南アフリカなどの声を足せます（ナイジェリアは無いことが多い）<br>入れたら、このページを開き直してください。</p>`;
+  return h+`</section>`;
+}
+function renderListen(){
+  let h=voicePanel();
+  // 聞き流し・シャドーイング
+  const list=listenList(); if(L.idx>=list.length) L.idx=0; const x=list[L.idx];
+  const showEn = L.sub==="always" || (L.sub==="after"&&L.phase==="repeat");
+  const showJp = showEn && L.sub!=="never";
+  h+=`<section class="panel"><h2>聞き流し・シャドーイング</h2><p class="lead">英語が流れたあと、少し間があきます。その間に同じように声に出してまねします。字幕は「あとで出す」から始めて、慣れたら「出さない」に。</p>
+  <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="聞く物"><button data-act="lset" data-v="owner" aria-pressed="${L.set==="owner"}">相手のセリフ</button><button data-act="lset" data-v="phrase" aria-pressed="${L.set==="phrase"}">自分のフレーズ</button><button data-act="lset" data-v="ok" aria-pressed="${L.set==="ok"}">言いすぎOK文</button></div></div>
+  <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="字幕"><button data-act="lsub" data-v="after" aria-pressed="${L.sub==="after"}">字幕あとで</button><button data-act="lsub" data-v="always" aria-pressed="${L.sub==="always"}">ずっと</button><button data-act="lsub" data-v="never" aria-pressed="${L.sub==="never"}">出さない</button></div><div class="seg" role="group" aria-label="回数"><button data-act="lrep" data-v="1" aria-pressed="${L.rep===1}">1回</button><button data-act="lrep" data-v="2" aria-pressed="${L.rep===2}">2回ずつ</button></div></div>
+  <div class="player"><div class="screen" aria-live="polite"><span class="mono state">${L.idx+1} / ${list.length}　${L.phase==="listen"?"聞いて…":L.phase==="repeat"?"まねして言う":"止まっています"}</span>`;
+  if(L.sub==="never") h+=`<div class="en ${L.playing?"veil":""}">${L.playing?"・・・":esc(x.en)}</div>${L.playing?"":`<div>${esc(x.jp)}</div>`}`;
+  else h+=`<div class="en ${showEn||!L.playing?"":"veil"}">${esc(x.en)}</div>${showJp||!L.playing?`<div>${esc(x.jp)}</div>`:""}`;
+  h+=`</div><div class="cardctl"><button class="btn" data-act="lprev">前へ</button><button class="btn primary" data-act="lplay">${L.playing?"止める":"再生"}</button><button class="btn" data-act="lnext">次へ</button></div></div></section>`;
+  // 相手のセリフ
+  h+=`<section class="panel"><h2>お店の人が言いそうなこと</h2><p class="lead">🔈で聞いて、何と言ったか考えてから行を押すと、文字と返し方が出ます。ガーナ英語の言い回しも混ぜてあります。</p><div class="toolbar" style="margin:0"><div class="seg" role="group"><button data-act="lhide" aria-pressed="${L.hide}">文字を隠す</button></div></div><div class="list">`;
+  OWNER.forEach(o=>{
+    const open=!L.hide||L.shown[o.id];
+    h+=`<div class="row" style="grid-template-columns:auto 1fr">${spkBtn(o.en)}<button class="reveal" data-act="lshow" data-v="${o.id}" aria-expanded="${!!open}"><span class="en ${open?"":"hide"}" style="font-weight:600">${esc(o.en)}</span>${open?`<span class="jp" style="font-size:13.5px;color:var(--muted)">${esc(o.jp)}</span>`:`<span style="font-size:12.5px;color:var(--muted)">押すと文字が出る</span>`}</button>`;
+    if(open&&(o.note||o.reply)) h+=`<div class="detail">${o.note?`<div class="note">${esc(o.note)}</div>`:""}${o.reply?`<div class="ex">${spkBtn(o.reply,1)}<div><div class="note">返し方</div><div class="en">${esc(o.reply)}</div></div></div>`:""}</div>`;
+    h+=`</div>`;
+  });
+  h+=`</div></section>`;
+  // なまりのコツ
+  h+=`<section class="panel"><h2>ガーナ英語の聞き取りのコツ</h2><p class="lead">よく言われる特徴です（人によって違います）。読み上げの声は本物のガーナなまりと同じではないので、実際の会話を聞くときの手がかりにしてください。カタカナは聞こえ方の目安です。</p>`;
+  ACCENT.forEach(t=>{
+    h+=`<div class="tip"><b>${esc(t.t)}</b><p>${esc(t.d)}</p>`;
+    t.ex.forEach(e=>h+=`<div class="ex">${spkBtn(e[0],1)}<div style="min-width:0"><div class="en">${esc(e[0])}</div><div class="sound">${esc(e[1])}</div></div></div>`);
+    h+=`</div>`;
+  });
+  return h+`</section>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act, v=b.dataset.v, k=b.dataset.k;
+  if(a==="say"){say(v);return;}
+  if(a==="speed"){S.slow=v==="1";save();renderStamps();return;}
+  if(a==="tab"){stopPlay();S.tab=v;save();render();window.scrollTo({top:0});return;}
+  if(a==="filter"){UI[k].f=+v;UI[k].i=0;UI[k].flip=false;}
+  if(a==="mode"){UI[k].mode=v;UI[k].flip=false;}
+  if(a==="onlynew"){UI[k].onlyNew=v==="1";UI[k].i=0;UI[k].flip=false;}
+  if(a==="open"){UI[k].open=UI[k].open===v?null:v;}
+  if(a==="know"){ if(S.known[v]) delete S.known[v]; else S.known[v]=1; save(); }
+  if(a==="dir"){S.dir=v;save();UI.vocab.flip=UI.phrase.flip=false;}
+  if(a==="flip"){UI[k].flip=!UI[k].flip; if(UI[k].flip&&S.dir==="jp"){const it=deckItems(k)[UI[k].i]; if(it) say(it.en);} }
+  if(a==="next"){
+    const items=deckItems(k); const x=items[UI[k].i];
+    if(v==="1"&&x){S.known[x.id]=1;save();}
+    const after=deckItems(k);
+    if(UI[k].onlyNew&&v==="1"){ if(UI[k].i>=after.length) UI[k].i=0; }
+    else UI[k].i=(UI[k].i+1)%Math.max(after.length,1);
+    UI[k].flip=false;
+  }
+  if(a==="tmode"){UI.testMode=v;}
+  if(a==="tpool"){UI.testPool=v;}
+  if(a==="tstart"||a==="tagain"){
+    const qs=buildTest(UI.testMode,UI.testPool);
+    if(!qs){toast(UI.testPool==="weak"?"苦手はまだありません":"出せる問題がありません");return;}
+    UI.test={mode:UI.testMode,qs,i:0,score:0};
+    if(isAudio(UI.testMode)) setTimeout(()=>say(qs[0].x.en),150);
+  }
+  if(a==="tquit"){UI.test=null;}
+  if(a==="answer"){const q=UI.test.qs[UI.test.i]; if(q.done) return; q.pick=+v; grade(q,q.opts[+v].ok); if(UI.test.mode!=="ngok") say(q.x.en);}
+  if(a==="pick"){const q=UI.test.qs[UI.test.i]; const t=q.tiles[+v]; if(!q.built.includes(t)) q.built.push(t);}
+  if(a==="unpick"){const q=UI.test.qs[UI.test.i]; q.built.splice(+v,1);}
+  if(a==="oreset"){UI.test.qs[UI.test.i].built=[];}
+  if(a==="ocheck"){const q=UI.test.qs[UI.test.i]; const ans=q.built.map(t=>t.w).join(" "); grade(q,ans===q.x.en); say(q.x.en);}
+  if(a==="tnext"){UI.test.i++; const T=UI.test; if(isAudio(T.mode)&&T.i<T.qs.length) setTimeout(()=>say(T.qs[T.i].x.en),150);}
+  if(a==="accent"){S.accent=v; S.voiceName=null; save(); say("Please, how much is it?");}
+  if(a==="lset"){stopPlay(); L.set=v; L.idx=0;}
+  if(a==="lsub"){L.sub=v;}
+  if(a==="lrep"){L.rep=+v;}
+  if(a==="lplay"){ if(L.playing) stopPlay(); else {L.playing=true; playStep(); return;} }
+  if(a==="lprev"){L.idx=Math.max(0,L.idx-1); if(L.playing){playStep();return;}}
+  if(a==="lnext"){L.idx=Math.min(listenList().length-1,L.idx+1); if(L.playing){playStep();return;}}
+  if(a==="lhide"){L.hide=!L.hide; L.shown={};}
+  if(a==="lshow"){L.shown[v]=!L.shown[v]; if(L.shown[v]){const o=OWNER.find(x=>x.id===v); if(o) say(o.en);}}
+  render();
+});
+render();
+</script>
+
+</body>
+</html>
