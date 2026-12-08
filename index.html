@@ -269,7 +269,7 @@ const VOCAB = [
  // お金・数字
  {c:1,en:"sales",jp:"売上",ex:"Roughly how much are your daily sales?",exjp:"1日の売上はだいたいどのくらいですか？"},
  {c:1,en:"average spend",jp:"客単価",ex:"In the example shop, the average spend is 50 cedis.",exjp:"例の店では、客単価は50セディです。"},
- {c:1,en:"food cost",jp:"食材原価",ex:"The app shows the food cost of each dish.",exjp:"アプリは料理ごとの食材原価を出します。"},
+ {c:1,en:"food cost",jp:"食材原価",ex:"Your food cost went up this month.",exjp:"今月は食材原価が上がりました。"},
  {c:1,en:"food cost percentage",jp:"原価率",ex:"The food cost percentage went from 40 to 45 percent.",exjp:"原価率が40%から45%に上がりました。"},
  {c:1,en:"profit",jp:"儲け・利益",ex:"Sales stay the same, but the profit goes down.",exjp:"売上は同じでも、儲けが減ります。"},
  {c:1,en:"profit and loss (P&L)",jp:"損益（月の儲けの表）",ex:"You can see your monthly profit and loss.",exjp:"月の損益が見られます。"},
@@ -285,7 +285,7 @@ const VOCAB = [
  {c:1,en:"go missing",jp:"（お金・物が）なくなる",ex:"Has money ever gone missing from the till?",exjp:"レジのお金がなくなったことはありますか？",note:"steal（盗む）より角が立たない言い方"},
  {c:1,en:"MoMo (mobile money)",jp:"モバイルマネー",ex:"Do most customers pay with cash or MoMo?",exjp:"お客さんは現金とMoMo、どちらが多いですか？"},
  {c:1,en:"cedi / pesewa",jp:"セディ／ペセワ（1セディ＝100ペセワ）",ex:"Two cedis fifty pesewas.",exjp:"2セディ50ペセワ（GH₵2.50）"},
- {c:1,en:"a month / per month",jp:"月に・1か月あたり",ex:"It's 150 cedis a month.",exjp:"月150セディです。"},
+ {c:1,en:"a month / per month",jp:"月に・1か月あたり",ex:"It's 200 cedis a month.",exjp:"月200セディです。"},
  {c:1,en:"estimate",jp:"推計・見積もり",ex:"These numbers are an estimate for an example shop.",exjp:"この数字は例の店の推計です。"},
  // アプリの機能
  {c:2,en:"feature",jp:"機能",ex:"Which feature would help you the most?",exjp:"どの機能が一番助かりますか？"},
@@ -306,7 +306,7 @@ const VOCAB = [
  {c:3,en:"in charge (of ~)",jp:"（〜の）担当・責任者",ex:"Who is in charge of the shop today?",exjp:"今日のお店の責任者はどなたですか？"},
  {c:3,en:"demo",jp:"デモ（実際に動かして見せること）",ex:"Can I show you a quick demo?",exjp:"少しデモをお見せしてもいいですか？"},
  {c:3,en:"monthly fee",jp:"月額料金",ex:"The monthly fee is the same for every feature.",exjp:"月額料金は、どの機能を使っても同じです。"},
- {c:3,en:"food stall",jp:"屋台",ex:"For a food stall, it's 50 cedis a month.",exjp:"屋台なら月50セディです。"},
+ {c:3,en:"food stall",jp:"屋台",ex:"For a one-person food stall, it's 100 cedis a month.",exjp:"1人の屋台なら月100セディです。"},
  {c:3,en:"discount",jp:"値引き",ex:"I can't decide on a discount myself.",exjp:"値引きは私の判断ではできません。"},
  {c:3,en:"free of charge",jp:"無料で",ex:"We make your website free of charge.",exjp:"ホームページを無料で作ります。"},
  {c:3,en:"concern",jp:"心配なこと・気がかり",ex:"What's your biggest concern about it?",exjp:"一番気になる点は何ですか？"},
@@ -341,7 +341,7 @@ const VOCAB = [
  {c:5,en:"Medaase",jp:"（トウィ語）ありがとう",ex:"Medaase, thank you for your time.",exjp:"ありがとうございます、お時間をいただいて。"}
 ];
 
-const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング"];
+const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング","会話をつなぐ"];
 const PHRASES = [
  // 入店
  {s:0,en:"Good morning! Is the owner around?",jp:"おはようございます。オーナーさんはいらっしゃいますか？",note:"around は「近くにいる・今ここにいる」"},
@@ -373,23 +373,23 @@ const PHRASES = [
  {s:2,en:"You can see who came in, and when, even from home.",jp:"家にいても、誰が何時に来たかが分かります。"},
  {s:2,en:"After closing, staff count the stock.",jp:"閉店後に、スタッフが在庫を数えます。"},
  {s:2,en:"Only items below the red line go on the shopping list.",jp:"🔴ラインを下回った物だけが買い物リストに出ます。"},
- {s:2,en:"Staff can't clock out until they've counted the stock.",jp:"在庫を数えるまで、スタッフは退勤できません。"},
- {s:2,en:"The POS keeps working even when the internet is down.",jp:"ネットが切れていても POS は使えます。",note:"打刻・レジ締め・経費は回線が要る"},
- {s:2,en:"It takes cash, MoMo and card.",jp:"現金・MoMo・カードで払えます。"},
+ {s:2,en:"From home, you see who came late and what's running low — on one screen.",jp:"家にいても、だれが遅れたか・何が減っているかが1画面で分かります。",note:"「在庫を数えるまで退勤できない」は言わない（アプリから外した）"},
+ {s:2,en:"The buying list shows how much to buy of each item.",jp:"買い出しリストには、品目ごとに買う量が出ます。",note:"買う量はオーナーが品目ごとに決めた量"},
+ {s:2,en:"Every expense is saved with its receipt.",jp:"使ったお金は、レシートと一緒に残ります。"},
  {s:2,en:"You can keep your current POS if you like.",jp:"今の POS をそのまま使ってもかまいません。"},
  {s:2,en:"At closing, staff enter the cash they counted first.",jp:"閉店のレジ締めでは、スタッフが先に数えた額を入れます。"},
  {s:2,en:"Then the app shows how much should be there.",jp:"そのあとで、アプリが「あるはずの額」を出します。",note:"先に答えを見せないので、数字を合わせにいけない"},
  {s:2,en:"If the till is short, you'll see who closed it.",jp:"レジが足りない日は、誰が締めたかが分かります。"},
- {s:2,en:"It shows the food cost of each dish.",jp:"料理ごとの原価が出ます。"},
- {s:2,en:"It shows you where to look when your food cost goes up.",jp:"原価が上がったとき、どこを見ればいいかが分かります。"},
+ {s:2,en:"Each month, you see your sales, costs and profit.",jp:"毎月、売上・費用・利益が見られます。",note:"料理ごとの原価は言わない（今は POS を出さないので出ない）"},
+ {s:2,en:"You see this month next to last month.",jp:"今月と先月を並べて見られます。"},
  {s:2,en:"We'll make a website and a Google Maps profile for your shop.",jp:"お店のホームページと Google マップの情報を作ります。"},
  {s:2,en:"The customer's phone number works as their stamp card.",jp:"お客さんの電話番号がスタンプカードの代わりになります。"},
  {s:2,en:"After ten visits, they get one item free.",jp:"10回来ると、1品無料になります。",note:"何回で何をあげるかは店が決める"},
  {s:2,en:"Customers scan the QR code at the counter to sign up.",jp:"お客さんはカウンターの QR を読んで登録します。"},
  {s:2,en:"You only turn on the features you need.",jp:"要る機能だけ ON にして使えます。"},
  // 料金・導入
- {s:3,en:"It's 150 cedis a month per restaurant.",jp:"飲食店は1店で月150セディです。"},
- {s:3,en:"For a food stall, it's 50 cedis a month, with the same features.",jp:"屋台なら月50セディで、機能は同じです。"},
+ {s:3,en:"It's 200 cedis a month for everything.",jp:"全部の機能で、1店・月200セディです。",note:"値段を聞かれたら、まずこれを言う"},
+ {s:3,en:"For a one-person stall, it's 100 cedis a month for everything.",jp:"1人でやっている屋台なら、全部の機能で月100セディです。",note:"スタッフ2人以上は200、1人は100"},
  {s:3,en:"The website and Google Maps profile are free if you join now.",jp:"今入っていただければ、ホームページと Google マップは無料です。"},
  {s:3,en:"We do all the setup for you.",jp:"初期設定は全部こちらでやります。"},
  {s:3,en:"Just tell us about your shop, and we'll set everything up.",jp:"お店のことを教えていただければ、あとはこちらで設定します。"},
@@ -399,7 +399,7 @@ const PHRASES = [
  // 反論
  {s:4,they:"It's too expensive.",en:"I understand. That's why you can start with just one feature.",jp:"（高いね）分かります。だから、まず1つの機能から始められます。"},
  {s:4,they:"My staff aren't good with phones.",en:"They just tap their name. That's all.",jp:"（うちのスタッフはスマホが苦手で）名前を押すだけです。それだけです。"},
- {s:4,they:"What happens when there's lights off?",en:"You can still sell. It sends the data when the connection comes back.",jp:"（停電したら？）それでも売れます。回線が戻ったらデータを送ります。",note:"打刻・レジ締め・経費は回線が要る、と聞かれたら正直に"},
+ {s:4,they:"What happens when there's lights off?",en:"Your stock count stays on the phone, and it's sent when the connection comes back.",jp:"（停電したら？）在庫の数えはスマホに残って、回線が戻ったら送られます。",note:"打刻・レジ締め・経費は回線が要る、と聞かれたら正直に"},
  {s:4,they:"We already use a notebook.",en:"That's fine. The app adds everything up for you, so you don't have to.",jp:"（ノートでやってるよ）大丈夫です。アプリが全部足し算するので、手で計算しなくてよくなります。"},
  {s:4,they:"I'm busy right now.",en:"No problem. When can I come back?",jp:"（今忙しい）大丈夫です。いつ出直せばいいですか？"},
  {s:4,they:"Can staff clock in from home?",en:"No. They clock in on the shop phone, so they have to be in the shop.",jp:"（家から打刻できちゃう？）できません。店のスマホで打刻するので、店にいないと押せません。"},
@@ -417,21 +417,50 @@ const PHRASES = [
  {s:6,en:"Would you like to start with just one feature?",jp:"まず1つの機能から始めてみませんか？"},
  {s:6,en:"Can I have your WhatsApp number?",jp:"WhatsApp の番号を教えてもらえますか？"},
  {s:6,en:"Can I come back on Friday and show you a demo?",jp:"金曜日にまた来て、デモをお見せしてもいいですか？"},
- {s:6,en:"Thank you for your time.",jp:"お時間をいただき、ありがとうございました。"}
+ {s:6,en:"Thank you for your time.",jp:"お時間をいただき、ありがとうございました。"},
+ // 12/8 追加：料金
+ {s:3,en:"If you only need one, like stock, it's 100 cedis a month.",jp:"在庫だけのように1つなら、月100セディです。",note:"1人の屋台で1つだけなら50"},
+ {s:3,en:"It depends on the number of staff.",jp:"値段はスタッフの数で決まります。"},
+ {s:3,en:"And right now, we build your website for free.",jp:"今なら、ホームページも無料で作ります。"},
+ // 12/8 追加：反論・質問
+ {s:4,they:"My staff are family. I trust them.",en:"It's not about trust. When the cash is short, the app shows the day and the shift.",jp:"（スタッフは家族で信じてる）信じる・信じないの話ではありません。お金が足りない時に、どの日・どの時間かが出ます。",note:"「盗み」という言葉は、相手から出るまで使わない"},
+ {s:4,they:"We tried another app, but we stopped.",en:"What made you stop?",jp:"（ほかのアプリを試したけどやめた）どうしてやめたんですか？",note:"答えずに聞き返す。やめた理由が、そのまま掘る材料"},
+ {s:4,they:"Can it print GRA receipts?",en:"Not yet. Keep your GRA system for receipts. This is for staff, stock and cash.",jp:"（GRA のレシートは出せる？）まだ出せません。レシートは今の GRA の仕組みのままで。これはスタッフ・在庫・お金のためのものです。",note:"「税の計算もできる」とは言わない"},
+ {s:4,they:"What happens when you go back to Japan?",en:"The company stays. Our team is here in Accra.",jp:"（日本に帰ったらどうなるの？）会社は残ります。チームはアクラにいます。",note:"先に「自分は〇月まで」と正直に言ってから"},
+ {s:4,they:"Why is my price different from my friend's?",en:"It depends on the number of staff.",jp:"（なんで友だちの店と値段が違うの？）スタッフの数で決まります。",note:"ほかの店の値段は言わない"},
+ {s:4,they:"Can other people see my recipes?",en:"Every shop's data is kept separate. Only you see your numbers.",jp:"（レシピをほかの人に見られない？）店ごとにデータは分けて保存しています。数字を見られるのはあなただけです。"},
+ {s:4,they:"We manage fine with a notebook and WhatsApp.",en:"That works when you're in the shop. This is for the hours you're not.",jp:"（ノートと WhatsApp で回ってる）それは店にいる時は回ります。これは店にいない時間のためのものです。"},
+ {s:5,en:"That part isn't ready yet.",jp:"そこはまだできていません。",note:"資料の POS・料理ごとの原価・配達のページを見せてしまった時"},
+ {s:6,en:"Next time, I'll bring it set up for your shop. How about Wednesday at 1pm?",jp:"次は、お宅の店用に準備して持ってきます。水曜の午後1時はどうですか？"},
+ {s:6,en:"No problem. Can I leave this with you and come back another day?",jp:"大丈夫です。これを置いて、また別の日に来てもいいですか？"},
+ // 12/8 追加：会話をつなぐ
+ {s:7,en:"Sorry, could you say that again — a bit slower?",jp:"すみません、もう一度ゆっくり言ってもらえますか？"},
+ {s:7,en:"So you mean the stock runs out at night, right?",jp:"つまり、夜に在庫が切れるということですね？",note:"So you mean ___, right? の形。相手の言葉で言い換えて確かめる"},
+ {s:7,en:"Tell me more about that.",jp:"そこをもう少し教えてください。"},
+ {s:7,en:"How often does that happen?",jp:"それはどれくらいの頻度で起きますか？"},
+ {s:7,en:"About how many customers a day?",jp:"1日にお客さんは何人くらいですか？"},
+ {s:7,en:"I see. That makes sense.",jp:"なるほど。たしかにそうですね。"},
+ {s:7,en:"That sounds hard.",jp:"それは大変ですね。"},
+ {s:7,en:"What's your name?",jp:"お名前は？",note:"聞いた名前を、そのあと会話で何度か使う"},
+ {s:7,en:"Nice to meet you, Ama.",jp:"よろしくお願いします、アマさん。"},
+ {s:7,en:"Go ahead, tap it.",jp:"どうぞ、押してみてください。"},
+ {s:7,en:"Now look — it's already on the owner's screen.",jp:"ほら、もうオーナーの画面に出ています。"},
+ {s:7,en:"I don't want to promise that today. Let me check first.",jp:"今日は約束したくないので、先に確認させてください。"},
+ {s:7,en:"Thank you for your time. I'll message you today.",jp:"お時間ありがとうございました。今日連絡します。"}
 ];
 
 const GRAMMAR = [
  {t:"今のやり方を聞く：現在形 ＋ right now",p:"How do you ~ right now?",d:"毎日くり返していることは現在形で聞く。right now / at the moment を付けると「今は」がはっきりする。答えも現在形で返ってくる（We usually ~）。",ex:[["How do you count the stock right now?","今、在庫はどうやって数えていますか？"],["Who closes the till?","レジは誰が締めますか？"],["We usually write it in a notebook.","いつもはノートに書いています。（相手の答え）"]]},
  {t:"困った経験を聞く：Do you ever ~? / Have you ever ~?",p:"Do you ever ~? ／ Have you ever + 過去分詞?",d:"ever は「たまにでも・一度でも」。Do you ever ~? は今もときどき起きるか、Have you ever ~? はこれまでに一度でもあったかを聞く。",ex:[["Do you ever run out of rice?","お米を切らすことはありますか？"],["Have you ever lost money from the till?","レジのお金がなくなったことはありますか？"],["Do your staff ever come in late?","スタッフが遅れて来ることはありますか？"]]},
- {t:"仕組みを説明する：If ＋ 現在形, 現在形",p:"If A happens, B happens.",d:"アプリの「いつもこう動く」は if のあとも主文も現在形でよい。will を入れなくても通じる。",ex:[["If someone is late, you get a notification.","誰かが遅れたら、通知が来ます。"],["If the till is short, you see who closed it.","レジが足りなければ、誰が締めたか分かります。"],["If the internet goes down, the POS still works.","ネットが切れても、POS は動きます。"]]},
- {t:"物が主語の説明：受け身 be ＋ 過去分詞",p:"~ is recorded / is taken / is deleted",d:"「誰がやるか」より「何が起きるか」を言いたい時に使う。アプリの説明で一番よく使う形。",ex:[["Every sale is recorded.","売上は全部記録されます。"],["A photo is taken when staff clock in.","打刻すると写真が撮られます。"],["Photos are deleted after 60 days.","写真は60日で消えます。"]]},
- {t:"〜するまで…できない：can't A until B",p:"can't A until + 主語 + have 過去分詞",d:"until のあとは「終わったこと」なので現在完了をよく使う。在庫カウントとレジ締めの説明で使える。",ex:[["Staff can't clock out until they've counted the stock.","在庫を数えるまで退勤できません。"],["You can't see the expected cash until you enter your count.","数えた額を入れるまで、あるはずの額は見えません。"]]},
+ {t:"仕組みを説明する：If ＋ 現在形, 現在形",p:"If A happens, B happens.",d:"アプリの「いつもこう動く」は if のあとも主文も現在形でよい。will を入れなくても通じる。",ex:[["If someone is late, you get a notification.","誰かが遅れたら、通知が来ます。"],["If the till is short, you see who closed it.","レジが足りなければ、誰が締めたか分かります。"],["If nobody counts the stock, you get a notification.","だれも在庫を数えなければ、知らせが来ます。"]]},
+ {t:"物が主語の説明：受け身 be ＋ 過去分詞",p:"~ is recorded / is taken / is deleted",d:"「誰がやるか」より「何が起きるか」を言いたい時に使う。アプリの説明で一番よく使う形。",ex:[["Every clock-in is recorded.","出勤は全部記録されます。"],["A photo is taken when staff clock in.","打刻すると写真が撮られます。"],["Photos are deleted after 60 days.","写真は60日で消えます。"]]},
+ {t:"〜するまで…できない：can't A until B",p:"can't A until + 主語 + have 過去分詞",d:"until のあとは「終わったこと」なので現在完了をよく使う。レジ締めと準備の説明で使える。",ex:[["We can't set it up until we've got your menu.","メニューをいただくまで、設定できません。"],["You can't see the expected cash until you enter your count.","数えた額を入れるまで、あるはずの額は見えません。"]]},
  {t:"「〜だけ」：only の位置",p:"Only A ~ ／ You only ~",d:"only は限定したい語のすぐ前に置く。Only items below the red line（🔴ラインより下の物だけ）、You only turn on（ON にするだけ）。",ex:[["Only items below the red line go on the list.","🔴ラインより下の物だけがリストに出ます。"],["You only turn on what you need.","要る物だけ ON にします。"],["Only customers who opt in get the SMS.","同意したお客さんだけに SMS が届きます。"]]},
  {t:"丁寧にお願いする：Could you ~? / Can I ~? / Would you mind ~ing?",p:"Could you + 動詞? ／ Can I + 動詞? ／ Would you mind + 動詞ing?",d:"Could you は相手にしてもらう、Can I は自分がしてよいかを聞く。Would you mind ~ing? は一番やわらかく、答えの No は「いいですよ」の意味になる。",ex:[["Could you show me your stock sheet?","在庫の表を見せてもらえますか？"],["Can I take a quick look?","ちょっと見てもいいですか？"],["Would you mind showing me the till?","レジを見せていただいてもいいですか？"]]},
  {t:"その場で約束する：I'll ~ / Let me ~",p:"I'll + 動詞 ／ Let me + 動詞",d:"その場で決めたことは will（I'll）。Let me ~ は「〜させてください」で、確認や説明を申し出るときに便利。",ex:[["Let me check.","確認させてください。"],["I'll send you the answer today.","今日中に答えを送ります。"],["Let me show you how it works.","どう動くかお見せします。"]]},
  {t:"正直に言う：not ~ yet / be working on / It depends on ~",p:"~ isn't ready yet. ／ We're working on ~. ／ It depends on ~.",d:"まだ無い機能や、日数が約束できないことを、嘘にせず言う形。営業で言いすぎないための文法。",ex:[["The monthly report isn't ready yet.","月のレポートはまだできていません。"],["We're working on the delivery site.","配達のサイトは今作っています。"],["It depends on Google's verification.","Google の本人確認しだいです。"]]},
  {t:"理由・目的をつなぐ：so ／ so that",p:"A, so B（だからB）／ A so that B（Bになるように A）",d:"so は結果、so that は目的。どちらも説明を1文で済ませられる。",ex:[["It runs in the browser, so there's nothing to install.","ブラウザで動くので、インストールは要りません。"],["Staff use the shop phone so that they can't clock in from home.","家から打刻できないように、店のスマホを使います。"]]},
- {t:"お金と数字の読み方",p:"GH₵150 → a hundred and fifty cedis",d:"小数のお金は「セディ＋ペセワ」で読む。1,500 は fifteen hundred とも言う。% は percent。",ex:[["It's a hundred and fifty cedis a month.","月150セディです。（GH₵150）"],["Two cedis fifty per plate.","1皿2.50セディ。（GH₵2.50）"],["Fifteen hundred cedis a day.","1日1,500セディ。（GH₵1,500）"],["From forty to forty-five percent.","40%から45%へ。"]]},
+ {t:"お金と数字の読み方",p:"GH₵200 → two hundred cedis",d:"小数のお金は「セディ＋ペセワ」で読む。1,500 は fifteen hundred とも言う。% は percent。",ex:[["It's two hundred cedis a month.","月200セディです。（GH₵200）"],["A hundred and fifty cedis.","150セディ。（GH₵150）"],["Two cedis fifty per plate.","1皿2.50セディ。（GH₵2.50）"],["Fifteen hundred cedis a day.","1日1,500セディ。（GH₵1,500）"],["From forty to forty-five percent.","40%から45%へ。"]]},
  {t:"比べる：比較級・最上級",p:"more ~ than ／ the most ~",d:"どの機能が一番役立つか、どちらが多いかを聞くときに使う。",ex:[["Which feature would help you the most?","どの機能が一番助かりますか？"],["Is lunch busier than dinner?","お昼は夜より忙しいですか？"],["Is MoMo more common than card here?","ここではカードより MoMo が多いですか？"]]}
 ];
 
@@ -453,10 +482,10 @@ const NGOK = [
 /* お店の人が言いそうなこと（聞き取り用）。ガーナ英語の言い回しを少し混ぜてある */
 const OWNER = [
  {en:"Please, how much is it?",jp:"すみません、いくらですか？",note:"Please を文頭に置くのはガーナ英語の丁寧な切り出し"},
- {en:"How much do I pay every month?",jp:"毎月いくら払うの？",reply:"It's 150 cedis a month per restaurant."},
+ {en:"How much do I pay every month?",jp:"毎月いくら払うの？",reply:"It's 200 cedis a month for everything."},
  {en:"Is it by force to use everything?",jp:"全部使わないといけないの？",note:"by force＝強制で（ガーナ英語）",reply:"You only turn on the features you need."},
  {en:"My boys don't know phone well.",jp:"うちの若い子たちはスマホに詳しくないよ。",note:"my boys / my girls＝自分の店のスタッフ。a phone の a が落ちることがある",reply:"They just tap their name. That's all."},
- {en:"The light goes off every time. How will it work?",jp:"しょっちゅう停電するけど、どうやって動くの？",reply:"You can still sell. It sends the data when the connection comes back."},
+ {en:"The light goes off every time. How will it work?",jp:"しょっちゅう停電するけど、どうやって動くの？",reply:"Your stock count stays on the phone, and it's sent when the connection comes back."},
  {en:"We are managing with the book.",jp:"ノートでなんとかやってるよ。",note:"We are managing＝なんとかやっている",reply:"That's fine. The app adds everything up for you, so you don't have to."},
  {en:"Chale, I don't have time now. Come back tomorrow.",jp:"ねえ、今は時間ないよ。明日また来て。",note:"Chale＝親しい呼びかけ（ねえ・おい）"},
  {en:"Who are you people?",jp:"あなたたちはどこの人？",note:"you people は失礼な意味ではなく「あなたたち」"},
@@ -490,7 +519,7 @@ const ACCENT = [
 ];
 
 /*REAL-START*/
-/* 本物のガーナ英語（2026-11-30 の WhatsApp 音声）。公開版にも入れる（鷹影さんが自分のスマホで使うだけ。2026-12-02 了承） */
+/* 本物のガーナ英語（2026-11-30 の WhatsApp 音声）。公開版にも入れる（2026-12-02 了承） */
 const REAL={src:"voice-1130.mp4",title:"動画で宣伝してくれる人の音声（11/30）",lead:"ガーナ人のクリエイターが、Kofi Rice を自分の動画で宣伝したいと話している音声です。文字は自動で起こしたもので、聞き違いがあるかもしれません（印の付いた行）。",
 segs:[
  {s:2.2,e:14.5,en:"So, for the smallest thing I've done, it's just like part of the promotion I want to do for you guys.",jp:"で、ぼくがやったちょっとしたことは、君たちのためにやりたい宣伝の一部みたいなものなんだ。",note:"you guys＝君たち（親しい言い方の複数の you）",unsure:1},
