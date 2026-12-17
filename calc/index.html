@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your shop — what it adds up to</title>
+<meta name="claude:search" content="A restaurant savings calculator. Enter staff count, average order, plates sold a day and the monthly price, and it shows the money lost or missed each month next to the price, with a card for each item. Light beige page with white and green cards, like a sales slide.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans", "Segoe UI", Arial, sans-serif; color: #1d1d1f; background: #f3f1ec; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 22px 16px 32px; }
+  .eyebrow { color: #2f5bd3; font-weight: 700; font-size: 12px; letter-spacing: .04em; margin-bottom: 6px; }
+  h1 { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+  .card { background: #fff; border: 1px solid #e2dfd8; border-radius: 10px; padding: 14px; }
+  .inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+  .inputs label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+  .inputs input { width: 100%; font-size: 22px; font-weight: 800; padding: 8px 10px; border: 1.5px solid #cfcac0; border-radius: 8px; background: #fff; color: #1d1d1f; }
+  .inputs input:focus { outline: none; border-color: #2f5bd3; }
+  .inputs .hint { font-size: 11px; color: #777; margin-top: 4px; }
+  .tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 12px; color: #666; }
+  .tools button { font: inherit; font-weight: 700; color: #2f5bd3; background: none; border: 1.5px solid #2f5bd3; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #e6e2d9; color: #555; }
+  .tag.live { background: #2f5bd3; color: #fff; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .compare .lbl { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .big { font-size: 40px; font-weight: 800; line-height: 1.05; }
+  .compare .sub { font-size: 12px; color: #555; margin-top: 4px; }
+  .pay { background: #e7f2ea; border: 1.5px solid #17734a; }
+  .red { color: #d1243c; } .green { color: #17734a; }
+  .payback { margin-bottom: 18px; font-size: 14px; }
+  .payback b { font-size: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .item b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .item span { display: block; font-size: 12px; color: #555; line-height: 1.4; min-height: 34px; }
+  .item .v { font-size: 17px; font-weight: 800; margin-top: 8px; }
+  .item.gain { background: #e7f2ea; border: 1.5px solid #17734a; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .how b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .how span { font-size: 13px; color: #444; line-height: 1.45; }
+  .foot { font-size: 11px; color: #6b6b6b; margin-top: 14px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .inputs { grid-template-columns: 1fr 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .how { grid-template-columns: 1fr; }
+    .big { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">YOUR SHOP</div>
+  <h1>Put in your numbers — see what it adds up to.</h1>
+
+  <div class="inputs">
+    <div class="card"><label for="staff">Staff</label><input id="staff" type="number" inputmode="numeric" min="1" step="1"><div class="hint">people</div></div>
+    <div class="card"><label for="avg">Average order</label><input id="avg" type="number" inputmode="decimal" min="1" step="1"><div class="hint">GH₵ a plate</div></div>
+    <div class="card"><label for="plates">Plates sold a day</label><input id="plates" type="number" inputmode="numeric" min="1" step="1"><div class="hint">orders, about</div></div>
+    <div class="card"><label for="fee">Monthly price</label><input id="fee" type="number" inputmode="numeric" min="0" step="10"><div class="hint">GH₵ a month</div></div>
+  </div>
+  <div class="tools">
+    <span id="mode" class="tag">Example shop</span>
+    <button id="reset" type="button">Back to the example</button>
+  </div>
+
+  <div class="compare">
+    <div class="card"><div class="lbl">Lost or missed now</div><div class="big red" id="total"></div><div class="sub">a month</div></div>
+    <div class="card pay"><div class="lbl">You pay</div><div class="big green" id="feeOut"></div><div class="sub" id="ratio"></div></div>
+  </div>
+  <div class="payback" id="payback"></div>
+
+  <div class="grid">
+    <div class="card item"><b>Photo clock-in</b><span id="t-late"></span><div class="v red" id="v-late"></div></div>
+    <div class="card item"><b>Stock counts</b><span id="t-out"></span><div class="v red" id="v-out"></div></div>
+    <div class="card item"><b>Buying list</b><span id="t-waste"></span><div class="v red" id="v-waste"></div></div>
+    <div class="card item"><b>Food cost %</b><span id="t-food"></span><div class="v red" id="v-food"></div></div>
+    <div class="card item gain"><b>Homepage and Maps</b><span>1 more new customer a day</span><div class="v green" id="v-home"></div></div>
+    <div class="card item gain"><b>Stamp card</b><span>10 regulars come back once a week</span><div class="v green" id="v-stamp"></div></div>
+  </div>
+
+  <div class="how">
+    <div class="card"><b>Use only what you like</b><span>Start with the one you like. Already using something? Keep it — no need to cancel anything. Add more when you want.</span></div>
+    <div class="card"><b>Nothing to install</b><span>It opens in the phone’s browser, like a website. No download, no app store — on the phone you already have.</span></div>
+    <div class="card"><b>Set up for your shop</b><span>Your dishes, your staff, your red lines. We set it up with you, and change it when you ask. You decide.</span></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+  // Example shop (same as the sales deck, p18): 6 staff, GH₵50 a plate, 30 plates a day (GH₵1,500 a day), food bought = 40% of sales.
+  var EX = { staff: 6, avg: 50, plates: 30, fee: 300 };
+  var LATE_PER_STAFF = 212 / 6;   // 30 minutes late every day, minimum wage (deck p4: GH₵212 for 6 staff)
+  var WEEKS = 52 / 12;            // weeks in a month
+  var DAYS = 30;
+  var FOOD_SHARE = 0.40;          // food bought = 40% of sales
+  var ids = ['staff', 'avg', 'plates', 'fee'];
+
+  function fmt(n) { return 'GH₵ ' + Math.round(n).toLocaleString('en-US'); }
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function set(id, t) { document.getElementById(id).textContent = t; }
+
+  function calc() {
+    var s = num('staff'), a = num('avg'), p = num('plates'), fee = num('fee');
+    var sales = a * p;                                  // a day
+    var late = LATE_PER_STAFF * s;
+    var out = 15 * a * WEEKS;                           // 15 customers leave, once a week
+    var waste = 0.03 * FOOD_SHARE * sales * DAYS;       // 3% of food bought goes bad
+    var food = 0.05 * sales * DAYS;                     // food cost 40% -> 45% of sales
+    var home = a * DAYS;                                // 1 more customer a day
+    var stamp = 10 * 4 * a;                             // 10 regulars x 4 visits a month
+    var loss = late + out + waste + food, gain = home + stamp, total = loss + gain;
+
+    set('t-late', s + ' staff, 30 minutes late every day');
+    set('t-out', 'Food runs out once a week and 15 people leave');
+    set('t-waste', '“Just in case”, 3% of the food goes bad');
+    set('t-food', 'Food goes from 40% to 45% of sales');
+    set('v-late', fmt(late) + ' a month');
+    set('v-out', fmt(out) + ' a month');
+    set('v-waste', fmt(waste) + ' a month');
+    set('v-food', fmt(food) + ' a month');
+    set('v-home', '+' + fmt(home) + ' a month');
+    set('v-stamp', '+' + fmt(stamp) + ' a month');
+    set('total', fmt(total));
+    set('feeOut', fmt(fee));
+    set('ratio', fee > 0 && total > 0 ? 'a month — about 1/' + Math.floor(total / fee) + ' of that' : 'a month');
+    var n = a > 0 ? Math.ceil(fee / a) : 0;
+    document.getElementById('payback').innerHTML = 'Pays for itself with just <b>' + n + ' more plates a month</b> (' + fmt(a) + ' × ' + n + ').';
+    set('foot', 'Losses you could cut: ' + fmt(loss) + ' (clock-in, stock, buying, food cost) + new sales ' + fmt(gain) +
+      ' (homepage, regulars). Sales ' + fmt(sales) + ' a day, food bought = 40% of sales. Our reading — an estimate, not a promise.');
+
+    var isEx = s === EX.staff && a === EX.avg && p === EX.plates && fee === EX.fee;
+    var m = document.getElementById('mode');
+    m.textContent = isEx ? 'Example shop' : 'Your shop';
+    m.className = isEx ? 'tag' : 'tag live';
+  }
+
+  function reset() { ids.forEach(function (id) { document.getElementById(id).value = EX[id]; }); calc(); }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
+  document.getElementById('reset').addEventListener('click', reset);
+  reset();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

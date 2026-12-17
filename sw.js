@@ -1,6 +1,6 @@
 // 店まわり英語帳：一度開けば電波が無くても使えるようにする
-const CACHE = "misemawari-20261208162801";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./voice-1130.mp4"];
+const CACHE = "misemawari-20261217165502";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./voice-1130.mp4", "./calc/"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -20,12 +20,15 @@ self.addEventListener("fetch", e => {
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/index.html");
   if (isPage) {
     // ページはネット優先（直した中身がすぐ届く）。つながらなければ保存した物を出す
+    // 計算ページ（calc/）は英語帳とは別に保存する（英語帳の保存を上書きしない）
+    const isCalc = url.pathname.includes("/calc/");
+    const key = isCalc ? "./calc/" : "./index.html";
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put("./index.html", copy));
+        caches.open(CACHE).then(c => c.put(key, copy));
         return res;
-      }).catch(() => caches.match("./index.html"))
+      }).catch(() => caches.match(key))
     );
     return;
   }
