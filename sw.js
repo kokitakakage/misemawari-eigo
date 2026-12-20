@@ -1,5 +1,5 @@
 // 店まわり英語帳：一度開けば電波が無くても使えるようにする
-const CACHE = "misemawari-20261220183038";
+const CACHE = "misemawari-20261220191306";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./voice-1130.mp4", "./calc/"];
 
 self.addEventListener("install", e => {
@@ -17,6 +17,11 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // 声の一覧（list.json）は教材を足すと変わるので、ネット優先
+  if (url.pathname.endsWith("/list.json")) {
+    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; }).catch(() => caches.match(req)));
+    return;
+  }
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/index.html");
   if (isPage) {
     // ページはネット優先（直した中身がすぐ届く）。つながらなければ保存した物を出す

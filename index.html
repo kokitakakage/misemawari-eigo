@@ -73,6 +73,10 @@ header.top{display:grid;gap:14px;padding-bottom:16px}
 .speed{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
 .speed button{border:0;background:none;padding:6px 12px;font-size:12px}
 .speed button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.vox{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:10px 0 0}
+.vox span{font-size:12px;color:var(--muted);margin-right:2px}
+.vox button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink)}
+.vox button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .stampcard{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;flex-wrap:wrap}
 .stamps{display:grid;grid-template-columns:repeat(10, 22px);gap:6px}
 .stamp{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line)}
@@ -252,12 +256,20 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <div class="brand">
       <div>
         <h1>店まわり英語帳</h1>
-        <p class="sub">店まわりアプリの営業の英語と、練習場のコーチの英語。録音を「音読」タブで速音読・シャドーイング</p>
+        <p class="sub">店まわりアプリの営業の英語と、練習場のコーチの英語。「音読」タブで速音読・シャドーイング</p>
       </div>
       <div class="speed" role="group" aria-label="読み上げの速さ">
-        <button id="sp-normal" data-act="speed" data-v="0">ふつう</button>
-        <button id="sp-slow" data-act="speed" data-v="1">ゆっくり</button>
+        <button id="sp-0" data-act="speed" data-v="0">ゆっくり</button>
+        <button id="sp-1" data-act="speed" data-v="1">ふつう</button>
+        <button id="sp-2" data-act="speed" data-v="2">はやめ</button>
       </div>
+    </div>
+    <div class="vox" role="group" aria-label="読む声" id="voxsw">
+      <span>声</span>
+      <button data-act="vox" data-v="gh">ガーナ寄り</button>
+      <button data-act="vox" data-v="de">ドイツなまり</button>
+      <button data-act="vox" data-v="us">アメリカ</button>
+      <button data-act="vox" data-v="dev">端末</button>
     </div>
     <div class="stampcard" id="stampcard"></div>
   </header>
@@ -442,7 +454,64 @@ const VOCAB = [
  {c:6,en:"bib(s)",jp:"ビブス",ex:"The bibs are washed. You can take them.",exjp:"ビブスは洗ってある。持っていっていい。"},
  {c:6,en:"jersey",jp:"ユニフォームの上",ex:"Tomorrow, everyone wears the green jersey.",exjp:"明日は全員、緑のユニフォーム。"},
  {c:6,en:"pick up (the phone)",jp:"電話に出る",ex:"If I don't pick up, send me a message.",exjp:"電話に出なかったら、メッセージを送って。"},
- {c:6,en:"go down to ~",jp:"〜まで減る",ex:"The number will go down to sixteen.",exjp:"人数は16人まで減る。"}
+ {c:6,en:"go down to ~",jp:"〜まで減る",ex:"The number will go down to sixteen.",exjp:"人数は16人まで減る。"},
+ {c:6,en:"share the pitch",jp:"ピッチを分け合う",ex:"We have to share the pitch with the league team.",exjp:"リーグのチームとピッチを分けないといけない。"},
+ {c:6,en:"cut off",jp:"（場所を）削る・区切る",ex:"He's cutting off a bit here and a bit over there.",exjp:"こっちを少し、あっちを少し削っている。"},
+ {c:6,en:"I expected it.",jp:"こうなると思っていた",ex:"It's different from the plan, but I expected it.",exjp:"予定と違うけど、こうなると思っていた。"},
+ {c:6,en:"set up (an exercise)",jp:"（練習の）準備をする",ex:"Nobody told him to set up the exercise.",exjp:"だれも彼に練習の準備を頼んでいない。"},
+ {c:6,en:"passing drill",jp:"パス練習",ex:"We do a passing drill with eight players.",exjp:"8人でパス練習をする。"},
+ {c:6,en:"first touch",jp:"ファーストタッチ",ex:"Focus on your first touch.",exjp:"ファーストタッチに集中して。"},
+ {c:6,en:"open your body",jp:"体を開く",ex:"Open your body before the ball comes.",exjp:"ボールが来る前に体を開いて。"},
+ {c:6,en:"follow your pass",jp:"パスを出したら走る",ex:"Pass with the right foot, then follow your pass.",exjp:"右足でパスして、パスについて走る。"},
+ {c:6,en:"neutral player",jp:"フリーマン（どちらの味方にもなる選手）",ex:"Join us as a neutral player for the four against four.",exjp:"4対4にフリーマンで入って。"},
+ {c:6,en:"former player",jp:"元選手",ex:"He's a former player from the first batch.",exjp:"彼は1期生の元選手だ。"},
+ {c:6,en:"the first batch",jp:"1期生",ex:"He was in the first batch of the academy.",exjp:"彼はアカデミーの1期生だった。"},
+ {c:6,en:"ACL injury",jp:"前十字じん帯のけが",ex:"He went to the UK, but he got an ACL injury.",exjp:"イギリスに行ったが、前十字じん帯をけがした。"},
+ {c:6,en:"get gray hairs",jp:"（心配で）白髪が増える",ex:"If we wait too long, we get gray hairs.",exjp:"待ちすぎると白髪が増える。"},
+ {c:6,en:"bad touch",jp:"トラップのミス",ex:"Is it a bad touch, or is the pitch bad?",exjp:"トラップのミスか、ピッチが悪いのか？"},
+ {c:6,en:"use both feet",jp:"両足を使う",ex:"He can use both feet.",exjp:"彼は両足を使える。"},
+ {c:6,en:"his qualities",jp:"その選手の持ち味",ex:"His qualities are the defending.",exjp:"彼の持ち味は守備だ。"},
+ {c:6,en:"winger",jp:"ウイング",ex:"He's a left winger, but I need a right foot.",exjp:"彼は左ウイングだが、右足の選手がほしい。"},
+ {c:6,en:"cross",jp:"クロス",ex:"He's fast, and his crosses are good.",exjp:"速いし、クロスもいい。"},
+ {c:6,en:"defense line",jp:"守備のライン",ex:"Now he understands the defense line.",exjp:"今は守備のラインを分かっている。"},
+ {c:6,en:"on trial",jp:"テスト中（練習参加中）",ex:"This player is on trial.",exjp:"この選手はテスト中だ。"},
+ {c:6,en:"pay attention (to ~)",jp:"（〜を）ちゃんと聞く・注意を向ける",ex:"Did you pay attention to the coach?",exjp:"コーチの話をちゃんと聞いていた？"},
+ {c:6,en:"attitude",jp:"態度・取り組む姿勢",ex:"They will never succeed if they don't change the attitude.",exjp:"態度を変えなければ、絶対に成功しない。"},
+ {c:6,en:"succeed",jp:"成功する",ex:"Only a few players succeed in Europe.",exjp:"ヨーロッパで成功する選手はわずかだ。"},
+ {c:6,en:"deal with ~",jp:"〜に対応する・耐える",ex:"Some players can't deal with direct coaching.",exjp:"はっきり言われる指導に耐えられない選手もいる。"},
+ {c:6,en:"be addicted to ~",jp:"〜にはまっている",ex:"He's addicted to his phone.",exjp:"彼はスマホにはまっている。"},
+ {c:6,en:"to your face",jp:"面と向かって",ex:"I tell you straight to your face.",exjp:"面と向かってはっきり言う。"},
+ {c:6,en:"be direct",jp:"はっきり言う",ex:"I come from Europe, so I'm very direct.",exjp:"ヨーロッパから来たので、とてもはっきり言う。"},
+ {c:6,en:"astroturf",jp:"人工芝",ex:"They have a very new astroturf.",exjp:"とても新しい人工芝がある。"},
+ {c:6,en:"a pipeline of players",jp:"次々に入ってくる選手の流れ",ex:"It feels like a pipeline of players coming in.",exjp:"選手が次々に流れこんでくる感じだ。"},
+ {c:6,en:"lifestyle",jp:"生活のしかた",ex:"Your lifestyle doesn't match your aims.",exjp:"君の生活は目標と合っていない。"},
+ {c:6,en:"Whose fault is it?",jp:"だれのせい？",ex:"You sit on the bench. Whose fault is it?",exjp:"ベンチに座ることになる。だれのせいだ？"},
+ {c:6,en:"discipline",jp:"規律・決まりを守ること",ex:"Discipline is more important than skill.",exjp:"技術より、決まりを守ることが大事だ。"},
+ {c:6,en:"self-discipline",jp:"自分を律すること",ex:"Rest is also self-discipline.",exjp:"休むことも自分を律することだ。"},
+ {c:6,en:"overnight",jp:"一晩で・すぐに",ex:"You can't change everything overnight.",exjp:"全部を一晩で変えることはできない。"},
+ {c:6,en:"by European standards",jp:"ヨーロッパの基準では",ex:"By European standards, this pitch is very bad.",exjp:"ヨーロッパの基準では、このピッチはとても悪い。"},
+ {c:6,en:"pity",jp:"（人を）かわいそうに思って甘くする",ex:"We will not pity you.",exjp:"甘くはしないよ。"},
+ {c:6,en:"on silent",jp:"（スマホを）マナーモードで",ex:"Put your phone on silent.",exjp:"スマホをマナーモードにして。"},
+ {c:6,en:"tightness",jp:"（筋肉の）張り",ex:"If you feel tightness, tell me.",exjp:"張りを感じたら言って。"},
+ {c:6,en:"age group",jp:"年齢のグループ",ex:"There are four age groups.",exjp:"年齢のグループは4つある。"},
+ {c:6,en:"best-case scenario",jp:"いちばんうまくいった場合",ex:"In the best-case scenario, we have 25 players.",exjp:"いちばんうまくいけば、25人そろう。"},
+ {c:6,en:"spare (equipment)",jp:"予備の（道具）",ex:"Do we have spare balls?",exjp:"予備のボールはある？"},
+ {c:6,en:"loan deal",jp:"期限つき移籍",ex:"He went to Europe on a loan deal.",exjp:"彼は期限つき移籍でヨーロッパへ行った。"},
+ {c:6,en:"set up an academy",jp:"アカデミーを作る",ex:"He wants to set up an academy in the Gambia.",exjp:"彼はガンビアにアカデミーを作りたい。"},
+ {c:6,en:"invest in ~",jp:"〜にお金をかける",ex:"The owner invested in one player.",exjp:"オーナーは1人の選手にお金をかけた。"},
+ {c:6,en:"former captain",jp:"元キャプテン",ex:"He was a former captain of the team.",exjp:"彼はチームの元キャプテンだった。"},
+ {c:6,en:"exceptional",jp:"ずば抜けた",ex:"The coaches said he was exceptional.",exjp:"コーチたちは彼がずば抜けていると言った。"},
+ {c:6,en:"outstanding",jp:"とてもすぐれた",ex:"For Africa, this place is outstanding.",exjp:"アフリカとしては、ここはとてもすぐれている。"},
+ {c:6,en:"dressing room",jp:"ロッカールーム（更衣室）",ex:"We have a dressing room and a projector.",exjp:"ロッカールームとプロジェクターがある。"},
+ {c:6,en:"video analysis",jp:"映像分析",ex:"We can do video analysis here.",exjp:"ここで映像分析ができる。"},
+ {c:6,en:"business card",jp:"名刺",ex:"Here's my business card.",exjp:"これが私の名刺です。"},
+ {c:6,en:"be tough",jp:"きびしくする",ex:"Sometimes you have to be very tough.",exjp:"ときには、とてもきびしくしないといけない。"},
+ {c:6,en:"leave it",jp:"放っておく",ex:"He broke it and just left it.",exjp:"壊して、そのまま放っておいた。"},
+ {c:6,en:"Anything else?",jp:"ほかに何かある？",ex:"Black jerseys in the bag. Anything else?",exjp:"黒いユニフォームは袋へ。ほかに何かある？"},
+ {c:6,en:"Well done.",jp:"よくやった",ex:"For today, well done.",exjp:"今日はよくやった。"},
+ {c:6,en:"Man on!",jp:"（後ろから）敵が来てる！",ex:"Man on! Turn back!",exjp:"敵が来てる！戻せ！"},
+ {c:6,en:"Switch it!",jp:"サイドを変えろ！",ex:"Switch it! The left side is open.",exjp:"サイドを変えろ！左が空いている。"},
+ {c:6,en:"Push up!",jp:"ラインを上げろ！",ex:"Push up, defenders!",exjp:"ディフェンス、ラインを上げろ！"}
 ];
 
 const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング","会話をつなぐ","練習場で"];
@@ -588,7 +657,30 @@ const PHRASES = [
  {s:8,en:"Play fair!",jp:"フェアにやろう！"},
  {s:8,en:"There is no break until I tell you there's a break.",jp:"私が休みと言うまで休みはない。"},
  {s:8,en:"Make sure the coaches have your numbers.",jp:"コーチが君の番号を持っているか、必ず確かめて。"},
- {s:8,en:"The black shirts stay here. I take the green jerseys home and wash them.",jp:"黒いシャツはここに置く。緑のユニフォームは家に持ち帰って洗う。"}
+ {s:8,en:"The black shirts stay here. I take the green jerseys home and wash them.",jp:"黒いシャツはここに置く。緑のユニフォームは家に持ち帰って洗う。"},
+ {s:8,en:"Pass, open, pass, open.",jp:"パス、開く、パス、開く。"},
+ {s:8,en:"Eight players here, eight players there.",jp:"8人こっち、8人あっち。"},
+ {s:8,en:"Bring all four small goals over there, please.",jp:"小さいゴール4つを全部あっちへ運んで。"},
+ {s:8,en:"Stretching first, then passing.",jp:"まずストレッチ、それからパス。"},
+ {s:8,en:"Follow your pass!",jp:"パスしたら走れ！"},
+ {s:8,en:"Use your right foot.",jp:"右足を使って。"},
+ {s:8,en:"Did you pay attention?",jp:"ちゃんと聞いてた？"},
+ {s:8,en:"Show me.",jp:"やって見せて。"},
+ {s:8,en:"Join us as a neutral player.",jp:"フリーマンで入って。"},
+ {s:8,en:"Tomorrow we play eight against eight.",jp:"明日は8対8。"},
+ {s:8,en:"Everyone wears the green jersey tomorrow.",jp:"明日は全員緑のユニフォーム。"},
+ {s:8,en:"Put your phone on silent and sleep.",jp:"スマホをマナーモードにして寝て。"},
+ {s:8,en:"If you feel tightness, tell me.",jp:"張りを感じたら言って。"},
+ {s:8,en:"Do we have spare balls?",jp:"予備のボールはある？"},
+ {s:8,en:"Anything else? No. Well done today.",jp:"ほかには？ないね。今日はよくやった。"},
+ {s:8,en:"Man on! Turn!",jp:"敵が来てる！前を向け！",note:"ピッチの声"},
+ {s:8,en:"Switch it! Keep it up!",jp:"サイドを変えろ！その調子！",note:"ピッチの声"},
+ {s:8,en:"Who is the best player on your team?",jp:"君のチームでいちばんいい選手はだれ？"},
+ {s:8,en:"What position do you play?",jp:"ポジションはどこ？"},
+ {s:8,en:"Which foot do you use?",jp:"どっちの足を使う？"},
+ {s:8,en:"How long have you been playing?",jp:"サッカーはどれくらいやっているの？"},
+ {s:8,en:"I'm here to help you.",jp:"君たちを助けるためにここにいる。",note:"自分の立場を伝えるとき"},
+ {s:8,en:"I didn't catch the last part. Could you say it again?",jp:"最後の所が聞き取れませんでした。もう一度言ってもらえますか？"}
 ];
 
 const GRAMMAR = [
@@ -673,49 +765,109 @@ const LINKS = [
   ["come‿in late","カミン レイト","遅れて来る"],
   ["Tap‿on your name.","タッポン ヨー ネイム","名前を押して。"],
   ["Get‿it‿on WhatsApp.","ゲリロン ワッツアップ","WhatsApp で受け取って。"],
-  ["Clock‿in‿on the shop phone.","クロッキノン ザ ショップ フォウン","店のスマホで打刻して。"]]},
+  ["Clock‿in‿on the shop phone.","クロッキノン ザ ショップ フォウン","店のスマホで打刻して。"],
+  ["Pick‿it‿up, guys!", "ピキタップ ガイズ", "拾って！"],
+  ["Come‿on!", "カモン", "さあ！行こう！"],
+  ["Clear‿it, please.", "クリアリッ プリーズ", "片づけて。"],
+  ["Put‿it‿over there.", "プリロウヴァ ゼア", "あっちに置いて。"],
+  ["Look‿at me.", "ルッカッ ミー", "こっちを見て。"],
+  ["Warm‿up first.", "ウォーマップ ファースト", "まずウォーミングアップ。"],
+  ["first‿of‿all", "ファースタヴォール", "まず最初に"],
+  ["Wait‿a minute.", "ウェイタ ミニッ(ト)", "ちょっと待って。"],
+  ["Keep‿it simple.", "キーピッ スィンプル", "シンプルに。"],
+  ["Hold‿on.", "ホウルドン", "待って。"],
+  ["Pass‿it back.", "パスィッ バック", "戻して（パスを返して）。"],
+  ["Stand‿up.", "スタンダップ", "立って。"],
+  ["Get‿in line.", "ゲリン ライン", "並んで。"],
+  ["Send‿it‿across.", "センディラクロス", "逆サイドに送って。"]]},
  {t:"同じ音・近い音が続いたら、1回で言う",d:"前の語の終わりと次の語の始めが同じ（近い）音なら、1回だけ言って、少し長めにためる。",ex:[
   ["nex(t)‿time","ネクスタイム","次回"],
   ["stock‿count","ストッカウン(ト)","在庫を数えること"],
   ["Is the owner‿around?","イズィ オウナラウン(ド)","オーナーはいますか？"],
   ["I'll take‿care of it.","アイル テイケアロヴィッ","私がやります。"],
-  ["bad‿day","バッデイ","ついてない日"]]},
+  ["bad‿day","バッデイ","ついてない日"],
+  ["Let's‿start.", "レッスタート", "始めよう。"],
+  ["big‿game", "ビッゲイム", "大事な試合"],
+  ["last‿time", "ラスタイム", "前回"],
+  ["Take‿care.", "テイケア", "気をつけて。"],
+  ["good‿defense", "グッディフェンス", "いい守備"],
+  ["with‿this", "ウィディス", "これで"],
+  ["Stop‿playing.", "ストッ(プ)プレイング", "プレーをやめて。"],
+  ["right‿time", "ライタイム", "ちょうどいい時"]]},
  {t:"t・d のあとに you が来ると「チュ」「ジュ」",d:"t＋y は「チュ」、d＋y は「ジュ」に変わる。質問でとてもよく出る。",ex:[
   ["Could‿you show me?","クッジュ ショウミー","見せてもらえますか？"],
   ["Would‿you like to start?","ウッジュ ライク トゥ スタート","始めてみませんか？"],
   ["Did‿you eat?","ディジュ イー(ト)","食べた？"],
   ["Don't‿you have a website?","ドンチュ ハヴァ ウェブサイ(ト)","ホームページは無いんですか？"],
   ["What do you sell?","ワダヤ セル","何を売っていますか？"],
-  ["Nice to meet‿you.","ナイストゥ ミーチュ","はじめまして。"]]},
+  ["Nice to meet‿you.","ナイストゥ ミーチュ","はじめまして。"],
+  ["Got‿you.", "ガッチャ", "了解・分かった。"],
+  ["I'll let‿you know.", "アイル レッチュ ノウ", "知らせるね。"],
+  ["I need‿you here.", "アイ ニージュ ヒア", "ここにいてほしい。"],
+  ["Could‿you repeat that?", "クッジュ リピー(ト) ザッ(ト)", "もう一度言ってもらえますか？"],
+  ["Did‿you see that?", "ディジュ スィー ザッ(ト)", "今の見た？"],
+  ["I'll meet‿you there.", "アイル ミーチュ ゼア", "そこで会おう。"],
+  ["Can't‿you see?", "キャンチュ スィー", "見えないの？"],
+  ["Didn't‿you hear me?", "ディドゥンチュ ヒア ミー", "聞こえなかった？"]]},
  {t:"最後の t・d が消える",d:"子音が3つ続く所や文の終わりでは、t・d をほとんど言わない。ガーナ英語でもよく落ちる。",ex:[
   ["the nex(t) step","ザ ネクステップ","次の段階"],
   ["las(t) week","ラス ウィーク","先週"],
   ["I don'(t) know.","アイ ドンノウ","分かりません。"],
   ["firs(t) touch","ファース タッチ","ファーストタッチ"],
-  ["We mus(t) be strict.","ウィ マスビ ストリク(ト)","きびしくしないといけない。"]]},
+  ["We mus(t) be strict.","ウィ マスビ ストリク(ト)","きびしくしないといけない。"],
+  ["Don'(t) touch the ball.", "ドン タッチ ザ ボール", "ボールにさわらないで。"],
+  ["Jus(t) come over.", "ジャス カムオウヴァ", "とにかくこっちに来て。"],
+  ["las(t) season", "ラス スィーズン", "去年のシーズン"],
+  ["firs(t) half", "ファース ハーフ", "前半"],
+  ["lef(t) foot", "レフ フッ(ト)", "左足"],
+  ["righ(t) back", "ライ バック", "右サイドバック"],
+  ["I don'(t) like it.", "アイ ドン ライキッ(ト)", "気に入らない。"],
+  ["We mus(t) win.", "ウィ マス ウィン", "勝たないと。"]]},
  {t:"h が消えて前とつながる",d:"him・her・his・have の h は、文の途中だと消えやすい。",ex:[
   ["Tell‿(h)im to come.","テリム トゥ カム","彼に来るように言って。"],
   ["Ask‿(h)er first.","アスカー ファースト","先に彼女に聞いて。"],
   ["Give‿(h)im the ball.","ギヴィム ザ ボール","彼にボールを渡して。"],
-  ["What‿(h)ave you got?","ワラヴュ ガッ(ト)","何がある？"]]},
+  ["What‿(h)ave you got?","ワラヴュ ガッ(ト)","何がある？"],
+  ["Pass‿(h)im the ball.", "パスィム ザ ボール", "彼にパスして。"],
+  ["Ask‿(h)im again.", "アスキム アゲン", "もう一度彼に聞いて。"],
+  ["Is‿(h)e injured?", "イズィ インジャード", "彼はけが？"],
+  ["Tell‿(h)er I'm coming.", "テラー アイム カミン", "すぐ行くと彼女に伝えて。"],
+  ["What did‿(h)e say?", "ワッ ディディ セイ", "彼は何て言った？"]]},
  {t:"母音と母音のあいだに w・y が入る",d:"母音で終わって母音で始まるときは、間に軽く「ワ」「ヤ」が入ってつながる。",ex:[
   ["go‿(w)out","ゴウワウ(ト)","出かける"],
   ["do‿(w)it","ドゥーウィッ(ト)","それをやる"],
   ["I‿(y)am the coach.","アイヤム ザ コウチ","私がコーチです。"],
   ["the‿(y)end of the month","ズィエンドヴ ザ マンス","月末"],
-  ["three‿(y)or four","スリーヨー フォー","3つか4つ"]]},
+  ["three‿(y)or four","スリーヨー フォー","3つか4つ"],
+  ["two‿(w)or three times", "トゥーウォ スリー タイムズ", "2〜3回"],
+  ["Do‿(w)it again.", "ドゥーウィラゲン", "もう一回やって。"],
+  ["He‿(y)is fast.", "ヒーイズ ファスト", "彼は速い。"],
+  ["We‿(y)are late.", "ウィーヤー レイ(ト)", "遅れている。"],
+  ["Play‿(y)it wide.", "プレイイッ ワイド", "サイドに広げて。"],
+  ["Throw‿(w)it‿in.", "スロウウィティン", "スローインして。"]]},
  {t:"よく使う組み合わせは短くなる",d:"話し言葉では going to→gonna、want to→wanna のように短くなる。自分で言うときは元の形でよいが、聞いて分かるようにしておく。",ex:[
   ["I'm going to check.","アイム ガナ チェック","確認します。"],
   ["Do you want to try?","ドゥユ ワナ トライ","試してみたい？"],
   ["Let me see.","レミ スィー","ええと、見せて。"],
   ["Give me five minutes.","ギミ ファイヴ ミニッツ","5分ください。"],
   ["kind of busy","カインダ ビズィ","ちょっと忙しい"],
-  ["I'll take‿it from there.","アイル テイキッ フロム ゼア","そこからは私がやる。"]]},
+  ["I'll take‿it from there.","アイル テイキッ フロム ゼア","そこからは私がやる。"],
+  ["We're going to play eight against eight.", "ウィア ガナ プレイ エイタゲンス(ト) エイ(ト)", "8対8をやる。"],
+  ["You have to run.", "ユー ハフタ ラン", "走らないといけない。"],
+  ["Let me show you.", "レミ ショウユ", "やって見せる。"],
+  ["What are you doing?", "ワラユ ドゥーイン／ワッチャ ドゥーイン", "何してるの？"],
+  ["I've got to go.", "アイヴ ガラ ゴウ", "もう行かないと。"],
+  ["kind of tired", "カインダ タイアド", "ちょっと疲れた"]]},
  {t:"アメリカ英語の t は「ラ」、ガーナ英語ははっきり t",d:"アメリカ英語では母音にはさまれた t が「ラ」に近くなる（a lot of→アラロヴ）。ガーナ英語やイギリス英語は t をはっきり言うことが多い。同じ文でも聞こえ方が変わる。",ex:[
   ["a lot‿of food","アラロヴ フー(ド)（米）／ア ロット オヴ（ガーナ）","たくさんの食べ物"],
   ["What‿about Friday?","ワラバウ（米）／ワット アバウト（ガーナ）","金曜はどう？"],
   ["Get‿it?","ゲリッ（米）／ゲット イット（ガーナ）","分かった？"],
-  ["water","ワーラー（米）／ウォタ（ガーナ）","水"]]}
+  ["water","ワーラー（米）／ウォタ（ガーナ）","水"],
+  ["It doesn't matter.", "マラー（米）／マタ（ガーナ）", "気にしなくていい。"],
+  ["better than last week", "ベラー（米）／ベタ（ガーナ）", "先週よりいい"],
+  ["Get‿it‿out!", "ゲリラウ（米）／ゲッ イッ アウ（ガーナ）", "（ボールを）出せ！"]]},
+ {t:"数字と時間はひとかたまりで言う",d:"集合時間や人数は、数字と後ろの語をつなげて一息で言う。o'clock の o は前の語とつながる。",ex:[["at six‿o'clock", "アッ シックサクロック", "6時に"],["six thirty", "シックス サーティ", "6時半"],["eight‿against‿eight", "エイタゲンストエイ(ト)", "8対8"],["eleven‿against‿eleven", "イレヴナゲンスティレヴン", "11対11"],["one‿on‿one", "ワノンワン", "1対1"],["half‿an hour", "ハーファナワー", "30分"],["at ten‿o'clock tomorrow", "アッ テナクロック トゥモロウ", "明日10時に"],["fifteen minutes‿early", "フィフティーン ミニッツァーリー", "15分早く"]]},
+ {t:"ピッチで飛ぶ短い声（一息で言う）",d:"試合や練習中の声は、2〜3語を一気に言う。意味も覚えておくと、聞こえた瞬間に動ける。",ex:[["Man‿on!", "マノン", "（後ろから）敵が来てる！"],["Time!", "タイム", "まだ余裕あるよ！"],["Turn!", "ターン", "前を向け！"],["Switch‿it!", "スウィッチッ", "サイドを変えろ！"],["Keep‿it!", "キーピッ", "キープしろ！"],["Well done!", "ウェルダン", "よくやった！"],["Keep‿it‿up!", "キーピラップ", "その調子！"],["Push‿up!", "プシャップ", "ラインを上げろ！"],["Mark‿him!", "マーキム", "マークしろ！"],["Back‿off!", "バッコフ", "下がれ！"],["No fouls! No pulling!", "ノウ ファウルズ ノウ プリン", "ファウルなし！引っ張るな！"]]}
 ];
 
 /* コーチの話（練習場で録った話を、名前を外して短く直したもの） */
@@ -793,7 +945,39 @@ const COACH = [
   ["We start again on January 9th or 10th.","1月9日か10日にまた始める。"],
   ["By February 28th, we have to make another decision.","2月28日までに、もう一度決めないといけない。"],
   ["So far, so good. Everything is fine.","今のところ順調。全部うまくいっている。"]],
-  key:["go down to","make a decision","So far, so good."]}
+  key:["go down to","make a decision","So far, so good."]},
+ {t:"ピッチを分け合う",lead:"となりのチームとピッチを分ける約束が守られなかった朝。",s:[["Yesterday I sent an idea about how we share the pitch. He said, great.", "昨日、ピッチの分け方の案を送った。「いいね」と言っていた。"], ["And now he's doing it in a different way. But I expected it.", "でも今は違うやり方をしている。こうなると思っていたよ。"], ["He's cutting off a bit here and a bit over there.", "こっちを少し、あっちを少し削っている。"], ["Here is five meters, I can't work. Over there is five meters, I can't work.", "こっちは5メートル、これじゃできない。あっちも5メートル、できない。"], ["But I expected it, so it's no problem.", "でも予想していたから、問題ない。"], ["Project team, trial players, come here. Don't touch the ball. Just come over.", "プロジェクトチームとテストの選手、こっちへ。ボールにさわらないで、とにかく来て。"]],
+  key:["share the pitch", "cut off", "I expected it."]},
+ {t:"16人でできる練習",lead:"狭いスペースで、何をするかをその場で決める。",s:[["With sixteen players, what can we do? Let's set up a new plan.", "16人で何ができる？新しい計画を立てよう。"], ["We do the stretching, we do the passing, and we focus on the first touch.", "ストレッチ、パス練習、それからファーストタッチに集中する。"], ["Pass, open, pass, open. For this we have enough space.", "パス、開く、パス、開く。これならスペースは足りる。"], ["Eight players here, eight players there.", "8人がこっち、8人があっち。"], ["Stretching will take fifteen minutes. With a fun game in between, it takes us one hour.", "ストレッチで15分。間にミニゲームを入れて、全部で1時間。"], ["We can ask the players to bring all four small goals over there.", "選手に、小さいゴール4つを全部あっちへ運んでもらおう。"], ["Now we are waiting for them to finish, and they're standing there talking.", "向こうが終わるのを待っているのに、立ち話をしている。"]],
+  key:["set up a plan", "focus on", "in between"]},
+ {t:"自分から動くコーチ",lead:"頼んでいないのに準備を始めてくれたコーチの話。",s:[["He's setting up the basic drills, but nobody told him to do it.", "基本の練習の準備を始めている。でもだれも頼んでいない。"], ["He wants to give us his effort, his time and his work ethic.", "努力も時間もまじめさも出そうとしてくれている。"], ["In Japan or Germany, nobody would set up an exercise before we decide.", "日本やドイツなら、決める前に準備を始める人はいない。"], ["Now we have to tell him: thank you very much, but clear it, because we don't need it.", "「ありがとう、でも片づけて、使わないから」と言わないといけない。"], ["This is hard for me to tell him. But I like to work with him. He's proactive.", "言うのはつらい。でも彼とやるのは好きだ。自分から動くから。"]],
+  key:["set up a drill", "work ethic", "proactive"]},
+ {t:"予定を変えて、すぐ動く",lead:"待ちすぎないように、その場で予定を変えた場面。",s:[["Okay, guys, we change the plan a little bit. We don't wait too much.", "よし、みんな、予定を少し変える。待ちすぎない。"], ["Just follow the coach for now. Follow instructions.", "今はコーチについていって。指示に従って。"], ["You warm up, stretch, and then join us as a neutral player for the four against four.", "ウォーミングアップとストレッチをして、4対4にフリーマンで入って。"], ["Maybe it's the better option. Otherwise we get gray hairs.", "たぶんこの方がいい。じゃないと白髪が増える。"], ["He's a former player from the first batch. Now he helps us as a scout and a coach.", "彼は1期生の元選手。今はスカウトとコーチとして手伝ってくれている。"], ["In Japan, if training is at nine, you practice at nine. Here, you have to be very, very flexible.", "日本では9時練習なら9時に始まる。ここでは、とてもとても柔軟でないと。"]],
+  key:["follow instructions", "neutral player", "the first batch"]},
+ {t:"選手を見きわめる目",lead:"練習のきつさと、選手を見る目の話。",s:[["Yesterday we practiced three hours and fifteen minutes.", "昨日は3時間15分練習した。"], ["Most of them are tired, because they never had this kind of training before.", "ほとんどが疲れている。こんな練習をしたことがないから。"], ["Is it a bad touch because he's not a good player? Or because of the pitch? Or because he's tired?", "下手だからミスしたのか？ピッチのせいか？疲れているからか？"], ["The longer you are a coach, the more you have this kind of feeling inside you.", "コーチを長くやるほど、そういう感覚が身についてくる。"], ["In July we go to Germany and play against Bundesliga teams.", "7月にドイツへ行って、ブンデスリーガのチームと試合をする。"], ["I don't want Bayern Munich to beat us eight-nil. I want to beat them three-nil.", "バイエルンに8対0で負けたくない。3対0で勝ちたい。"], ["Good touch, wonderful. His technique is very good, given that the pitch is not so good.", "いいタッチ、すばらしい。ピッチがよくないことを考えると、技術はとてもいい。"], ["Number eleven is a defender. His qualities are the defending.", "11番はディフェンダー。持ち味は守備だ。"]],
+  key:["The longer ~, the more ~", "given that ~", "his qualities"]},
+ {t:"時間を守る",lead:"集合時間への厳しさが、選手の口ぐせを変えた話。",s:[["Reporting time is six thirty.", "集合は6時半。"], ["In the beginning, when they came at six thirty-one, I sent them home.", "最初のころ、6時31分に来た選手は家に帰した。"], ["Now they say: if you're on time, you're too late.", "今では選手が「時間ちょうどは遅刻」と言う。"], ["Better fifteen minutes early than one minute late.", "1分遅れるより15分早い方がいい。"], ["The football skills are more than enough for many of the guys.", "サッカーの技術は、多くの選手にとって十分すぎるくらいだ。"], ["Sometimes they hide their injuries from us.", "ときどき、けがを隠す。"], ["You can't change everything overnight.", "全部を一晩で変えることはできない。"]],
+  key:["on time", "more than enough", "overnight"]},
+ {t:"カメラが来る日",lead:"次の日の予定を選手に伝える。",s:[["Ten o'clock reporting time tomorrow. Everyone wears the green jersey.", "明日は10時集合。全員緑のユニフォーム。"], ["Our camera team is coming, so everyone is in the same color.", "撮影チームが来るから、全員同じ色で。"], ["Black jerseys in the bag. Anything else? No. For today, well done.", "黒いユニフォームは袋へ。ほかには？ない。今日はよくやった。"], ["Tomorrow we just warm up and play eight against eight.", "明日はウォーミングアップして8対8だけ。"], ["Saturday is a day off. Sunday we play eleven against eleven.", "土曜は休み。日曜は11対11。"], ["Put your phone on silent and sleep.", "スマホをマナーモードにして寝なさい。"], ["We will not pity you. If we continue like this, you will break.", "甘やかさないよ。このままだと体がこわれる。"]],
+  key:["Anything else?", "on silent", "pity"]}
+];
+/* 会話をまるごと（ChatGPT の「サッカー英訳」会話1・会話3）。名前と下品な冗談は外してある */
+const FULL=[
+ {t:"アカデミーの練習日とお金",lead:"会話1。子どものアカデミーの練習日、年齢、お金のしくみ。",s:[["They practice Monday, Wednesday, Friday and Saturday.", "練習は月・水・金・土。"], ["And what age are they?", "何歳の子たちですか？"], ["They basically have four age groups, from six to sixteen.", "だいたい4つの年齢グループで、6歳から16歳まで。"], ["It's divided in a very unusual way for us Europeans.", "ヨーロッパ人の私たちから見ると、とても変わった分け方だ。"], ["It's just the first year, so they mix the players.", "まだ1年目なので、選手を混ぜている。"], ["On Monday, Wednesday and Friday, the training is in the afternoon, after school.", "月・水・金は午後、学校のあと。"], ["Sometimes the players can't make it, because they come from too far and the traffic is too bad.", "遠いし渋滞がひどいので、来られない選手もいる。"], ["The main day for now is Saturday. On Saturday, normally they can all come.", "今のメインは土曜。土曜ならたいてい全員来られる。"], ["This is the busiest day, and the parents are here too.", "いちばん忙しい日で、親も来る。"], ["They also play some friendly games.", "練習試合もする。"], ["The best-case scenario is this: after two or three years, each of the four age groups has twenty-five players, a coach and an assistant coach.", "理想はこう。2〜3年後に、4つのグループそれぞれに25人の選手とコーチとアシスタントコーチがいる。"], ["And they play in a league.", "そしてリーグに参加する。"], ["Out of the twenty-five players, twenty pay to play, and five get a scholarship.", "25人のうち、20人はお金を払って参加し、5人は奨学金。"], ["The scholarships are paid with the money from the pay-to-play players.", "奨学金は、お金を払う選手からのお金でまかなう。"], ["Maybe in five, six, seven years from now, this will happen.", "5年、6年、7年後には、そうなるかもしれない。"], ["I read on the website that about twenty percent are on scholarships.", "ウェブサイトで、2割くらいが奨学金だと読みました。"], ["That's it. Eighty percent pay to play, and twenty percent are scholarships.", "そのとおり。8割がお金を払って参加、2割が奨学金。"]]},
+ {t:"渋滞とピッチと道具",lead:"会話1。平日の練習の悩みと、ここの強み。",s:[["When we started, we figured out that the idea is good.", "始めたとき、考え方はいいと分かった。"], ["However, the training on Monday, Wednesday and Friday afternoon is a big problem.", "でも、月・水・金の午後の練習は大きな問題だ。"], ["The boys finish school, and even if it's just four or five kilometers, it takes them one hour to come here.", "子どもは学校が終わってから来る。4〜5キロでも、ここまで1時間かかる。"], ["And you can't practice later, because then it's getting dark.", "遅くには練習できない。暗くなるから。"], ["For now, there's no solution for the weekday training, because of the traffic.", "渋滞のせいで、平日の練習には今のところ手がない。"], ["We can't go to a different pitch, because this pitch is also an advantage.", "ほかのピッチには行けない。このピッチは強みでもあるから。"], ["We are not limited in time. We can always use the pitch.", "時間の制限がない。いつでもピッチを使える。"], ["Like today, now it's twelve o'clock. This is brilliant. This is the biggest advantage.", "今日みたいに、もう12時でも使える。すばらしい。いちばんの強みだ。"], ["The owner never buys equipment in Ghana. He brings everything from the UK and Europe.", "オーナーはガーナでは道具を買わない。全部イギリスとヨーロッパから持ってくる。"], ["Sometimes he carries it himself, straight from the flight.", "飛行機から降りて、自分で抱えてくることもある。"], ["When I ask him, we need this, we need that, he just buys it.", "「これがいる、あれがいる」と言うと、すぐ買ってくれる。"], ["So our equipment standard is very high.", "だから道具の水準はとても高い。"], ["The balls are okay. It's Africa. Could be better. But on the other hand, we have enough.", "ボールはまあまあ。アフリカだからね。もっとよくてもいい。でも数は足りている。"], ["I still have fifteen spare balls in my room at home, and we have twenty-two here.", "家の部屋に予備が15個あるし、ここに22個ある。"], ["As a coach, you can't complain. The environment he provides is very good.", "コーチとして文句は言えない。彼が用意してくれる環境はとてもいい。"]]},
+ {t:"1年たって、選手を外へ",lead:"会話1。コーチの仕事と、寒い国でのテストの話。",s:[["How long have you been here?", "ここに来てどれくらいですか？"], ["Now one year. I came last November.", "1年。去年の11月に来た。"], ["Do you like it?", "気に入っていますか？"], ["It depends on the day you ask me.", "聞く日によるね。"], ["If you had asked me two weeks ago, the answer would have been no. Today the answer is yes.", "2週間前に聞かれたら「いいえ」だった。今日は「はい」だ。"], ["Are you in the Gambia permanently?", "ずっとガンビアにいるんですか？"], ["No. I'm in the Gambia one week a month.", "いや、ガンビアには月に1週間。"], ["My job is to get the players out and find clubs for them.", "私の仕事は、選手を外へ出して、クラブを見つけること。"], ["But we don't have players on a high enough level for Germany or England. Not even close.", "でも、ドイツやイングランドに届くレベルの選手はいない。まったく届かない。"], ["We can deliver players to the second division in Norway and Sweden. That's the best.", "ノルウェーやスウェーデンの2部なら送れる。それが最高だ。"], ["It's really hard. It's not only the football, it's all the other things.", "本当に難しい。サッカーだけじゃなく、ほかの全部が。"], ["The weather there is very different.", "向こうは気候がぜんぜん違う。"], ["We had some good players on trial in Norway, but they came in January, and it was minus twenty.", "いい選手がノルウェーでテストを受けたが、1月でマイナス20度だった。"], ["We gave them clothes, but they didn't bring the jackets.", "服を渡したのに、上着を持ってこなかった。"], ["They thought it can't be that cold. Yes, it can.", "そんなに寒いはずがないと思ったんだ。いや、寒いんだよ。"]]},
+ {t:"テストと移籍",lead:"会話1。トライアルの出し方と、外に出た選手たち（選手の名前は外してある）。",s:[["My experience is little. The owner has been doing this way longer.", "私の経験は少ない。オーナーの方がずっと長くやっている。"], ["You have to send them on one or two trials first.", "まず1〜2回テストに送らないといけない。"], ["Then you can expect them to perform in the third trial, because of the circumstances.", "環境のことがあるから、力を出せるのは3回目のテストからと思っておく。"], ["Sometimes he just sends them to Dubai to play a tournament.", "ときどき、ドバイの大会に出すだけのこともある。"], ["They get a feeling for what's different from Ghana, and then they have a little understanding.", "ガーナと何が違うかを感じて、少し分かるようになる。"], ["Have you sold some players to Dubai?", "ドバイに選手を売ったことはありますか？"], ["Yes, one is playing in the Gulf. He's a national team player.", "ある。1人が湾岸の国でプレーしている。代表選手だ。"], ["The last player who left went to Utrecht, to the second team.", "最後に出ていった選手は、ユトレヒトのセカンドチームへ。"], ["The one before went to Rapid Vienna. He made it to the first team, but then he got injured.", "その前の選手はラピード・ウィーンへ。トップチームまで行ったが、けがをした。"], ["In total, I think they sold seven or eight players in the last years.", "全部で、ここ数年で7〜8人売ったと思う。"], ["After the Gothia Cup, quite a lot of our players are out of the country.", "ゴシアカップのあと、かなりの選手が国の外にいる。"], ["We never have our best players here permanently.", "いちばんいい選手がずっとここにいることはない。"], ["Because of the visas, they come and they leave again.", "ビザの都合で、来てはまた出ていく。"], ["One is in Miami right now. Another one is leaving next week, when the visa is there.", "1人は今マイアミ。もう1人はビザが出たら来週出る。"], ["One is going to Malmö on a one-year loan deal.", "1人は1年の期限つき移籍でマルメへ行く。"], ["One is in the UK with Brentford. They have to make a decision now.", "1人はイギリスのブレントフォードにいる。向こうがもうすぐ決める。"], ["Another one is unfortunately injured again. He was with LASK Linz.", "もう1人は残念ながらまたけが。LASK リンツにいた。"], ["Then we have three players born in 2009. We arranged something for them in Germany.", "それから2009年生まれが3人。ドイツで受け入れ先を用意した。"], ["One goes to a club in Belgium on January third.", "1人は1月3日にベルギーのクラブへ行く。"]]},
+ {t:"なんでもやるオーナー",lead:"会話1。オーナーの仕事と、冬休みのキャンプ。",s:[["Is he also working on this part?", "彼はこの部分もやっているんですか？"], ["Yes, he's basically everything.", "そう、ほとんど全部彼だ。"], ["He cuts the grass here, and he also visits Manchester City, the head of the youth department.", "ここで芝も刈るし、マンチェスター・シティの育成部門のトップにも会いに行く。"], ["He's a manager, he's an agent, he's a father, he's a punisher, and he cuts the grass. He does everything.", "監督で、代理人で、父親で、しかる人で、芝刈りもする。なんでもやる。"], ["How is your relationship with him?", "彼とはどういう関係ですか？"], ["I sent him a text message.", "メッセージを送ったんです。"], ["I wrote to the club and said, we want to build the same thing in the Gambia. Is it possible to come by and take a look?", "クラブに「ガンビアで同じものを作りたい。見に行ってもいいですか？」と送った。"], ["And he said, go out there, take a look, and call me. I'll meet you at the hotel.", "「行って見てきて、電話して。ホテルで会おう」と言われた。"], ["Tomorrow and the day after, they have a Christmas camp. It's a morning program, from eight to ten.", "明日とあさってはクリスマスキャンプ。朝の8時から10時。"], ["When a training session is canceled because of rain, they replace it with a camp.", "雨で練習が中止になると、キャンプで埋め合わせる。"], ["The school is on break from tomorrow, so they can do it in the morning.", "学校が明日から休みなので、朝にできる。"], ["Then they close for the Christmas break.", "そのあとクリスマス休みで閉まる。"], ["I don't know how long you're here.", "いつまでいるのか知らないけど。"], ["I'm leaving today.", "今日帰ります。"], ["Oh, okay. Otherwise we could have... But no problem, no problem.", "ああ、そう。じゃなければ…。でも大丈夫、大丈夫。"]]},
+ {t:"ゴールとキーパー",lead:"会話1。設備の数と、オーナーとの冗談。",s:[["What else can I tell you? What else can I tell you?", "ほかに何を話せるかな？"], ["Now we have a lot of goals, and even the nets are okay.", "今はゴールがたくさんあって、ネットもちゃんとしている。"], ["Here we have to put them back all the time, but we can't complain. For Africa, this is quite good.", "いつも戻さないといけないけど、文句は言えない。アフリカとしてはかなりいい。"], ["We have one spare goal over there.", "あそこに予備のゴールが1つある。"], ["We have three big goals, four middle-size goals, four small ones, and two more inside.", "大きいゴールが3つ、中くらいが4つ、小さいのが4つ、中にもう2つ。"], ["For the league team and the project team, we have nine goalkeepers in total.", "リーグのチームとプロジェクトチームで、キーパーは全部で9人。"], ["I always said we need goalkeepers.", "キーパーが必要だとずっと言ってきた。"], ["And the owner always complains: they drink my water. Why so many? Two is enough. Two for a team!", "オーナーはいつも文句を言う。「水を飲まれる。なんでそんなに多い？2人で十分。1チーム2人だ！」"], ["I said, no, we just need them so we can shoot at them in the net.", "「いや、シュートを受けてもらうために要るんだ」と言った。"]]},
+ {t:"消えた4万ドル",lead:"会話1の2つ目。1人の選手にかけたお金の話（名前は外してある）。",s:[["Nobody, nobody. And then I said, this is a lie.", "だれも、だれも。それで「それはうそだ」と言った。"], ["I've known him for one year now, but I think he already lost a lot of money paying for his mistakes.", "彼とは1年の付き合いだが、自分の失敗にもう大金を払ってきたと思う。"], ["I know one player, a former captain. In the end, this captain found himself over there, cutting the grass.", "元キャプテンの選手を知っている。最後は、あそこで芝を刈っていた。"], ["The owner invested forty thousand US dollars in him.", "オーナーは彼に4万ドルかけた。"], ["He sent him to Turkey, to clubs all over the place.", "トルコ中のクラブに送った。"], ["Even the coaches lied to him. The player was one meter eighty, and they promoted him as a center back.", "コーチたちまでうそをついた。身長180センチなのに、センターバックとして売りこんだ。"], ["You can't be a center back at one meter eighty.", "180センチでセンターバックは無理だ。"], ["His coaches said, no, no, no, he's exceptional. And the owner believed them in the beginning.", "コーチたちは「いやいや、ずば抜けている」と言い、オーナーも最初は信じた。"], ["Forty thousand dollars and two years later, the player was there, cutting grass.", "4万ドルと2年のあと、その選手はそこで芝を刈っていた。"], ["After one week he said, hey, boss, I don't like cutting the grass.", "1週間後に「ボス、芝刈りは好きじゃない」と言った。"], ["Then the owner said, okay, regard yourself as fired. And we never saw him again.", "オーナーは「じゃあ、クビだと思ってくれ」と言った。それきり彼を見ていない。"], ["The money is gone, you see? But hopefully it's a learning process.", "お金は消えた。分かるだろ？でも学びになっていればいい。"]]},
+ {t:"オスロと連絡先",lead:"会話1の2つ目。住んでいる所と、連絡先の交換。",s:[["Where do you normally live, when you're not in the Gambia?", "ガンビアにいないときは、ふだんどこに住んでいますか？"], ["In Oslo.", "オスロ。"], ["You live in Oslo?", "オスロに住んでいるんですか？"], ["Oslo, Norway.", "ノルウェーのオスロ。"], ["After the Gothia Cup in Gothenburg, we traveled to Oslo, and they caught the flight back from there.", "ヨーテボリのゴシアカップのあとオスロへ行って、みんなはそこから飛行機で帰りました。"], ["I stayed in a big hotel in Oslo, where you can look at the fjords.", "オスロではフィヨルドが見える大きなホテルに泊まりました。"], ["Back then, it was not too expensive, and it was nice. In the summertime, Oslo is really nice.", "そのときはそんなに高くなくて、よかった。夏のオスロは本当にいい。"], ["Next time you're in Oslo, call me.", "次にオスロに来たら連絡して。"], ["No problem.", "もちろん。"], ["Let's do it like this. I'll give you my card, because my German number is on it.", "こうしよう。名刺を渡すよ。ドイツの番号が載っているから。"], ["That's my WhatsApp. Just connect with me, please.", "これが私のワッツアップ。つながっておいて。"], ["I'll send you a message on WhatsApp.", "ワッツアップでメッセージを送ります。"], ["Please, and then we are connected. That's the easiest way, I think.", "そうして。そうすればつながる。それがいちばん簡単だと思う。"], ["Can you take a picture of us?", "写真を撮ってもらえる？"], ["Okay, let's take a picture.", "よし、写真を撮ろう。"], ["This is my friend from Japan. I met him by coincidence.", "日本から来た友だち。偶然会ったんだ。"], ["It's basically his first time here with us today.", "今日が実質はじめてここに来た日だ。"], ["Do you want to be a coach?", "コーチになりたい？"], ["Not after today!", "今日のを見たら、もういいかな！"], ["We can also show him inside. That's fine.", "中も見せていいよ。"], ["The owner provides me everything. I have a visualizer and a projector, and I can do video analysis.", "オーナーが全部そろえてくれる。書画カメラもプロジェクターもあって、映像分析もできる。"], ["We have a dressing room. For Africa, this is outstanding.", "ロッカールームもある。アフリカとしては飛び抜けている。"], ["And we are working with AI video.", "AI の映像も使っている。"]]},
+ {t:"スター選手がいると",lead:"会話1の3つ目。強い選手がチームを引き上げる話。",s:[["And Norway also gave a good impression at the World Cup.", "ノルウェーもワールドカップでいい印象を残した。"], ["When you have two world-class players like Erling Haaland, everybody raises their level by ten percent.", "ハーランドみたいな世界トップの選手が2人いると、全員が1割上がる。"], ["The rest of the team are always just okay players.", "ほかの選手はいつも、まあまあの選手だ。"], ["And when they're not around, it drops.", "その2人がいないと、落ちる。"], ["Look at Bayern Munich without Kane now.", "今のケインのいないバイエルンを見てみろ。"], ["Now they rank first in the Bundesliga. One man.", "今はブンデスリーガ1位。1人の力だ。"], ["And the others are still national team players, earning ten million euros.", "ほかの選手だって、年に1千万ユーロもらう代表選手なのに。"], ["Where's my bag? I'm looking for the green one.", "僕のかばんはどこ？緑のを探しているんだ。"]]},
+ {t:"正直なのはいいけど",lead:"会話1の4つ目。物を壊して置いていった選手の話。",s:[["And then you have a problem. It has to be very tough.", "そうなると問題になる。とてもきびしくしないといけない。"], ["That's why sometimes it's better to tell them here. It's the better option.", "だから、ここで言った方がいいときもある。その方がいい。"], ["One player broke his thing, and he didn't pick it up. He just left it, and he left.", "ある選手が自分の物を壊して、拾わなかった。置きっぱなしで帰った。"], ["I called him. I said, okay, why? He said, oh, I forgot it.", "電話して「なんで？」と聞いたら「忘れました」と。"], ["Okay, at least he's honest. But it's a problem. It's a problem.", "まあ、少なくとも正直だ。でも問題だ。問題だよ。"], ["Okay, good. Then, guys, see you. Maybe not tomorrow, but the next evening, or next week.", "よし。じゃあ、またね。明日じゃないかもしれないけど、次の夜か来週に。"]]},
+ {t:"新しい選手への連絡",lead:"会話3。来たばかりの選手たちに、集合と連絡のしかたを伝える。",s:[["The people that came from Sierra Leone, where are you? Raise your hand.", "シエラレオネから来た人たちはどこ？手を挙げて。"], ["Please get changed, and no being late, right?", "着替えて。遅れないように、いいね？"], ["After you get changed, I'm going to see you. I'll come and see you one on one.", "着替えたら会いに行く。1人ずつ話す。"], ["The rest of you, please make sure the coaches have your numbers.", "ほかの人は、コーチが君たちの番号を知っているか必ず確かめて。"], ["You will all report again on Tuesday. Monday, no training.", "次は全員火曜に集合。月曜は練習なし。"], ["Tuesday morning, six o'clock, you all report.", "火曜の朝6時、全員集合。"], ["Between today and Tuesday, I'll talk to some of your club owners, to see how we can work together.", "今日から火曜までに、何人かのクラブのオーナーと話して、いっしょにやれるか確かめる。"], ["If they say yes, it's yes. If they say no, it's no.", "いいと言えばいい。だめと言えばだめ。"], ["Goalkeepers, you can go out, and the coaches will let you know what time you report.", "キーパーは出ていい。集合時間はコーチが知らせる。"], ["Monday is a holiday. But then, let's see. Let's keep going.", "月曜は祝日。でもまあ、様子を見よう。続けよう。"], ["There is no break until I tell you there's a break. There's no break.", "私が休憩と言うまで休憩はない。休憩なし。"], ["Do you understand what I'm saying to you?", "言っていること、分かる？"], ["If you can't make it to training for whatever reason, kindly inform me via WhatsApp.", "どんな理由でも練習に来られないときは、ワッツアップで知らせてください。"], ["Who doesn't have my number? Okay, please take my number and communicate with me.", "私の番号を知らない人は？よし、番号を聞いて、連絡して。"], ["If you call me and I don't pick up, WhatsApp me or text me.", "電話して出なかったら、ワッツアップかメッセージで。"], ["So please get changed, and I'll take it from there.", "じゃあ着替えて。そこから先は私がやる。"], ["Put everything here, please. The green ones and the black ones as well.", "全部ここに置いて。緑のも黒のも。"], ["The ones that reported today, please come and see me now.", "今日来た人は、今こっちに来て。"], ["The rest of you, please organize yourselves and get to the pitch. Thank you very much.", "ほかの人は自分たちで準備してピッチへ。ありがとう。"]]},
+ {t:"休みの前に：これからの予定",lead:"会話3。コーチが休みに入る前に、6週間の流れとけがの話。",s:[["As I said, I go on a break tomorrow. You follow the instructions of the coaches.", "言ったとおり、明日から休みに入る。コーチたちの指示に従って。"], ["I come back on the twenty-ninth, and then we finalize.", "29日に戻ってきて、そこで決める。"], ["Then we prepare seriously, for six weeks.", "それから6週間、本気で準備する。"], ["We play a lot of friendly games, and then we make the final cut.", "練習試合をたくさんして、最後のしぼりこみをする。"], ["Friendly games have to be organized with us.", "練習試合は、私たちを通して組まないといけない。"], ["Even after the twenty-eighth, you can still jump on a flight. But we have to do it step by step.", "28日を過ぎても飛行機に乗ることはできる。でも一歩ずつやらないと。"], ["Today is another deadline. By today, I want to see all the players from outside.", "今日がもう1つの締め切り。今日までに、外から来る選手を全員見たい。"], ["Some players are left. You can come, but not seven or eight at once. Maybe one or two at a time.", "まだ残っている選手もいる。来ていいけど、7〜8人いっぺんにではなく、1〜2人ずつ。"], ["That's it. Good, guys.", "以上。よし、みんな。"], ["The most important thing is: don't get injured while I'm not here.", "いちばん大事なのは、私がいない間にけがをしないこと。"], ["If you're injured, you can't practice. If you can't practice, you can't develop.", "けがをすると練習できない。練習できないと伸びない。"], ["If you can't develop, you can't go to the next step.", "伸びないと、次の段階に行けない。"], ["That's the point for today.", "今日言いたいのはそれだ。"]]},
+ {t:"ユニフォームの片づけ",lead:"会話3。洗う物・置いていく物・持ち帰る物と、枚数の数え方。",s:[["The black shirts need to be washed here, and then they stay here.", "黒いシャツはここで洗って、ここに置いておく。"], ["They remain here, because the other team has an open trial on the twenty-eighth.", "28日にもう1つのチームのオープントライアルがあるから、ここに置いておく。"], ["The bibs are washed. You can also take them.", "ビブスは洗ってある。持っていってもいい。"], ["The green jerseys, I keep them. I take them back home with me.", "緑のユニフォームは私が預かる。家に持ち帰る。"], ["I'll have them washed at home, and then I'll store them in my room, because these are ours.", "家で洗ってもらって、自分の部屋にしまっておく。これはうちの物だから。"], ["I'll give them back on January ninth or tenth, when I come back.", "1月9日か10日に戻ったら返す。"], ["The green ones that are already washed are in the bag.", "洗った緑のはもう袋に入っている。"], ["Coach, how many green ones? Let me take a note.", "コーチ、緑は何枚？メモするから。"], ["Eight tops, and six downs. Is this correct?", "上が8枚、下が6枚。合ってる？"], ["Seven, eight, nine, ten tops. Okay, well done, good.", "7、8、9、10枚、上。よし、よくやった。"], ["Ten tops, six downs.", "上10枚、下6枚。"], ["Bring them to the house. Wash them and dry them here. Good decision.", "家に持っていって。洗ってここで干して。いい判断だ。"], ["Then I think, so far so good.", "じゃあ、ここまでは順調だね。"], ["You guys go first, because of the transport. This problem can be solved.", "君たちは帰りの足があるから先に行って。その問題は何とかなる。"], ["Everything else looks good so far. Is there anything from your side? Did we forget something?", "ほかは今のところ大丈夫。そっちから何かある？何か忘れてる？"]]},
+ {t:"クリスマスと年末のあいさつ",lead:"会話3。帰国前の本音と、選手へのあいさつ。",s:[["Who is celebrating Christmas, you guys? Okay, one, two, three, four, five.", "クリスマスを祝う人は？よし、1、2、3、4、5。"], ["I mean, I don't like Christmas too much.", "正直、クリスマスはあまり好きじゃない。"], ["To be very honest, I don't really want to go back home. There's no reason to go home except Christmas.", "本当のことを言うと、あまり帰りたくない。クリスマス以外に帰る理由がない。"], ["Two weeks ago, when I was very upset, I wanted to leave straight away. But now the situation has changed.", "2週間前、すごく怒っていたときは、すぐにでも帰りたかった。でも今は状況が変わった。"], ["But I have to go, because my grandparents are old.", "でも帰らないと。祖父母が年だから。"], ["If I don't go back home and they die in January, then I'll blame myself.", "もし帰らずに1月に亡くなったら、自分を責める。"], ["I don't like going home, because of all this food and sitting around.", "帰るのは好きじゃない。食べてばかりで、座ってばかりだから。"], ["I'm not a believer in this kind of thing. That's why I don't like Christmas.", "こういうことは信じていない。だからクリスマスは好きじゃない。"], ["I liked it when they gave me gifts. But now I have to buy gifts.", "プレゼントをもらう方はよかった。今は買う方だ。"], ["But this year, I bought Ghanaian things. I went to the market.", "でも今年はガーナの物を買った。市場に行ったんだ。"], ["I'll give them jollof and cocoa, and fish. It's the Ghanaian taste.", "ジョロフとココアと魚をあげる。ガーナの味だ。"], ["I'm looking forward to coming back on January ninth.", "1月9日に戻るのが楽しみだ。"], ["Yesterday I found a gym. Make sure you look different when I come back.", "昨日ジムを見つけた。戻ったとき、見た目が変わっているようにね。"], ["Okay guys, I wish you a nice Christmas, and a good New Year's Eve. Happy New Year!", "よし、みんな、よいクリスマスと、よい大みそかを。よいお年を！"], ["See you next year in January, hopefully all of you together, for six or seven months until we go to Europe.", "1月にまた会おう。できれば全員そろって、ヨーロッパに行くまでの6〜7か月を。"], ["So far so good, huh? Then I think we can clear up. Wash everything.", "ここまで順調だね？じゃあ片づけよう。全部洗って。"], ["Coach, keep an eye on it, please. Okay guys, see you next year.", "コーチ、見ておいてね。よし、みんな、また来年。"]]},
+ {t:"人数と2月の決定",lead:"会話3の4つ目。選手の数をしぼって、2月に決める話。",s:[["When you go, everybody should come back and clear up here.", "行くときは、全員戻ってここを片づけて。"], ["The new players head out on Monday. And you're back when?", "新しい選手は月曜に出発。君はいつ戻る？"], ["How many players on your team? For now, what's the number?", "チームは何人？今のところ何人？"], ["Some players didn't come today, and some didn't come last week.", "今日来なかった選手も、先週来なかった選手もいる。"], ["We are looking at the numbers now, because we are going to compare.", "比べるために、今は人数を見ている。"], ["In February, we make a decision.", "2月に決める。"], ["Out of these twenty-three, I think the number will go down to maybe sixteen.", "この23人から、たぶん16人くらいまで減ると思う。"], ["Some players can't make it, and some can't come.", "来られない選手もいるし、参加できない選手もいる。"], ["Some clubs want money, or the percentage they ask for is too high.", "お金がほしいクラブもあるし、求める割合が高すぎるクラブもある。"], ["So I expect to have about sixteen players.", "だから16人くらいになると思う。"], ["Let's say we have sixteen players, and seven or eight players who are optional.", "16人と、入るかもしれない7〜8人、としておこう。"], ["The coaches also went scouting, and two of the players they found are exceptional.", "コーチたちもスカウトに行って、見つけた2人がずば抜けている。"], ["They never came here. That's why the coach is talking to the owner, to figure out if they can come here.", "2人はまだここに来たことがない。だからコーチがオーナーと、来られるかどうか話している。"], ["On January ninth or tenth, we start again. We are one hundred percent on time.", "1月9日か10日に再開。予定どおり、まったく遅れていない。"], ["By February twenty-eighth, we have to make another decision: who is worth it.", "2月28日までに、もう一度決めないといけない。だれを残すか。"], ["But the league team is practicing. So far so good. Everything is fine.", "リーグのチームは練習している。ここまで順調。全部大丈夫。"]]}
 ];
 
 
@@ -896,37 +1080,12 @@ const MINE={title:"コーチへの返事（自分が書いた英語）",lead:"�
 /*REC-START*/
 /* 録音（本物の声）。新しい録音は、文字起こしして先頭に足す */
 const REC=[
-
+{"id": "de1220", "src": "audio/coach-1220.mp4", "who": "ドイツ人コーチ（ガンビアのコーチと話している）", "title": "練習場の録音：選手の態度とパスの決まり（12/20）", "lead": "ドイツ人コーチが、選手の生活や態度、パスの決まりを守らなかった選手の話をしている録音です。文字は自動で起こして直したもので、聞き違いがあるかもしれません（印の付いた行）。", "segs": [{"s": 10.51, "e": 13.03, "en": "Oh, I'm a left winger. I said, oh, I need a right foot.", "jp": "「左ウイングです」と言うから、「いや、右足がほしいんだ」と言った。", "note": "話の途中から始まる。選手とのやりとりを再現している"}, {"s": 13.91, "e": 18.01, "en": "And he has everything from there. He's fast. The crosses are good.", "jp": "そこからは全部持っている。速いし、クロスもいい。"}, {"s": 18.49, "e": 20.63, "en": "Winning one against one, we have to teach them. We taught them.", "jp": "1対1で勝つことは教えないといけない。教えたよ。", "note": "we have to teach them → 現在形で一般論、we taught them → 実際にやった過去"}, {"s": 21.25, "e": 26.83, "en": "And now he understands the defense line and everything. And he was doing well last season.", "jp": "今は守備のラインとかも分かっている。去年のシーズンはよくやっていた。"}, {"s": 27.19, "e": 28.71, "en": "And then we went to the Gothia Cup.", "jp": "それからゴシアカップに行った。", "note": "自動の文字起こしは Costa Cup。話の流れからゴシアカップと思われる", "unsure": 1}, {"s": 32.79, "e": 36.35, "en": "Even if the performance was not as good as at the Gothia Cup, we continued to play all the games.", "jp": "ゴシアカップほどの出来ではなくても、全部の試合に出し続けた。", "note": "not as good as ~（〜ほどよくない）", "unsure": 1}, {"s": 37.55, "e": 46.29, "en": "At least he didn't make stupid mistakes. But based on what he was doing, running, the crosses and everything, he never saw it.", "jp": "少なくともばかなミスはしなかった。でも走りやクロスを見るかぎり、（大事なことが）見えていなかった。", "note": "録音では do stupid mistakes。ふつうは make mistakes", "unsure": 1}, {"s": 46.85, "e": 49.23, "en": "He's addicted to the mobile phone, as most of them.", "jp": "ほとんどの選手と同じで、スマホに夢中だ。", "note": "be addicted to ~＝〜にはまっている・依存している"}, {"s": 49.57, "e": 52.49, "en": "And the problem is his father was here, because his father is best friends with him.", "jp": "問題は、父親がここにいたことで、父親と仲がよすぎるんだ。", "note": "聞き取りにくい所", "unsure": 1}, {"s": 52.85, "e": 55.39, "en": "He's going out every night until 11, 12 o'clock.", "jp": "毎晩11時、12時まで出歩いている。"}, {"s": 55.55, "e": 63.59, "en": "And then he sleeps from 12 to 3, getting up at 3 to 3:30, because he comes 22 kilometers... every day.", "jp": "それで12時から3時まで寝て、3時〜3時半に起きる。22キロ離れた所から来るから…毎日。", "note": "数字の聞き取りは自信がない", "unsure": 1}, {"s": 68.91, "e": 72.63, "en": "And last year, when we worked with them, we had this kind of agreement.", "jp": "去年いっしょにやったとき、こういう取り決めをした。"}, {"s": 73.21, "e": 76.59, "en": "Because most coaches here, they just tell them, it's OK, don't worry.", "jp": "ここのコーチの多くは「大丈夫、気にするな」と言うだけだから。", "note": "自動の文字起こしは running coaches。聞き取りにくい所", "unsure": 1}, {"s": 77.35, "e": 81.95, "en": "And we had this: OK, I come from Europe. I tell you straight to your face, very direct.", "jp": "それでこうした。「私はヨーロッパから来た。面と向かって、とても率直に言う」", "note": "録音は straight in the face（ドイツ語の ins Gesicht をそのまま英語にした形）。ふつうは to your face"}, {"s": 82.45, "e": 88.89, "en": "And it's what most of them, basically all of them... because the guys who can't deal with this, they left us.", "jp": "ほとんど、というか全員が…これに耐えられない者は去っていったから。", "note": "can't deal with ~＝〜に対応できない・耐えられない"}, {"s": 91.81, "e": 97.15, "en": "They will never succeed in Europe if they don't change the attitude.", "jp": "態度を変えなければ、ヨーロッパでは絶対に成功しない。", "note": "if のあとは現在形（don't change）、主文は will"}, {"s": 98.27, "e": 103.67, "en": "It's not the football... And we have a lot of the same problems.", "jp": "サッカー（の技術）じゃないんだ…。こちらも同じ問題がたくさんある。", "note": "ここは相手の人の声かもしれない", "unsure": 1}, {"s": 104.73, "e": 105.53, "en": "Oh, good to hear.", "jp": "へえ、それはよかった。", "note": "相手の人の声"}, {"s": 107.39, "e": 111.03, "en": "Because sometimes I feel like I'm the bad man, yeah? Telling them the...", "jp": "ときどき自分が悪者みたいに感じるんだ。（本当のことを）言うから…", "note": "文末の yeah? は「だろ？」の口ぐせ。ドイツ語の ja? と同じ使い方"}, {"s": 111.03, "e": 115.09, "en": "Then you tell them one thing, they agree, and they do what?", "jp": "1つ言うと、うなずく。で、何をすると思う？"}, {"s": 116.99, "e": 120.21, "en": "I tell you, today we had it in the training session. It was a simple thing, OK?", "jp": "今日の練習でもあったんだ。かんたんなことだよ。"}, {"s": 120.39, "e": 125.71, "en": "There was a passing rule. Like this, this, this, there, OK? The ball is coming from here.", "jp": "パスの決まりがあった。こう、こう、こう、そこ。ボールはここから来る。"}, {"s": 125.71, "e": 131.03, "en": "You use the right foot to pass. There, you follow your pass. I showed it. Understand?", "jp": "右足でパスする。そこでパスについていく。やって見せた。分かる？", "note": "follow your pass＝パスを出したら、その方向へ走る"}, {"s": 131.61, "e": 136.01, "en": "OK, first player, the pass is coming here, start passing with this.", "jp": "1人目、パスがここに来たら、こっち（の足）でパスを始める。"}, {"s": 138.41, "e": 142.23, "en": "OK, and this player did it before, and he's on trial.", "jp": "この選手は前にもやったことがあって、テスト中の選手だ。", "note": "on trial＝テスト（練習参加）中"}, {"s": 143.57, "e": 146.51, "en": "Yesterday, we explained something to you. We have a passing rule here.", "jp": "昨日、君たちに説明したよね。ここにはパスの決まりがある。"}, {"s": 146.67, "e": 148.25, "en": "The coach let him practice there.", "jp": "ヤオコーチが、彼をあっちで練習させた。", "note": "録音は let him practicing。ふつうは let him practice（let＋人＋動詞の原形）"}, {"s": 148.69, "e": 153.15, "en": "We explained something, and he was standing, instead of watching you explaining something.", "jp": "説明しているのに、彼は立っていただけで、説明を見ていなかった。", "note": "instead of ~ing＝〜するかわりに"}, {"s": 155.41, "e": 160.49, "en": "And then I asked him, I said, hey, you, please, now, what did the coach tell you over there?", "jp": "それで聞いた。「ねえ、君。今、向こうでコーチは何と言った？」", "note": "録音は what the coach told you。質問なら what did the coach tell you"}, {"s": 161.91, "e": 165.87, "en": "\"Position one, position two.\" OK, show me.", "jp": "「ポジション1、ポジション2」。じゃあ、やってみて。"}, {"s": 167.27, "e": 171.43, "en": "And then I asked him, did you pay attention to him or did you watch him? \"No, no, I paid attention to him.\"", "jp": "「ちゃんと聞いていた？見ていただけ？」と聞くと、「いえ、ちゃんと聞いていました」。", "note": "pay attention to ~＝〜に注意を向ける・ちゃんと聞く"}, {"s": 171.87, "e": 173.99, "en": "You lied to me? \"Oh, no, coach, I don't lie.\"", "jp": "「うそをついたのか？」「いえ、コーチ、うそはつきません」"}, {"s": 174.95, "e": 178.19, "en": "Then explain me the position. \"Position one, two.\"", "jp": "「じゃあポジションを説明して」「ポジション1、2…」", "note": "録音は explain me。ふつうは explain the position to me（explain は「人に」を直後に置けない）"}, {"s": 179.07, "e": 183.65, "en": "This was the same player like that. And even if he might be a good player, you can't...", "jp": "同じような選手だった。いい選手かもしれなくても、それでは…", "note": "the same player like that は the same kind of player as that の意味。ドイツ語の so wie から", "unsure": 1}, {"s": 184.15, "e": 186.27, "en": "And this is a good point about the Shooting Stars.", "jp": "そこがシューティングスターズのいい所なんだ。"}, {"s": 186.81, "e": 193.83, "en": "I would say Right to Dream was far away from us. Right to Dream, we are the second...", "jp": "ライト・トゥ・ドリームはずっと先を行っていた。ライト・トゥ・ドリームのあと、うちは2番手で…", "note": "自動の文字起こしは Arthur, like to dream。ガーナの有名なアカデミーの名前と思われる", "unsure": 1}, {"s": 194.41, "e": 199.85, "en": "A possibility for most of them in Ghana now. WAFA is also doing well. WAFA, they have the astroturf.", "jp": "今のガーナでは多くの選手にとっての選択肢。WAFA もよくやっている。WAFA には人工芝がある。", "note": "WAFA はガーナのサッカーアカデミーの名前と思われる。聞き取りにくい所", "unsure": 1}, {"s": 201.21, "e": 207.23, "en": "Very new, very good astroturf. But for most of the players, then we are the number two.", "jp": "とても新しくて、いい人工芝だ。でも多くの選手にとっては、うちが2番目なんだ。", "note": "astroturf＝人工芝"}, {"s": 207.49, "e": 213.67, "en": "And that's good for us, because sometimes it feels like it's a pipeline of players coming in.", "jp": "それはうちにとっていいことで、選手がどんどん流れこんでくる感じなんだ。", "note": "a pipeline of ~＝次々に入ってくる流れ"}, {"s": 213.67, "e": 217.13, "en": "I can throw them out of the window, and three new players come in.", "jp": "窓から放り出しても、新しい選手が3人入ってくる。", "note": "たとえ話（それくらい次の選手がいる）"}], "points": [["文末の yeah? ／ OK? ／ Understand?", "話の区切りごとに確かめる口ぐせ。ドイツ語の ja? と同じ。意味は軽いので、そのあとの本題を聞く"], ["ドイツ語から来る言い方", "explain me（→ explain to me）、in the face（→ to your face）、let him practicing（→ let him practice）、the same player like that（→ the same kind of player as）。聞いて分かればよく、自分はふつうの形で言う"], ["話を再現する話し方", "I said, ... / I asked him, ... のあと、そのときのセリフをそのまま言う。引用符がないので、声の調子で「だれのセリフか」を聞き分ける"], ["ゆっくり・はっきり・短い文", "ネイティブより速さは落ち着いていて、文も短い。シャドーイングの入り口に向いている"]]}
 ];
 /*REC-END*/
 
 /*REAL-START*/
-/* 本物のガーナ英語（2026-11-30 の WhatsApp 音声）。公開版にも入れる（2026-12-02 了承） */
-const REAL={src:"voice-1130.mp4",title:"動画で宣伝してくれる人の音声（11/30）",lead:"ガーナ人のクリエイターが、Kofi Rice を自分の動画で宣伝したいと話している音声です。文字は自動で起こしたもので、聞き違いがあるかもしれません（印の付いた行）。",
-segs:[
- {s:2.2,e:14.5,en:"So, for the smallest thing I've done, it's just like part of the promotion I want to do for you guys.",jp:"で、ぼくがやったちょっとしたことは、君たちのためにやりたい宣伝の一部みたいなものなんだ。",note:"you guys＝君たち（親しい言い方の複数の you）",unsure:1},
- {s:15.9,e:22.6,en:"You see, I've made my mind that I will do this thing for you guys, for you, you see.",jp:"いいかい、君たちのためにこれをやるって決めたんだ。",note:"I've made my mind＝決めた（標準は made up my mind。up が落ちている）。You see は「いいかい・ほら」の口ぐせ"},
- {s:23.6,e:29.0,en:"So, all my videos, that's what I'm going to do.",jp:"だから、ぼくの動画は全部そうするつもり。"},
- {s:29.4,e:44.0,en:"So, if I'm going to do any video, any video I'm going to do, if I do the video, either in the middle or the end of the video, I will do some advert for you guys.",jp:"動画を作るときは、途中か最後に、君たちの宣伝を入れるよ。",note:"advert＝広告（イギリス・ガーナ英語。アメリカでは ad）。言い直しながら話を進めるので、最後まで聞いてから意味を取る"},
- {s:45.5,e:49.5,en:"But I don't know that you put it on Facebook, TikTok.",jp:"でも、君たちが Facebook や TikTok に載せてるかは知らないんだけど。",note:"I don't know that ~ は、次の文で I don't know if ~ に言い直している",unsure:1},
- {s:51.6,e:55.7,en:"So, I don't know if you put it on Facebook, Instagram, Twitter, maybe.",jp:"Facebook や Instagram、Twitter とかに載せてるかどうか分からなくて。"},
- {s:59.5,e:61.8,en:"After that, I will be tagging you guys.",jp:"そのあと、君たちをタグ付けしていくよ。",note:"will be ~ing＝これから続けて〜していく"},
- {s:61.9,e:68.4,en:"So, the only thing is, if I do the video, I tag you guys, you repost it. That's the best thing.",jp:"大事なのは、ぼくが動画を出して君たちをタグ付けしたら、君たちがリポストすること。それが一番いい。",note:"the only thing is ~＝ひとつだけ言うと・大事なのは"},
- {s:69.5,e:71.9,en:"Then, like, most of the people will get it.",jp:"そうすれば、ほとんどの人に届く。",note:"get it＝（情報を）見る・受け取る"},
- {s:71.9,e:78.2,en:"I need to find time. I wanted to come there myself. I will come there myself.",jp:"時間を作らないと。自分でそっちに行きたかったんだ。自分で行くよ。"},
- {s:79.2,e:80.0,en:"Maybe that is the matter.",jp:"たぶん、それが問題で。",unsure:1},
- {s:80.8,e:85.8,en:"Before, if I vacate from here, I'm going to my hometown. I will find time and come there.",jp:"ここを出て地元に帰る前に、時間を作ってそっちへ行くよ。",note:"vacate＝（場所を）離れる。少し固い語が日常会話にも出てくる"},
- {s:86.1,e:91.8,en:"Then, maybe I will come and buy something that I will do with you. Then, you'll see the stuff.",jp:"それで、たぶん行って何か買って、君たちと一緒に撮るよ。そうしたら分かるよ。",unsure:1},
- {s:92.0,e:95.3,en:"But right now, that's what I wanted to do for now.",jp:"でも今のところは、それがやりたいこと。"},
- {s:96.1,e:106.7,en:"So, any video that I'm going to do, that I will mention you guys inside, I'll put your price list down. I'll put it inside the video and stuff.",jp:"だから、君たちの名前を出す動画には、値段表を下に載せるよ。動画の中に入れたりとかね。",note:"and stuff＝〜とか（ぼかす言い方）。price list＝値段表"},
- {s:108.0,e:110.7,en:"So, if anything, I will let you know.",jp:"何かあったら知らせるよ。",note:"I will let you know＝知らせるね。営業の最後にも使える"}
-],
-points:[
- ["文の最初の So, ／ Then, ／ You see","話の区切りごとに入る。意味は軽いので、そのあとの本題を聞く"],
- ["同じことを言い直す","any video I'm going to do, if I do the video… のように言い直しながら進む。最初の言い方で決めつけず、最後まで聞く"],
- ["advert・vacate・hometown","イギリス寄りの語や少し固い語が会話に出る。ad＝advert、leave＝vacate"],
- ["you guys","相手の店（Kofi Rice）全体を指す「君たち」。営業先でもよく聞く"]
-]};
+const REAL=null;
 /*REAL-END*/
 if(REAL) REAL.segs.forEach((x,i)=>x.id="r"+i);
 
@@ -973,16 +1132,42 @@ function currentVoice(){
 }
 if("speechSynthesis" in window){loadVoices(); speechSynthesis.onvoiceschanged=()=>{loadVoices(); if(S.tab==="listen") render();};}
 let sayToken=0, sayRate=null;
-function say(text,onend){
-  if(!("speechSynthesis" in window)){toast("この画面では読み上げが使えません");return;}
+/* 声：作った音声ファイル（audio/tts/声/番号.mp3）を鳴らす。無ければ端末の読み上げ */
+function spd(){return S.speed==null?(S.slow?0:1):S.speed;}
+function fnv(t){let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,"0");}
+let ttsAudio=null;
+function sayDevice(t,onend,my,slowish){
+  if(!("speechSynthesis" in window)){toast("この画面では読み上げが使えません"); if(onend) onend(); return;}
   try{
-    speechSynthesis.cancel(); const my=++sayToken;
-    const u=new SpeechSynthesisUtterance(text.replace(/[“”"]/g,""));
+    const u=new SpeechSynthesisUtterance(t);
     const v=currentVoice(); u.lang=v?v.lang:"en-GB"; if(v) u.voice=v;
-    u.rate=sayRate!=null?sayRate:(S.slow?0.72:0.95); sayRate=null;
+    u.rate=slowish?0.55:([0.72,0.95,1.25][spd()]);
     if(onend){u.onend=()=>{if(my===sayToken) onend();}; u.onerror=()=>{if(my===sayToken) onend();};}
     speechSynthesis.speak(u);
   }catch(e){toast("読み上げに失敗しました");}
+}
+function say(text,onend){
+  const t=text.replace(/[“”"]/g,"").trim(); const my=++sayToken; const slowish=sayRate!=null; sayRate=null;
+  try{speechSynthesis.cancel();}catch(e){} if(ttsAudio) ttsAudio.pause();
+  const vox=S.vox||"gh";
+  if(vox==="dev") return sayDevice(t,onend,my,slowish);
+  if(!ttsAudio){ttsAudio=new Audio(); ttsAudio.preload="auto";}
+  const a=ttsAudio; let done=false; const rate=slowish?0.6:([0.75,1,1.3][spd()]);
+  const fallback=()=>{ if(my!==sayToken||done) return; done=true; sayDevice(t,onend,my,slowish); };
+  a.onended=()=>{ if(done) return; done=true; if(my===sayToken&&onend) onend(); };
+  a.onerror=fallback;
+  a.src="audio/tts/"+vox+"/"+fnv(t)+".mp3"; a.defaultPlaybackRate=rate; a.playbackRate=rate;
+  const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name==="AbortError") return; fallback(); });
+}
+/* 今の声の音声を全部保存して、電波が無くても鳴るようにする（service worker が保存する） */
+async function saveVoice(){
+  const vox=S.vox||"gh"; if(vox==="dev"){toast("端末の声は保存しなくても使えます");return;}
+  try{
+    const list=await fetch("audio/tts/list.json").then(r=>r.json());
+    let n=0; toast("保存しています… 0 / "+list.length);
+    for(let i=0;i<list.length;i+=8){ await Promise.all(list.slice(i,i+8).map(h=>fetch("audio/tts/"+vox+"/"+h+".mp3").then(r=>{if(r.ok) n++;}).catch(()=>{}))); toast("保存しています… "+Math.min(i+8,list.length)+" / "+list.length); }
+    S.saved=S.saved||{}; S.saved[vox]=new Date().toISOString().slice(0,10); save(); toast("保存しました（"+n+"個）"); render();
+  }catch(e){toast("保存できませんでした。電波のある所でもう一度");}
 }
 let toastT;
 function toast(msg){let t=document.querySelector(".toast"); if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.appendChild(t);} t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2200);}
@@ -994,9 +1179,9 @@ function renderStamps(){
   const filled=Math.floor(n/total*10);
   let st=""; for(let i=0;i<10;i++) st+=`<span class="stamp${i<filled?" on":""}"></span>`;
   document.getElementById("stampcard").innerHTML=`<div class="stamps" aria-hidden="true">${st}</div><div class="count">覚えた <b>${n}</b> / ${total}　<span class="mono">単語 ${VOCAB.filter(x=>S.known[x.id]).length} · フレーズ ${PHRASES.filter(x=>S.known[x.id]).length}</span></div>`;
-  document.getElementById("sp-normal").setAttribute("aria-pressed",!S.slow);
-  document.getElementById("sp-slow").setAttribute("aria-pressed",S.slow);
+  [0,1,2].forEach(k=>document.getElementById("sp-"+k).setAttribute("aria-pressed",spd()===k));
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.tab||(b.dataset.v==="ondoku"&&S.tab==="coach")));
+  document.querySelectorAll("#voxsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(S.vox||"gh")));
   document.querySelectorAll("#areasw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===area()));
 }
 
@@ -1173,10 +1358,10 @@ function renderLink(){
 /* 音読（速音読）：APU SALC の手順。録音（本物の声）と、コーチの話・自分の英語（読み上げ） */
 const MATS=[
  ...DECK.map((d,di)=>({id:"deck"+di,area:"sales",group:"営業資料をページの順に読む",who:"営業資料（読み上げ）",title:d.title,lead:d.lead,segs:d.segs.map(x=>({en:x[0],jp:x[1],note:x[2]}))})),
- ...(REAL?[Object.assign({id:"gh1130",real:1,area:"sales",group:"本物のガーナ英語",who:"ガーナ人のクリエイター",src:REAL.src},REAL)]:[]),
- ...REC.map(r=>Object.assign({real:1,area:"soccer",group:"本物の声（練習場の録音）"},r)),
+ ...FULL.map((c,ci)=>({id:"full"+ci,area:"soccer",group:"コーチの会話をまるごと（全部聞き取る）",who:"会話の全文（名前は外してある）",title:c.t,lead:c.lead,segs:c.s.map(x=>({en:x[0],jp:x[1]}))})),
+ ...REC.map(r=>Object.assign({},r,{real:0,area:"soccer",group:"練習場の話（ドイツ人コーチの録音から起こした文）"})),
+ ...COACH.map((c,ci)=>({id:"tts"+ci,area:"soccer",group:"コーチの話（読み上げ）",who:"コーチ（名前は外してある）",title:c.t,lead:c.lead,segs:c.s.map(x=>({en:x[0],jp:x[1]})),key:c.key})),
  Object.assign({id:"me1",area:"soccer",group:"自分の英語",who:"自分（読み上げ）"},MINE),
- ...COACH.map((c,ci)=>({id:"tts"+ci,area:"soccer",group:"コーチの話（読み上げ）",who:"コーチ（名前は外してある）",title:c.t,lead:c.lead,segs:c.s.map(x=>({en:x[0],jp:x[1]})),key:c.key}))
 ];
 const STEPS=[
  {t:"文字を見ずに聞く",d:"文字は見ないで通して聞きます。だいたい何の話かを考えながら。"},
@@ -1187,7 +1372,7 @@ const STEPS=[
  {t:"英語を音読（2回目）",d:"もう一度時間を計ります。"},
  {t:"文字を閉じて聞く",d:"文字を閉じて通して聞き、内容を確かめます。最初より遅く聞こえたら成功。"}
 ];
-const P={m:null,step:0,link:false,play:null,cur:null,phase:"",sw:null};
+const P={m:null,step:0,link:true,play:null,cur:null,phase:"",sw:null};
 let pTimer=null;
 function area(){ return S.area==="soccer"?"soccer":"sales"; }
 function recOf(m){ S.ondoku=S.ondoku||{}; return S.ondoku[m.id]=S.ondoku[m.id]||{}; }
@@ -1220,7 +1405,7 @@ function pStep(i){
   P.cur=i; P.phase="listen"; render();
   const x=m.segs[i];
   const after=()=>{ if(P.play!==mode) return;
-    if(mode==="repeat"){ P.phase="say"; render(); const len=x.e!=null?(x.e-x.s)*1000:x.en.split(" ").length*430; pTimer=setTimeout(()=>pStep(i+1),(len*1.15+700)*(S.slow?1.35:1)); }
+    if(mode==="repeat"){ P.phase="say"; render(); const len=x.e!=null?(x.e-x.s)*1000:x.en.split(" ").length*430; pTimer=setTimeout(()=>pStep(i+1),(len*1.15+700)*[1.35,1,0.8][spd()]); }
     else pTimer=setTimeout(()=>pStep(i+1), m.real?0:200);
   };
   if(m.real) playRange(m.src,x.s,x.e,after); else say(x.en,after);
@@ -1253,7 +1438,7 @@ function goalLine(kind){
 function playBtn(mode,label){ return `<button class="btn${P.play===mode?"":" primary"}" data-act="pplay" data-v="${mode}">${P.play===mode?"止める":label}</button>`; }
 function renderMat(){
   const m=P.m, st=P.step, r=recOf(m);
-  let h=`<button class="btn" data-act="mback">← 一覧へ</button><h2 class="mtitle">${esc(m.title)}</h2><p class="hint" style="margin:0">${esc(m.who)}・${m.segs.length}文${m.real?"・本物の声":"・読み上げの声"}</p>`;
+  let h=`<button class="btn" data-act="mback">← 一覧へ</button><h2 class="mtitle">${esc(m.title)}</h2><p class="hint" style="margin:0">${esc(m.who)}・${m.segs.length}文</p>`;
   if(m.lead) h+=`<p class="hint">${esc(m.lead)}</p>`;
   const doneTo={0:1,1:1,2:r.jp!=null,3:r.en1!=null,4:0,5:r.en2!=null,6:r.slower};
   h+=`<div class="steps" role="group" aria-label="手順">${STEPS.map((x,i)=>`<button class="${doneTo[i]&&i!==st&&(i>1)?"done":""}" data-act="mstep" data-v="${i}" aria-pressed="${i===st}" aria-label="${i+1}. ${x.t}">${i+1}</button>`).join("")}</div>`;
@@ -1270,13 +1455,13 @@ function renderMat(){
 }
 function renderOndoku(){
   if(P.m) return renderMat();
-  let h=`<p class="hint">APU SALC の「速音読」の手順で練習します。①聞く → ②意味 → ③日本語のタイム → ④英語1回目 → ⑤練習（リピート・同時読み・シャドーイング）→ ⑥英語2回目 → ⑦文字なしで聞く。1日30分ほどを続けると、3か月ほどで英語が速く感じなくなると言われています。</p>`;
+  let h=`<p class="hint">上の「声」で、ガーナ寄り・ドイツなまり・アメリカを切り替えられます。APU SALC の「速音読」の手順で練習します。①聞く → ②意味 → ③日本語のタイム → ④英語1回目 → ⑤練習（リピート・同時読み・シャドーイング）→ ⑥英語2回目 → ⑦文字なしで聞く。1日30分ほどを続けると、3か月ほどで英語が速く感じなくなると言われています。</p>`;
   let g="";
   MATS.forEach((m,i)=>{
     if(m.area!==area()) return;
     if(m.group!==g){ g=m.group; h+=`<div class="mgroup">${esc(g)}</div>`; }
     const r=(S.ondoku||{})[m.id];
-    h+=`<button class="matcard" data-act="mopen" data-v="${i}"><span class="badge${m.real?" real":""}">${m.real?"本物の声":"読み上げ"}</span><b>${esc(m.title)}</b><span class="who">${esc(m.who)}・${m.segs.length}文${m.real?"・"+fmt(audioLen(m))+"秒":""}</span>${r&&r.best?`<span class="rec">ベスト ${fmt(r.best)}秒${r.jp!=null?"（目標 "+fmt(r.jp*1.5)+"秒）":""}${r.done?"・成功 "+r.done+"回":""}</span>`:""}</button>`;
+    h+=`<button class="matcard" data-act="mopen" data-v="${i}"><b>${esc(m.title)}</b><span class="who">${esc(m.who)}・${m.segs.length}文${m.real?"・"+fmt(audioLen(m))+"秒":""}</span>${r&&r.best?`<span class="rec">ベスト ${fmt(r.best)}秒${r.jp!=null?"（目標 "+fmt(r.jp*1.5)+"秒）":""}${r.done?"・成功 "+r.done+"回":""}</span>`:""}</button>`;
   });
   return h;
 }
@@ -1324,13 +1509,13 @@ function playRange(src,s,e,cb){
   withAudio(src,a=>{
     if(my!==playGen) return;
     segCb=cb||null; segEnd=e+0.15;
-    a.playbackRate=S.slow?0.75:1;
+    a.playbackRate=[0.75,1,1.3][spd()];
     a.currentTime=Math.max(0,s-0.1);
     const p=a.play(); if(p&&p.catch) p.catch(()=>toast("再生できませんでした。もう一度押してください"));
   });
 }
 function stopAudio(){ playGen++; if(realAudio){realAudio.pause();} segEnd=null; segCb=null; L.whole=false; L.cur=null; }
-function stopPlay(){P.play=null;P.cur=null;P.phase="";clearTimeout(pTimer);L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){} stopAudio();}
+function stopPlay(){if(ttsAudio) ttsAudio.pause();P.play=null;P.cur=null;P.phase="";clearTimeout(pTimer);L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){} stopAudio();}
 function playStep(){
   clearTimeout(playTimer);
   const list=listenList(); if(L.idx>=list.length){stopPlay();L.idx=0;render();toast("最後まで聞きました");return;}
@@ -1338,14 +1523,17 @@ function playStep(){
   const speak=(t,cb)=> say(t,cb);
   const once=()=>{L.phase="listen";render();speak(x.en,()=>{left--; if(!L.playing) return; if(left>0){playTimer=setTimeout(once,600);return;}
     L.phase="repeat";render();
-    const words=x.en.split(" ").length; const pause=Math.max(1800,words*520)*(S.slow?1.35:1);
+    const words=x.en.split(" ").length; const pause=Math.max(1800,words*520)*[1.35,1,0.8][spd()];
     playTimer=setTimeout(()=>{if(!L.playing) return; L.idx++; playStep();},pause);});};
   once();
 }
 function voicePanel(){
   const v=currentVoice(); const has=k=>voicesFor(k).length>0;
   const sel=S.accent||"wa";
-  let h=`<section class="panel"><h2>声のなまりを選ぶ</h2><p class="lead">この端末に入っている英語の声から選びます。ガーナの声はほとんどの端末に無いので、近い西アフリカ（ナイジェリア）の声を使います。</p><div class="voices" role="group" aria-label="なまり">`;
+  const vx=S.vox||"gh";
+  let h=`<section class="panel"><h2>読む声</h2><p class="lead">上の「声」で切り替えます。<br>・ガーナ寄り：ガーナの声は無いので、いちばん近いナイジェリア英語の声<br>・ドイツなまり：ドイツ語の声に英語を読ませた声（コーチの英語に近い）<br>・アメリカ：アメリカ英語の声<br>・端末：スマホに入っている声（下で選ぶ）<br>3つの声は前もって作った音声なので、どのスマホでも同じ声です。</p>${vx!=="dev"?`<div><button class="btn primary" data-act="savevox">この声を電波なしでも使えるように保存</button></div>${(S.saved||{})[vx]?`<p class="hint" style="margin:0">保存済み（${esc(S.saved[vx])}）。教材を足したらもう一度押してください。</p>`:`<p class="hint" style="margin:0">1つの声で 10MB ほど。Wi-Fi のときに。</p>`}`:""}</section>`;
+  if(vx!=="dev") return h;
+  h+=`<section class="panel"><h2>端末の声のなまりを選ぶ</h2><p class="lead">この端末に入っている英語の声から選びます。ガーナの声はほとんどの端末に無いので、近い西アフリカ（ナイジェリア）の声を使います。</p><div class="voices" role="group" aria-label="なまり">`;
   ACCENTS.forEach(a=>{const n=voicesFor(a.k).length; h+=`<button class="chip" data-act="accent" data-v="${a.k}" aria-pressed="${sel===a.k}" ${n?"":"disabled"}>${a.t}${n?"":"（無し）"}</button>`;});
   h+=`</div><div class="nowvoice">いまの声：<b>${v?esc(v.name)+" · "+esc(v.lang):"見つかりません"}</b></div>`;
   if(!("speechSynthesis" in window)) h+=`<p class="lead">このブラウザは読み上げに対応していません。Chrome か Edge で開いてください。</p>`;
@@ -1390,7 +1578,7 @@ document.addEventListener("click",e=>{
   const a=b.dataset.act, v=b.dataset.v, k=b.dataset.k;
   if(a==="say"){say(v);return;}
   if(a==="sayslow"){sayRate=0.55;say(v);return;}
-  if(a==="mopen"){stopPlay(); P.m=MATS[+v]; P.step=0; P.link=false; window.scrollTo({top:0});}
+  if(a==="mopen"){stopPlay(); P.m=MATS[+v]; P.step=0; window.scrollTo({top:0});}
   if(a==="mback"){stopPlay(); swStop(false); P.m=null; window.scrollTo({top:0});}
   if(a==="mstep"){stopPlay(); swStop(false); P.step=+v; window.scrollTo({top:0});}
   if(a==="mlink"){P.link=!P.link;}
@@ -1398,7 +1586,9 @@ document.addEventListener("click",e=>{
   if(a==="pseg"){ stopPlay(); const m=P.m, x=m.segs[+v]; P.cur=+v; if(m.real) playRange(m.src,x.s,x.e,()=>{P.cur=null;render();}); else say(x.en,()=>{P.cur=null;render();}); }
   if(a==="sw"){ if(P.sw&&P.sw.kind===v) swStop(true); else {swStop(false); P.sw={kind:v,t0:Date.now()};} }
   if(a==="slower"){ const r=recOf(P.m); r.slower=v==="1"; r.done=(r.done||0)+(v==="1"?1:0); r.last=new Date().toISOString().slice(0,10); save(); toast(v==="1"?"成功！また別の日にもう一周":"また明日、練習から"); }
-  if(a==="speed"){S.slow=v==="1";save();renderStamps();return;}
+  if(a==="speed"){S.speed=+v;S.slow=S.speed===0;if(ttsAudio){ttsAudio.playbackRate=[0.75,1,1.3][S.speed];}save();renderStamps();return;}
+  if(a==="vox"){stopPlay();S.vox=v;save();renderStamps();say(v==="de"?"Reporting time is six thirty.":"Good morning! Is the owner around?");return;}
+  if(a==="savevox"){saveVoice();return;}
   if(a==="area"){stopPlay();swStop(false);S.area=v;save();P.m=null;UI.vocab.f=UI.phrase.f=-1;UI.vocab.i=UI.phrase.i=0;UI.test=null;}
   if(a==="tab"){stopPlay();swStop(false);S.tab=v;save();render();window.scrollTo({top:0});return;}
   if(a==="filter"){UI[k].f=+v;UI[k].i=0;UI[k].flip=false;}
