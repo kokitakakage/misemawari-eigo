@@ -82,7 +82,7 @@ header.top{display:grid;gap:14px;padding-bottom:16px}
 
 /* tabs */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
-nav.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding-block:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+nav.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding-block:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
 nav.tabs button{border:0;background:none;padding:8px 0;border-radius:8px;font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
 nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 
@@ -112,6 +112,41 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .reveal{border:0;background:none;padding:0;text-align:left;display:grid;gap:2px;min-width:0}
 .reveal .en.hide{filter:blur(6px)}
 .tip{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px}
+.lk{color:var(--accent);font-weight:700;font-size:1.45em;line-height:0;position:relative;top:.12em;margin:0 -.05em}
+.drop{opacity:.38;text-decoration:line-through}
+.lkrow{display:flex;gap:6px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.lkrow:first-child{border-top:0}
+.lkrow .en{font-size:16px;font-weight:600;line-height:1.75}
+.lkrow .sound{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.lkrow .jp{font-size:13px;color:var(--muted)}
+.keys{font-size:13px;color:var(--muted)}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0}
+.area button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 0;font-weight:600;color:var(--muted);font-size:14px}
+.area button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mgroup{font-size:13px;color:var(--muted);margin:16px 2px 6px;font-weight:600}
+.matcard{display:grid;gap:3px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;color:var(--ink)}
+.matcard b{font-size:15px}
+.matcard .who,.matcard .rec{font-size:12.5px;color:var(--muted)}
+.badge{justify-self:start;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.badge.real{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mtitle{font-size:18px;margin:12px 0 4px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 12px}
+.steps button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 0;font-weight:600;color:var(--muted)}
+.steps button.done{border-color:var(--accent);color:var(--accent)}
+.steps button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sents{display:grid;gap:0}
+.sent{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.sent:first-child{border-top:0}
+.sent.now{background:var(--accent-soft);border-radius:8px}
+.sent .en{font-size:16px;line-height:1.75}
+.sent .jp{font-size:13px;color:var(--muted)}
+.sent .note{font-size:12.5px;color:var(--muted)}
+.sw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.swt{font-family:var(--f-mono);font-size:34px;font-weight:700;min-width:4.2em}
+.goal{font-size:14px}
+.goal b{color:var(--accent)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin:12px 0}
+.keys b{color:var(--ink);font-weight:600}
 .tip:first-of-type{border-top:0;padding-top:0}
 .tip b{font-size:14.5px}
 .tip p{margin:0;font-size:13.5px}
@@ -217,7 +252,7 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <div class="brand">
       <div>
         <h1>店まわり英語帳</h1>
-        <p class="sub">アクラの飲食店に、店まわりアプリ（外食SaaS）を売りに行くときの英語</p>
+        <p class="sub">店まわりアプリの営業の英語と、練習場のコーチの英語。録音を「音読」タブで速音読・シャドーイング</p>
       </div>
       <div class="speed" role="group" aria-label="読み上げの速さ">
         <button id="sp-normal" data-act="speed" data-v="0">ふつう</button>
@@ -227,11 +262,17 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <div class="stampcard" id="stampcard"></div>
   </header>
 
+  <div class="area" role="group" aria-label="分野" id="areasw">
+    <button data-act="area" data-v="sales">営業（店まわり）</button>
+    <button data-act="area" data-v="soccer">サッカー（練習場）</button>
+  </div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-act="tab" data-v="vocab">単語</button>
     <button role="tab" data-act="tab" data-v="phrase">フレーズ</button>
     <button role="tab" data-act="tab" data-v="grammar">文法</button>
+    <button role="tab" data-act="tab" data-v="link">つなげる</button>
     <button role="tab" data-act="tab" data-v="listen">聞く</button>
+    <button role="tab" data-act="tab" data-v="ondoku">音読</button>
     <button role="tab" data-act="tab" data-v="ngok">言いすぎ</button>
     <button role="tab" data-act="tab" data-v="test">テスト</button>
   </nav>
@@ -243,7 +284,7 @@ nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 
 <script>
 /* ---------------- data ---------------- */
-const VOCAB_CATS = ["お店の現場","お金・数字","アプリの機能","営業・料金","集客・常連","ガーナの言葉"];
+const VOCAB_CATS = ["お店の現場","お金・数字","アプリの機能","営業・料金","集客・常連","ガーナの言葉","サッカー・コーチ"];
 const VOCAB = [
  // お店の現場
  {c:0,en:"clock in / clock out",jp:"出勤・退勤の打刻をする",ex:"Staff clock in on the shop phone.",exjp:"スタッフは店のスマホで出勤を打刻します。"},
@@ -285,7 +326,7 @@ const VOCAB = [
  {c:1,en:"go missing",jp:"（お金・物が）なくなる",ex:"Has money ever gone missing from the till?",exjp:"レジのお金がなくなったことはありますか？",note:"steal（盗む）より角が立たない言い方"},
  {c:1,en:"MoMo (mobile money)",jp:"モバイルマネー",ex:"Do most customers pay with cash or MoMo?",exjp:"お客さんは現金とMoMo、どちらが多いですか？"},
  {c:1,en:"cedi / pesewa",jp:"セディ／ペセワ（1セディ＝100ペセワ）",ex:"Two cedis fifty pesewas.",exjp:"2セディ50ペセワ（GH₵2.50）"},
- {c:1,en:"a month / per month",jp:"月に・1か月あたり",ex:"It's 200 cedis a month.",exjp:"月200セディです。"},
+ {c:1,en:"a month / per month",jp:"月に・1か月あたり",ex:"It's 300 cedis a month.",exjp:"月300セディです。"},
  {c:1,en:"estimate",jp:"推計・見積もり",ex:"These numbers are an estimate for an example shop.",exjp:"この数字は例の店の推計です。"},
  // アプリの機能
  {c:2,en:"feature",jp:"機能",ex:"Which feature would help you the most?",exjp:"どの機能が一番助かりますか？"},
@@ -306,7 +347,7 @@ const VOCAB = [
  {c:3,en:"in charge (of ~)",jp:"（〜の）担当・責任者",ex:"Who is in charge of the shop today?",exjp:"今日のお店の責任者はどなたですか？"},
  {c:3,en:"demo",jp:"デモ（実際に動かして見せること）",ex:"Can I show you a quick demo?",exjp:"少しデモをお見せしてもいいですか？"},
  {c:3,en:"monthly fee",jp:"月額料金",ex:"The monthly fee is the same for every feature.",exjp:"月額料金は、どの機能を使っても同じです。"},
- {c:3,en:"food stall",jp:"屋台",ex:"For a one-person food stall, it's 100 cedis a month.",exjp:"1人の屋台なら月100セディです。"},
+ {c:3,en:"food stall",jp:"屋台",ex:"Is it OK for a small food stall too?",exjp:"小さい屋台でも使えますか？（相手）"},
  {c:3,en:"discount",jp:"値引き",ex:"I can't decide on a discount myself.",exjp:"値引きは私の判断ではできません。"},
  {c:3,en:"free of charge",jp:"無料で",ex:"We make your website free of charge.",exjp:"ホームページを無料で作ります。"},
  {c:3,en:"concern",jp:"心配なこと・気がかり",ex:"What's your biggest concern about it?",exjp:"一番気になる点は何ですか？"},
@@ -317,7 +358,7 @@ const VOCAB = [
  // 集客・常連
  {c:4,en:"regular (customer)",jp:"常連さん",ex:"Regulars come back again and again.",exjp:"常連さんは何度も来てくれます。"},
  {c:4,en:"repeat customer",jp:"リピーター・また来るお客さん",ex:"How many of your customers are repeat customers?",exjp:"お客さんのうち、また来る人はどのくらいですか？"},
- {c:4,en:"stamp card / loyalty card",jp:"スタンプカード",ex:"Their phone number works as a stamp card.",exjp:"電話番号がスタンプカードの代わりになります。"},
+ {c:4,en:"stamp card / loyalty card",jp:"スタンプカード",ex:"With a loyalty card, guests come back more often.",exjp:"スタンプカードがあると、お客さんがよく戻ってきます。"},
  {c:4,en:"reward",jp:"ごほうび・特典",ex:"After ten visits, they get a reward.",exjp:"10回来るとごほうびがもらえます。"},
  {c:4,en:"visit",jp:"来店（する）",ex:"Each visit gets one stamp.",exjp:"1回の来店でスタンプが1つ付きます。"},
  {c:4,en:"send to everyone at once",jp:"一斉送信する",ex:"You can send an SMS to everyone at once.",exjp:"SMS を全員に一斉送信できます。",note:"SMS の一斉送信は今はまだ使えない。「言いすぎ」タブも見る"},
@@ -338,10 +379,73 @@ const VOCAB = [
  {c:5,en:"Madam / Boss",jp:"（呼びかけ）女性の店主へ／男性の店主へ",ex:"Good afternoon, Madam.",exjp:"こんにちは（女性の店主に）",note:"名前が分からない相手への丁寧な呼びかけとしてよく使われる"},
  {c:5,en:"Please, ~",jp:"（文頭で）すみません、〜",ex:"Please, I'm looking for the owner.",exjp:"すみません、オーナーさんを探しています。",note:"ガーナ英語では文の最初に Please を置いて丁寧に切り出すことが多い"},
  {c:5,en:"Maakye / Maaha / Maadwo",jp:"（トウィ語）おはよう／こんにちは／こんばんは",ex:"Maakye! We're from Japan Tech Ghana.",exjp:"おはようございます！Japan Tech Ghana から来ました。",note:"最初のひとことに入れると場がなごむ"},
- {c:5,en:"Medaase",jp:"（トウィ語）ありがとう",ex:"Medaase, thank you for your time.",exjp:"ありがとうございます、お時間をいただいて。"}
+ {c:5,en:"Medaase",jp:"（トウィ語）ありがとう",ex:"Medaase, thank you for your time.",exjp:"ありがとうございます、お時間をいただいて。"},
+ // 12/20 追加：新しい営業資料（20ページ版）
+ {c:1,en:"money leaking out",jp:"お金がもれ出ていく（気づかない損）",ex:"First, stop the money leaking out. Then, grow.",exjp:"まずお金のもれを止めて、それから伸ばす。",note:"資料の1ページ目の言葉"},
+ {c:0,en:"turn away",jp:"（お客さんを）断る・帰らせる",ex:"Food packs run out, and you turn away takeaway customers.",exjp:"容器が切れて、持ち帰りのお客さんを帰すことになる。"},
+ {c:0,en:"sold out",jp:"売り切れ",ex:"On Sunday after church, the chicken is sold out.",exjp:"日曜の教会のあと、鶏肉が売り切れる。"},
+ {c:0,en:"buying list",jp:"買い出しリスト",ex:"Whoever does the buying follows the list.",exjp:"買い出しに行く人は、だれでもリストどおりに買う。"},
+ {c:1,en:"dishes sold",jp:"売れた皿の数",ex:"Tap the dish each time you sell one.",exjp:"1皿売れるたびに、その料理を押す。"},
+ {c:1,en:"best seller",jp:"よく売れる料理",ex:"Best sellers and peak time show as charts.",exjp:"よく売れる料理とピークの時間がグラフで出る。"},
+ {c:1,en:"peak time",jp:"いちばん忙しい時間",ex:"Put more staff on at peak time.",exjp:"忙しい時間にスタッフを多く入れる。"},
+ {c:1,en:"over target",jp:"目標を超えている",ex:"Dishes over target turn red.",exjp:"目標を超えた料理は赤になる。"},
+ {c:3,en:"pay for itself",jp:"（使った分の）元が取れる",ex:"It pays for itself with six more plates a month.",exjp:"1か月にあと6皿で元が取れます。"},
+ {c:3,en:"agreement",jp:"申込書・取り決め",ex:"Fill in a short agreement.",exjp:"短い申込書に書いてもらいます。"},
+ {c:3,en:"think it over",jp:"じっくり考える",ex:"Need to think it over? We'll come back on Friday at two.",exjp:"考えたいですか？金曜の2時にまた来ます。"},
+ {c:2,en:"keep it",jp:"（今の物を）そのまま使う",ex:"Already using something? Keep it — no need to cancel.",exjp:"もう何か使っていますか？そのままで大丈夫、やめなくていいです。"},
+ {c:2,en:"expire",jp:"期限が切れる",ex:"The QR code expires in two minutes.",exjp:"QR は2分で切れます。"},
+ {c:4,en:"table order",jp:"テーブルからの注文（QR）",ex:"Guests order from the table with a QR code.",exjp:"お客さんはテーブルの QR から注文します。"},
+ {c:4,en:"listing",jp:"（地図・検索の）掲載",ex:"We make your Google Maps listing.",exjp:"Google マップの掲載を作ります。"},
+ {c:4,en:"a slow fade",jp:"（客足が）だんだん離れていくこと",ex:"Most people stop coming in a slow fade, not all at once.",exjp:"ほとんどの人は、急にではなく、少しずつ来なくなる。"},
+ // サッカー・コーチ（練習場で聞いた英語。名前は外してある）
+ {c:6,en:"report / reporting time",jp:"集合する／集合時間",ex:"Reporting time is 6:30. Don't be late.",exjp:"集合は6時半。遅れないように。",note:"ガーナでは「来る・集まる」を report と言うことが多い"},
+ {c:6,en:"get changed",jp:"着替える",ex:"Please get changed, and I'll take it from there.",exjp:"着替えてきて。そこからは私がやる。"},
+ {c:6,en:"take it from there",jp:"そこから先は（私が）引き受ける",ex:"Bring the players here. I'll take it from there.",exjp:"選手をここに連れてきて。あとは私がやる。"},
+ {c:6,en:"make it (to ~)",jp:"（〜に）来られる・間に合う",ex:"If you can't make it to training, tell me on WhatsApp.",exjp:"練習に来られないときは、WhatsApp で知らせて。"},
+ {c:6,en:"Kindly ~",jp:"（丁寧に）〜してください",ex:"Kindly inform me via WhatsApp.",exjp:"WhatsApp で連絡してください。",note:"ガーナの英語でとてもよく使う。メッセージでも口でも"},
+ {c:6,en:"for whatever reason",jp:"どんな理由でも",ex:"If you can't come for whatever reason, let me know.",exjp:"理由は何でも、来られないなら知らせて。"},
+ {c:6,en:"one on one",jp:"1対1で（個別に）",ex:"I'll talk to some of you one on one.",exjp:"何人かとは個別に話す。"},
+ {c:6,en:"adapt (to ~)",jp:"（〜に）合わせる・慣れる",ex:"As a coach, you have to adapt to a new situation.",exjp:"コーチは新しい状況に合わせないといけない。"},
+ {c:6,en:"given the circumstances",jp:"この状況を考えると",ex:"We do it in a different way, given the circumstances.",exjp:"この状況なので、違うやり方でやる。"},
+ {c:6,en:"from the aim backwards",jp:"目的から逆算して",ex:"I always think from the aim backwards.",exjp:"いつも目的から逆に考える。"},
+ {c:6,en:"assess",jp:"（実力を）見きわめる・評価する",ex:"The aim is to assess the players.",exjp:"目的は選手を見きわめること。"},
+ {c:6,en:"figure out",jp:"見きわめる・考えて答えを出す",ex:"Is it a bad touch, or is he just tired? You have to figure it out.",exjp:"下手なのか、疲れているだけか。見きわめないといけない。"},
+ {c:6,en:"proactive",jp:"言われる前に自分から動く",ex:"I like working with him. He's proactive.",exjp:"彼とやるのは好きだ。自分から動くから。"},
+ {c:6,en:"work ethic",jp:"仕事への姿勢・まじめさ",ex:"He gives us his time and his work ethic.",exjp:"彼は時間もまじめさも出してくれる。"},
+ {c:6,en:"make sense",jp:"筋が通る・なるほどと思える",ex:"Your point, not to play, makes perfect sense.",exjp:"プレーしないという考えは、とても筋が通っている。"},
+ {c:6,en:"be strict",jp:"きびしくする",ex:"We have to be very strict and find the best players.",exjp:"きびしく見て、いちばんいい選手を選ばないといけない。"},
+ {c:6,en:"replace",jp:"入れかえる",ex:"If you don't improve, they will just replace you.",exjp:"よくならなければ、ほかの選手に入れかえられる。"},
+ {c:6,en:"sit on the bench",jp:"ベンチに座る（控えになる）",ex:"You will play on Saturday, but after that you'll sit on the bench.",exjp:"土曜は出られるけど、そのあとは控えになる。"},
+ {c:6,en:"give it your all",jp:"全力を出す",ex:"If you give it your all, they will let you play.",exjp:"全力を出せば、出してもらえる。"},
+ {c:6,en:"It's not over yet.",jp:"まだ終わっていない",ex:"The best players will play. So it's not over yet.",exjp:"いちばんいい選手が出る。だから、まだ終わりじゃない。"},
+ {c:6,en:"get injured / injury",jp:"けがをする／けが",ex:"The most important thing is: don't get injured.",exjp:"いちばん大事なのは、けがをしないこと。"},
+ {c:6,en:"hide an injury",jp:"けがを隠す",ex:"Sometimes players hide an injury from us.",exjp:"選手がけがを隠すことがある。"},
+ {c:6,en:"rest / recover",jp:"休む／回復する",ex:"Holding your phone in bed is not resting.",exjp:"寝ながらスマホを持っているのは、休んでいることにならない。"},
+ {c:6,en:"day off",jp:"休みの日",ex:"Saturday is a day off. Sleep enough and drink more water.",exjp:"土曜は休み。よく寝て、水を多く飲んで。"},
+ {c:6,en:"trial",jp:"入団テスト（練習参加）",ex:"Today we play 11 against 11 to assess the trial players.",exjp:"今日は11対11で、テストの選手を見る。"},
+ {c:6,en:"friendly (game)",jp:"練習試合",ex:"We will play a lot of friendly games.",exjp:"練習試合をたくさんする。"},
+ {c:6,en:"final cut",jp:"最終の選考（しぼりこみ）",ex:"After the friendlies, we make the final cut.",exjp:"練習試合のあとで、最後のしぼりこみをする。"},
+ {c:6,en:"step by step",jp:"一歩ずつ",ex:"We have to make it step by step.",exjp:"一歩ずつ進めないといけない。"},
+ {c:6,en:"So far, so good.",jp:"今のところ順調",ex:"We are on time. So far, so good.",exjp:"予定どおり。今のところ順調だ。"},
+ {c:6,en:"the better option",jp:"よりよい選び方",ex:"Telling them the truth is the better option.",exjp:"本当のことを言う方がいい。"},
+ {c:6,en:"at least",jp:"少なくとも",ex:"He forgot it. At least he's honest.",exjp:"忘れたんだって。少なくとも正直ではある。"},
+ {c:6,en:"a learning process",jp:"学びの途中",ex:"We lost money, but hopefully it's a learning process.",exjp:"お金は失ったけど、学びになればいい。"},
+ {c:6,en:"a share (of ~)",jp:"（〜の）取り分",ex:"If you sell this player to Europe, we want a share of ten percent.",exjp:"この選手をヨーロッパに売ったら、10%の取り分がほしい。"},
+ {c:6,en:"scholarship / pay to play",jp:"奨学金（無料枠）／お金を払って入る枠",ex:"Twenty players pay to play, and five get a scholarship.",exjp:"20人はお金を払って入り、5人は無料枠。"},
+ {c:6,en:"little by little",jp:"少しずつ",ex:"Confidence will come little by little.",exjp:"自信は少しずつついてくる。"},
+ {c:6,en:"find a balance",jp:"うまくバランスを取る",ex:"You can find a balance and do both.",exjp:"バランスを取って、両方できる。"},
+ {c:6,en:"as your time allows",jp:"時間が許すかぎり",ex:"Join us two or three times a week, as your time allows.",exjp:"時間が許すときに、週2〜3回来ればいい。"},
+ {c:6,en:"give it a try",jp:"試しにやってみる",ex:"We can give it a try for two weeks and see how it works.",exjp:"2週間試して、どうなるか見よう。"},
+ {c:6,en:"sort out",jp:"（その場で）決める・片づける",ex:"We meet at 6:30 and sort out everything.",exjp:"6時半に集まって、そこで全部決めよう。"},
+ {c:6,en:"in a rush",jp:"急いでいる",ex:"I wanted to reply when I'm not in a rush.",exjp:"急いでいないときに返事をしたかった。"},
+ {c:6,en:"foul",jp:"ファウル（反則）",ex:"No fouls! No pulling!",exjp:"ファウルしないで！引っ張らないで！"},
+ {c:6,en:"bib(s)",jp:"ビブス",ex:"The bibs are washed. You can take them.",exjp:"ビブスは洗ってある。持っていっていい。"},
+ {c:6,en:"jersey",jp:"ユニフォームの上",ex:"Tomorrow, everyone wears the green jersey.",exjp:"明日は全員、緑のユニフォーム。"},
+ {c:6,en:"pick up (the phone)",jp:"電話に出る",ex:"If I don't pick up, send me a message.",exjp:"電話に出なかったら、メッセージを送って。"},
+ {c:6,en:"go down to ~",jp:"〜まで減る",ex:"The number will go down to sixteen.",exjp:"人数は16人まで減る。"}
 ];
 
-const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング","会話をつなぐ"];
+const SCENES = ["入店・あいさつ","ヒアリング","機能の説明","料金・導入","反論への返し","持ち帰る","クロージング","会話をつなぐ","練習場で"];
 const PHRASES = [
  // 入店
  {s:0,en:"Good morning! Is the owner around?",jp:"おはようございます。オーナーさんはいらっしゃいますか？",note:"around は「近くにいる・今ここにいる」"},
@@ -380,16 +484,16 @@ const PHRASES = [
  {s:2,en:"At closing, staff enter the cash they counted first.",jp:"閉店のレジ締めでは、スタッフが先に数えた額を入れます。"},
  {s:2,en:"Then the app shows how much should be there.",jp:"そのあとで、アプリが「あるはずの額」を出します。",note:"先に答えを見せないので、数字を合わせにいけない"},
  {s:2,en:"If the till is short, you'll see who closed it.",jp:"レジが足りない日は、誰が締めたかが分かります。"},
- {s:2,en:"Each month, you see your sales, costs and profit.",jp:"毎月、売上・費用・利益が見られます。",note:"料理ごとの原価は言わない（今は POS を出さないので出ない）"},
+ {s:2,en:"The app shows the food cost of every dish.",jp:"アプリが料理ごとの原価を出します。",note:"レシピと仕入れ値を入れておく。目標（例45%）を超えた料理は赤になる"},
  {s:2,en:"You see this month next to last month.",jp:"今月と先月を並べて見られます。"},
  {s:2,en:"We'll make a website and a Google Maps profile for your shop.",jp:"お店のホームページと Google マップの情報を作ります。"},
- {s:2,en:"The customer's phone number works as their stamp card.",jp:"お客さんの電話番号がスタンプカードの代わりになります。"},
- {s:2,en:"After ten visits, they get one item free.",jp:"10回来ると、1品無料になります。",note:"何回で何をあげるかは店が決める"},
- {s:2,en:"Customers scan the QR code at the counter to sign up.",jp:"お客さんはカウンターの QR を読んで登録します。"},
+ {s:2,en:"Customers scan your QR with their own phone to get a stamp.",jp:"お客さんは自分のスマホでお店の QR を読んで、スタンプをもらいます。",note:"電話番号もアプリも要らない。紙のカードもなくさない"},
+ {s:2,en:"At ten stamps, they get one thank-you — you choose what.",jp:"スタンプ10個で、お礼を1つ。何にするかはお店が決めます。",note:"飲み物・ソース多め・大盛りなど。先にあげないので損をしない"},
+ {s:2,en:"One stamp a day. The QR changes every time, so nobody can copy it.",jp:"スタンプは1日1つ。QR は毎回変わるので、写して使い回せません。",note:"QR は2分で切れる。ネットが要る"},
  {s:2,en:"You only turn on the features you need.",jp:"要る機能だけ ON にして使えます。"},
  // 料金・導入
- {s:3,en:"It's 200 cedis a month for everything.",jp:"全部の機能で、1店・月200セディです。",note:"値段を聞かれたら、まずこれを言う"},
- {s:3,en:"For a one-person stall, it's 100 cedis a month for everything.",jp:"1人でやっている屋台なら、全部の機能で月100セディです。",note:"スタッフ2人以上は200、1人は100"},
+ {s:3,en:"It's 300 cedis a month for one shop, with everything in the app.",jp:"アプリの全部が入って、1店・月300セディです。",note:"値段を聞かれたら、まずこれを言う（12/20 の資料）"},
+ {s:3,en:"Just six more plates a month covers it.",jp:"1か月にあと6皿売れれば、元が取れます。",note:"50セディ×6皿＝300セディ。数字は例の店"},
  {s:3,en:"The website and Google Maps profile are free if you join now.",jp:"今入っていただければ、ホームページと Google マップは無料です。"},
  {s:3,en:"We do all the setup for you.",jp:"初期設定は全部こちらでやります。"},
  {s:3,en:"Just tell us about your shop, and we'll set everything up.",jp:"お店のことを教えていただければ、あとはこちらで設定します。"},
@@ -419,15 +523,15 @@ const PHRASES = [
  {s:6,en:"Can I come back on Friday and show you a demo?",jp:"金曜日にまた来て、デモをお見せしてもいいですか？"},
  {s:6,en:"Thank you for your time.",jp:"お時間をいただき、ありがとうございました。"},
  // 12/8 追加：料金
- {s:3,en:"If you only need one, like stock, it's 100 cedis a month.",jp:"在庫だけのように1つなら、月100セディです。",note:"1人の屋台で1つだけなら50"},
- {s:3,en:"It depends on the number of staff.",jp:"値段はスタッフの数で決まります。"},
+ {s:3,en:"Start with the one you like, and add more when you want.",jp:"気に入った物1つから始めて、あとで足せます。",note:"今使っている物があれば、やめなくていい（Keep it）"},
+ {s:3,en:"It's one price a month, for one shop.",jp:"1店につき、月に1つの値段です。"},
  {s:3,en:"And right now, we build your website for free.",jp:"今なら、ホームページも無料で作ります。"},
  // 12/8 追加：反論・質問
  {s:4,they:"My staff are family. I trust them.",en:"It's not about trust. When the cash is short, the app shows the day and the shift.",jp:"（スタッフは家族で信じてる）信じる・信じないの話ではありません。お金が足りない時に、どの日・どの時間かが出ます。",note:"「盗み」という言葉は、相手から出るまで使わない"},
  {s:4,they:"We tried another app, but we stopped.",en:"What made you stop?",jp:"（ほかのアプリを試したけどやめた）どうしてやめたんですか？",note:"答えずに聞き返す。やめた理由が、そのまま掘る材料"},
  {s:4,they:"Can it print GRA receipts?",en:"Not yet. Keep your GRA system for receipts. This is for staff, stock and cash.",jp:"（GRA のレシートは出せる？）まだ出せません。レシートは今の GRA の仕組みのままで。これはスタッフ・在庫・お金のためのものです。",note:"「税の計算もできる」とは言わない"},
  {s:4,they:"What happens when you go back to Japan?",en:"The company stays. Our team is here in Accra.",jp:"（日本に帰ったらどうなるの？）会社は残ります。チームはアクラにいます。",note:"先に「自分は〇月まで」と正直に言ってから"},
- {s:4,they:"Why is my price different from my friend's?",en:"It depends on the number of staff.",jp:"（なんで友だちの店と値段が違うの？）スタッフの数で決まります。",note:"ほかの店の値段は言わない"},
+ {s:4,they:"Why is my price different from my friend's?",en:"It's one price for one shop: 300 cedis a month.",jp:"（なんで友だちの店と値段が違うの？）1店ひとつの値段で、月300セディです。",note:"12/20 の資料の値段。ほかの店の契約の話はしない"},
  {s:4,they:"Can other people see my recipes?",en:"Every shop's data is kept separate. Only you see your numbers.",jp:"（レシピをほかの人に見られない？）店ごとにデータは分けて保存しています。数字を見られるのはあなただけです。"},
  {s:4,they:"We manage fine with a notebook and WhatsApp.",en:"That works when you're in the shop. This is for the hours you're not.",jp:"（ノートと WhatsApp で回ってる）それは店にいる時は回ります。これは店にいない時間のためのものです。"},
  {s:5,en:"That part isn't ready yet.",jp:"そこはまだできていません。",note:"資料の POS・料理ごとの原価・配達のページを見せてしまった時"},
@@ -446,7 +550,45 @@ const PHRASES = [
  {s:7,en:"Go ahead, tap it.",jp:"どうぞ、押してみてください。"},
  {s:7,en:"Now look — it's already on the owner's screen.",jp:"ほら、もうオーナーの画面に出ています。"},
  {s:7,en:"I don't want to promise that today. Let me check first.",jp:"今日は約束したくないので、先に確認させてください。"},
- {s:7,en:"Thank you for your time. I'll message you today.",jp:"お時間ありがとうございました。今日連絡します。"}
+ {s:7,en:"Thank you for your time. I'll message you today.",jp:"お時間ありがとうございました。今日連絡します。"},
+ // 12/20 追加：新しい営業資料（20ページ版）
+ {s:2,en:"Staff tap their name, and the camera takes a photo — no clocking in for a friend.",jp:"スタッフが名前を押すとカメラが写真を撮るので、友だちの代わりに打刻できません。"},
+ {s:2,en:"Each month, you see how often each person was late.",jp:"毎月、だれが何回遅れたかが分かります。",note:"評価や給料を決めるときに使える。まじめな人がむくわれる"},
+ {s:2,en:"Anything at its red line goes on the list, with how much to buy.",jp:"🔴ラインまで減った物は、買う量と一緒にリストに出ます。"},
+ {s:2,en:"Tap the dish each time you sell one. You see what sold, and when.",jp:"売れるたびに料理を押します。何が・いつ売れたかが分かります。",note:"お金は受け取らない。レジは今のまま"},
+ {s:2,en:"Guests scan the QR on the table, choose, and send. No app, no login.",jp:"お客さんはテーブルの QR を読んで、選んで送るだけ。アプリもログインも要りません。",note:"注文は店のスマホにテーブル番号つきで届く。支払いはカウンターで今までどおり"},
+ {s:2,en:"Delivery is coming soon. Right now, the website and Google Maps work.",jp:"配達はもうすぐです。今すぐ使えるのはホームページと Google マップです。",note:"地図とバイク配達のサイトは作っている途中"},
+ {s:3,en:"Say yes, and we start with your website.",jp:"決めていただいたら、まずホームページから始めます。"},
+ {s:3,en:"We take photos of your food, or you send them to us on WhatsApp.",jp:"料理の写真はこちらで撮るか、WhatsApp で送ってもらいます。"},
+ {s:6,en:"Shall we start?",jp:"始めましょうか？"},
+ {s:6,en:"Need to think it over? We'll come back on Friday at two.",jp:"考えたいですか？では金曜の2時にまた来ます。",note:"考えたいと言われたら、次に来る日と時間をその場で決める"},
+ // 練習場で（コーチの英語。自分が言う・聞く）
+ {s:8,en:"Reporting time is 6:30. Don't be late.",jp:"集合は6時半。遅れないように。"},
+ {s:8,en:"Better fifteen minutes early than one minute late.",jp:"1分遅れるより、15分早く来る方がいい。",note:"選手たちがよく言うようになった言葉"},
+ {s:8,en:"Please get changed, and I'll take it from there.",jp:"着替えてきて。そこからは私がやる。"},
+ {s:8,en:"If you can't make it to training, kindly inform me on WhatsApp.",jp:"練習に来られないときは、WhatsApp で知らせてください。"},
+ {s:8,en:"If I don't pick up, send me a message.",jp:"電話に出なかったら、メッセージを送って。"},
+ {s:8,en:"Don't touch the ball. Just come over.",jp:"ボールにさわらないで。こっちに来て。"},
+ {s:8,en:"We change the plan a little bit. Just follow the coach for now.",jp:"予定を少し変える。今はコーチについていって。"},
+ {s:8,en:"Open your body, and focus on your first touch.",jp:"体を開いて、ファーストタッチに集中して。"},
+ {s:8,en:"Thank you, but please clear it. We don't need it today.",jp:"ありがとう。でも片づけて。今日は使わないんだ。"},
+ {s:8,en:"If you're injured, you can't practice. If you can't practice, you can't develop.",jp:"けがをしたら練習できない。練習できなければ伸びない。"},
+ {s:8,en:"On your day off, rest, sleep enough, and drink more water.",jp:"休みの日は休んで、よく寝て、水を多く飲んで。"},
+ {s:8,en:"It's nothing against you. I'm telling you the truth.",jp:"君がきらいで言っているんじゃない。本当のことを言っているんだ。"},
+ {s:8,en:"The best players will play. So it's not over yet.",jp:"いちばんいい選手が出る。だから、まだ終わりじゃない。"},
+ {s:8,en:"Who was the best player on the pitch today?",jp:"今日、ピッチでいちばんよかった選手はだれ？"},
+ {s:8,en:"I think number 12 did very well, given the pitch.",jp:"このピッチにしては、12番がとてもよかったと思います。",note:"自分がコーチに報告するとき"},
+ {s:8,en:"Sorry, I didn't catch that. Could you show me?",jp:"すみません、聞き取れませんでした。やって見せてもらえますか？"},
+ {s:8,en:"Thank you for taking the time to listen to me.",jp:"私の話を聞く時間をとってくれて、ありがとう。"},
+ {s:8,en:"I can join two or three times a week, as my time allows.",jp:"時間が許すときに、週2〜3回参加できます。"},
+ {s:8,en:"Let's give it a try for two weeks and see how it works.",jp:"2週間試して、どうなるか見てみましょう。"},
+ {s:8,en:"So far, so good. See you next week.",jp:"今のところ順調。また来週。"},
+ {s:8,en:"No fouls! No pulling!",jp:"ファウルしないで！引っ張らないで！",note:"審判として短く言うならこれ"},
+ {s:8,en:"Don't pull his shirt!",jp:"ユニフォームを引っ張らないで！"},
+ {s:8,en:"Play fair!",jp:"フェアにやろう！"},
+ {s:8,en:"There is no break until I tell you there's a break.",jp:"私が休みと言うまで休みはない。"},
+ {s:8,en:"Make sure the coaches have your numbers.",jp:"コーチが君の番号を持っているか、必ず確かめて。"},
+ {s:8,en:"The black shirts stay here. I take the green jerseys home and wash them.",jp:"黒いシャツはここに置く。緑のユニフォームは家に持ち帰って洗う。"}
 ];
 
 const GRAMMAR = [
@@ -460,7 +602,11 @@ const GRAMMAR = [
  {t:"その場で約束する：I'll ~ / Let me ~",p:"I'll + 動詞 ／ Let me + 動詞",d:"その場で決めたことは will（I'll）。Let me ~ は「〜させてください」で、確認や説明を申し出るときに便利。",ex:[["Let me check.","確認させてください。"],["I'll send you the answer today.","今日中に答えを送ります。"],["Let me show you how it works.","どう動くかお見せします。"]]},
  {t:"正直に言う：not ~ yet / be working on / It depends on ~",p:"~ isn't ready yet. ／ We're working on ~. ／ It depends on ~.",d:"まだ無い機能や、日数が約束できないことを、嘘にせず言う形。営業で言いすぎないための文法。",ex:[["The monthly report isn't ready yet.","月のレポートはまだできていません。"],["We're working on the delivery site.","配達のサイトは今作っています。"],["It depends on Google's verification.","Google の本人確認しだいです。"]]},
  {t:"理由・目的をつなぐ：so ／ so that",p:"A, so B（だからB）／ A so that B（Bになるように A）",d:"so は結果、so that は目的。どちらも説明を1文で済ませられる。",ex:[["It runs in the browser, so there's nothing to install.","ブラウザで動くので、インストールは要りません。"],["Staff use the shop phone so that they can't clock in from home.","家から打刻できないように、店のスマホを使います。"]]},
- {t:"お金と数字の読み方",p:"GH₵200 → two hundred cedis",d:"小数のお金は「セディ＋ペセワ」で読む。1,500 は fifteen hundred とも言う。% は percent。",ex:[["It's two hundred cedis a month.","月200セディです。（GH₵200）"],["A hundred and fifty cedis.","150セディ。（GH₵150）"],["Two cedis fifty per plate.","1皿2.50セディ。（GH₵2.50）"],["Fifteen hundred cedis a day.","1日1,500セディ。（GH₵1,500）"],["From forty to forty-five percent.","40%から45%へ。"]]},
+ {t:"お金と数字の読み方",p:"GH₵300 → three hundred cedis",d:"小数のお金は「セディ＋ペセワ」で読む。1,500 は fifteen hundred とも言う。% は percent。",ex:[["It's three hundred cedis a month.","月300セディです。（GH₵300）"],["A hundred and fifty cedis.","150セディ。（GH₵150）"],["Two cedis fifty per plate.","1皿2.50セディ。（GH₵2.50）"],["Fifteen hundred cedis a day.","1日1,500セディ。（GH₵1,500）"],["From forty to forty-five percent.","40%から45%へ。"]]},
+ {t:"条件をつないで理由を言う：If A, you can't B.",p:"If A, you can't B. If you can't B, you can't C.",d:"「Aなら→Bできない→Cできない」と、if の文を鎖のようにつなぐと、理由がまっすぐ伝わる。コーチが選手に話すときの形。営業でも使える。",ex:[["If you're injured, you can't practice.","けがをしたら、練習できない。"],["If you can't practice, you can't develop.","練習できなければ、伸びない。"],["If nobody counts the stock, you can't see what's low.","だれも在庫を数えなければ、何が少ないか分からない。"]]},
+ {t:"指示をやわらかく出す：Please ~ / Kindly ~ / Make sure ~",p:"Please + 動詞 ／ Kindly + 動詞 ／ Make sure (that) + 文",d:"Kindly はガーナでとてもよく使う丁寧な「〜してください」。Make sure は「必ず〜しておいて」。命令の形でも、これを付けるとやわらかくなる。",ex:[["Please get changed.","着替えてください。"],["Kindly inform me via WhatsApp.","WhatsApp で知らせてください。"],["Make sure the coach has your number.","コーチが君の番号を持っているか、必ず確かめて。"]]},
+ {t:"くらべて勧める：Better A than B ／ It's the better option.",p:"Better A than B. ／ A is the better option.",d:"Better A than B は「Bより A の方がいい」を短く言う形（It's better to A than to B の省略）。the better option は2つをくらべたときの「よりよい方」。",ex:[["Better fifteen minutes early than one minute late.","1分遅れるより15分早い方がいい。"],["Telling the truth is the better option.","本当のことを言う方がいい。"],["Better start small than not at all.","やらないより、小さく始める方がいい。"]]},
+ {t:"もしあのとき〜していなかったら：If I hadn't ~, I would never have ~.",p:"If + 主語 + had(n't) 過去分詞, 主語 + would (never) have 過去分詞",d:"過去の「もしも」。実際にはそうしたので、感謝やうれしさを伝えるときに使う。自分がコーチに書いた英語の形。",ex:[["If I hadn't met you at the café, I would never have had this opportunity.","カフェで会っていなかったら、この機会はなかった。"],["If we hadn't changed the plan, we would have waited too long.","予定を変えていなかったら、待ちすぎていた。"]]},
  {t:"比べる：比較級・最上級",p:"more ~ than ／ the most ~",d:"どの機能が一番役立つか、どちらが多いかを聞くときに使う。",ex:[["Which feature would help you the most?","どの機能が一番助かりますか？"],["Is lunch busier than dinner?","お昼は夜より忙しいですか？"],["Is MoMo more common than card here?","ここではカードより MoMo が多いですか？"]]}
 ];
 
@@ -482,7 +628,7 @@ const NGOK = [
 /* お店の人が言いそうなこと（聞き取り用）。ガーナ英語の言い回しを少し混ぜてある */
 const OWNER = [
  {en:"Please, how much is it?",jp:"すみません、いくらですか？",note:"Please を文頭に置くのはガーナ英語の丁寧な切り出し"},
- {en:"How much do I pay every month?",jp:"毎月いくら払うの？",reply:"It's 200 cedis a month for everything."},
+ {en:"How much do I pay every month?",jp:"毎月いくら払うの？",reply:"It's 300 cedis a month for one shop."},
  {en:"Is it by force to use everything?",jp:"全部使わないといけないの？",note:"by force＝強制で（ガーナ英語）",reply:"You only turn on the features you need."},
  {en:"My boys don't know phone well.",jp:"うちの若い子たちはスマホに詳しくないよ。",note:"my boys / my girls＝自分の店のスタッフ。a phone の a が落ちることがある",reply:"They just tap their name. That's all."},
  {en:"The light goes off every time. How will it work?",jp:"しょっちゅう停電するけど、どうやって動くの？",reply:"Your stock count stays on the phone, and it's sent when the connection comes back."},
@@ -518,6 +664,242 @@ const ACCENT = [
  {t:"口ぐせ：Ei・oh・paa・Chale",d:"Ei! は驚き、文末の oh は強調、paa は「とても」（トウィ語）、Chale は「ねえ」。意味は軽いので、聞き取れなくても本題を逃さない。",ex:[["Ei! It's too much oh.","エイ！イッツ・トゥー・マッチ・オー"],["It's nice paa.","イッツ・ナイス・パー"]]}
 ];
 
+
+/* 音のつながり（リンキング）。‿＝つながる所、( )＝ほとんど聞こえない音 */
+const LINKS = [
+ {t:"子音のあとに母音が来たら、つなげる",d:"語の最後の子音と、次の語の最初の母音を1つの音にする。いちばん多いつながり方。",ex:[
+  ["pick‿it‿up","ピキタップ","それを拾う"],
+  ["Is‿it free?","イズィッ フリー","無料ですか？"],
+  ["come‿in late","カミン レイト","遅れて来る"],
+  ["Tap‿on your name.","タッポン ヨー ネイム","名前を押して。"],
+  ["Get‿it‿on WhatsApp.","ゲリロン ワッツアップ","WhatsApp で受け取って。"],
+  ["Clock‿in‿on the shop phone.","クロッキノン ザ ショップ フォウン","店のスマホで打刻して。"]]},
+ {t:"同じ音・近い音が続いたら、1回で言う",d:"前の語の終わりと次の語の始めが同じ（近い）音なら、1回だけ言って、少し長めにためる。",ex:[
+  ["nex(t)‿time","ネクスタイム","次回"],
+  ["stock‿count","ストッカウン(ト)","在庫を数えること"],
+  ["Is the owner‿around?","イズィ オウナラウン(ド)","オーナーはいますか？"],
+  ["I'll take‿care of it.","アイル テイケアロヴィッ","私がやります。"],
+  ["bad‿day","バッデイ","ついてない日"]]},
+ {t:"t・d のあとに you が来ると「チュ」「ジュ」",d:"t＋y は「チュ」、d＋y は「ジュ」に変わる。質問でとてもよく出る。",ex:[
+  ["Could‿you show me?","クッジュ ショウミー","見せてもらえますか？"],
+  ["Would‿you like to start?","ウッジュ ライク トゥ スタート","始めてみませんか？"],
+  ["Did‿you eat?","ディジュ イー(ト)","食べた？"],
+  ["Don't‿you have a website?","ドンチュ ハヴァ ウェブサイ(ト)","ホームページは無いんですか？"],
+  ["What do you sell?","ワダヤ セル","何を売っていますか？"],
+  ["Nice to meet‿you.","ナイストゥ ミーチュ","はじめまして。"]]},
+ {t:"最後の t・d が消える",d:"子音が3つ続く所や文の終わりでは、t・d をほとんど言わない。ガーナ英語でもよく落ちる。",ex:[
+  ["the nex(t) step","ザ ネクステップ","次の段階"],
+  ["las(t) week","ラス ウィーク","先週"],
+  ["I don'(t) know.","アイ ドンノウ","分かりません。"],
+  ["firs(t) touch","ファース タッチ","ファーストタッチ"],
+  ["We mus(t) be strict.","ウィ マスビ ストリク(ト)","きびしくしないといけない。"]]},
+ {t:"h が消えて前とつながる",d:"him・her・his・have の h は、文の途中だと消えやすい。",ex:[
+  ["Tell‿(h)im to come.","テリム トゥ カム","彼に来るように言って。"],
+  ["Ask‿(h)er first.","アスカー ファースト","先に彼女に聞いて。"],
+  ["Give‿(h)im the ball.","ギヴィム ザ ボール","彼にボールを渡して。"],
+  ["What‿(h)ave you got?","ワラヴュ ガッ(ト)","何がある？"]]},
+ {t:"母音と母音のあいだに w・y が入る",d:"母音で終わって母音で始まるときは、間に軽く「ワ」「ヤ」が入ってつながる。",ex:[
+  ["go‿(w)out","ゴウワウ(ト)","出かける"],
+  ["do‿(w)it","ドゥーウィッ(ト)","それをやる"],
+  ["I‿(y)am the coach.","アイヤム ザ コウチ","私がコーチです。"],
+  ["the‿(y)end of the month","ズィエンドヴ ザ マンス","月末"],
+  ["three‿(y)or four","スリーヨー フォー","3つか4つ"]]},
+ {t:"よく使う組み合わせは短くなる",d:"話し言葉では going to→gonna、want to→wanna のように短くなる。自分で言うときは元の形でよいが、聞いて分かるようにしておく。",ex:[
+  ["I'm going to check.","アイム ガナ チェック","確認します。"],
+  ["Do you want to try?","ドゥユ ワナ トライ","試してみたい？"],
+  ["Let me see.","レミ スィー","ええと、見せて。"],
+  ["Give me five minutes.","ギミ ファイヴ ミニッツ","5分ください。"],
+  ["kind of busy","カインダ ビズィ","ちょっと忙しい"],
+  ["I'll take‿it from there.","アイル テイキッ フロム ゼア","そこからは私がやる。"]]},
+ {t:"アメリカ英語の t は「ラ」、ガーナ英語ははっきり t",d:"アメリカ英語では母音にはさまれた t が「ラ」に近くなる（a lot of→アラロヴ）。ガーナ英語やイギリス英語は t をはっきり言うことが多い。同じ文でも聞こえ方が変わる。",ex:[
+  ["a lot‿of food","アラロヴ フー(ド)（米）／ア ロット オヴ（ガーナ）","たくさんの食べ物"],
+  ["What‿about Friday?","ワラバウ（米）／ワット アバウト（ガーナ）","金曜はどう？"],
+  ["Get‿it?","ゲリッ（米）／ゲット イット（ガーナ）","分かった？"],
+  ["water","ワーラー（米）／ウォタ（ガーナ）","水"]]}
+];
+
+/* コーチの話（練習場で録った話を、名前を外して短く直したもの） */
+const COACH = [
+ {t:"ガーナの選手はどうやって海外へ行くか",lead:"小さなクラブとアカデミーの関係の話。",s:[
+  ["Scouting here never stops. It's very different from Europe.","ここではスカウトが止まらない。ヨーロッパとはまったく違う。"],
+  ["Normally, other clubs release their players to us. They don't ask for much money.","ふつう、ほかのクラブは選手をこちらに出してくれる。お金はあまり求めない。"],
+  ["But they say: if you sell this player to Europe, we want a share of ten percent.","でも「この選手をヨーロッパに売ったら、10%の取り分がほしい」と言う。"],
+  ["Small clubs don't have the money or the connections to send players to Europe.","小さなクラブには、選手をヨーロッパに送るお金もつながりもない。"],
+  ["So they give us the player, and the money comes to them if the player makes it.","だから選手をこちらに預けて、選手が成功すればお金が入る。"]],
+  key:["a share of ~","release","make it"]},
+ {t:"ピッチの外の壁",lead:"練習の質を下げている、生活の問題の話。",s:[
+  ["On the pitch, the biggest challenge is that players come with an empty stomach.","ピッチでいちばん大きな問題は、選手がお腹をすかせたまま来ること。"],
+  ["They eat once a day, and they save the meal for after training.","1日1食で、その食事を練習のあとにとっておく。"],
+  ["The second thing is where they sleep and how they sleep.","2つめは、どこで、どう寝ているか。"],
+  ["Many of them never learned how to learn.","多くの選手は、学び方を学んだことがない。"],
+  ["So the best way is to show them what you want.","だから、してほしいことをやって見せるのがいちばんいい。"]],
+  key:["an empty stomach","learn how to learn","show them"]},
+ {t:"予定がくずれたら、目的から逆算する",lead:"となりのチームがピッチを広く使って、予定の練習ができなくなった日の話。",s:[
+  ["So now I have a new situation. I expected it.","さあ、新しい状況だ。こうなると思っていた。"],
+  ["I always think from the aim backwards.","私はいつも目的から逆に考える。"],
+  ["The aim is to assess the players. That has to stay the same.","目的は選手を見きわめること。それは変えない。"],
+  ["But we go for the same aim in a different way, given the circumstances.","でも、この状況に合わせて、同じ目的に違うやり方で向かう。"],
+  ["Here, you have to be very flexible. You have to change your plans.","ここではとても柔軟でないといけない。予定を変えないといけない。"],
+  ["I still plan every afternoon. Otherwise, I feel I don't do my job.","それでも毎日午後に計画を立てる。そうしないと、仕事をしていない気がするから。"]],
+  key:["from the aim backwards","given the circumstances","flexible"]},
+ {t:"選手に本当のことを言う",lead:"生活が乱れている選手に、コーチがはっきり伝えた場面。",s:[
+  ["It's nothing against you. I like you. That's why I speak to you very honestly.","君がきらいなんじゃない。好きだから、正直に話している。"],
+  ["The others don't tell you the truth. They say it's okay.","ほかの人は本当のことを言わない。「大丈夫」と言う。"],
+  ["The team will just replace you, and you will sit on the bench.","チームは君を入れかえて、君はベンチに座ることになる。"],
+  ["Whose fault is it? Your lifestyle doesn't match your aims.","だれのせいか？君の生活が、目標と合っていない。"],
+  ["If you sleep enough and give it your all, you will play. It's not over yet.","よく寝て全力を出せば、出られる。まだ終わりじゃない。"]],
+  key:["It's nothing against you.","replace","It's not over yet."]},
+ {t:"休みの日も練習のうち",lead:"疲れが出てきた週に、選手たちへ。",s:[
+  ["For today, well done. You are tired. It's normal.","今日はよくやった。疲れているね。ふつうのことだ。"],
+  ["If we don't have training, please rest, sleep enough, and drink more water.","練習がない日は、休んで、よく寝て、水を多く飲んで。"],
+  ["If you're lying down holding your phone, you think you're resting. You're not.","寝転んでスマホを持っていても、休んだつもりになっているだけ。休めていない。"],
+  ["Nobody will kick you, but an injury will come by itself.","だれも君をけらなくても、けがは自分でやってくる。"]],
+  key:["well done","rest","by itself"]},
+ {t:"年内最後の練習で",lead:"コーチが年末に国へ帰る前の、まとめの話。",s:[
+  ["The most important thing is: don't get injured while I'm not here.","いちばん大事なのは、私がいない間にけがをしないこと。"],
+  ["If you're injured, you can't practice. If you can't practice, you can't develop.","けがをしたら練習できない。練習できなければ伸びない。"],
+  ["If you can't develop, you can't go to the next step.","伸びなければ、次の段階に行けない。"],
+  ["We will play a lot of friendly games, and then we make the final cut.","練習試合をたくさんして、そのあと最後のしぼりこみをする。"],
+  ["We have to make it step by step. So far, so good.","一歩ずつ進めないといけない。今のところ順調だ。"]],
+  key:["If ~, you can't ~.","final cut","step by step"]},
+ {t:"トップ選手がチームを変える",lead:"世界クラスの選手がいるチームの話。",s:[
+  ["When you have two world-class players, everybody raises their level by ten percent.","世界クラスの選手が2人いると、全員が10%上がる。"],
+  ["And when they are not around, the level drops.","その2人がいないと、レベルが下がる。"],
+  ["One man can make the difference, even in a team of national players.","代表選手ばかりのチームでも、1人で差がつく。"]],
+  key:["raise","drop","make the difference"]},
+ {t:"コーチからの返事（自分あての手紙）",lead:"営業とコーチの両立に迷っていたときにもらった返事から、一般的な部分だけ。",s:[
+  ["I've read it very carefully, and I wanted to reply when I'm not in a rush.","じっくり読んだよ。急いでいないときに返事をしたかったんだ。"],
+  ["The people-to-people relationships and the unexpected surprises make traveling really worth it.","人とのつながりや思いがけない驚きが、旅を本当に価値あるものにする。"],
+  ["For every concern, there is a solution.","どんな心配にも、解決の方法がある。"],
+  ["A language needs to be spoken to develop. So it's not a problem, it's a chance.","言葉は話さないと伸びない。だから問題じゃなく、チャンスだ。"],
+  ["If they don't understand you, no problem. Then you explain it again.","通じなくても大丈夫。そのときはもう一度説明すればいい。"],
+  ["Confidence will come little by little.","自信は少しずつついてくる。"],
+  ["Don't lose sight of your aim, but the road to it has many twists and turns.","目標は見失わないで。でも、そこまでの道には曲がり角がたくさんある。"]],
+  key:["in a rush","For every concern, there is a solution.","little by little"]},
+ {t:"練習のあとの連絡",lead:"テストに来た選手たちへ、練習のあとに伝えたこと。",s:[
+  ["After you get changed, I'll see some of you one on one.","着替えたら、何人かとは1対1で話す。"],
+  ["The rest of you, please make sure the coaches have your numbers.","ほかの人は、コーチが君の番号を持っているか必ず確かめて。"],
+  ["Monday, no training. Tuesday morning, six o'clock, you all report.","月曜は練習なし。火曜の朝6時に全員集合。"],
+  ["There is no break until I tell you there's a break. You understand?","私が休みと言うまでは休みはない。分かった？"],
+  ["If you can't make it to training for whatever reason, kindly inform me via WhatsApp.","理由は何であれ練習に来られないなら、WhatsApp で知らせてください。"],
+  ["If you call me and I don't pick up, WhatsApp or text me.","電話して私が出なかったら、WhatsApp かメッセージで。"],
+  ["Please put everything here, and organize yourselves.","全部ここに置いて、自分たちで片づけて。"]],
+  key:["one on one","report","pick up"]},
+ {t:"選手の人数としぼりこみ",lead:"今のチームの人数と、これからの予定の話。",s:[
+  ["How many players on your team? For now, what's the number?","チームは何人？今のところ何人？"],
+  ["Out of these twenty-three, I think the number will go down to maybe sixteen.","この23人から、たぶん16人くらいまで減ると思う。"],
+  ["Some players can't come, and some clubs ask for too much.","来られない選手もいるし、多く求めるクラブもある。"],
+  ["Our scouts found some exceptional players who never came here yet.","スカウトが、まだここに来ていないすごい選手を見つけた。"],
+  ["We start again on January 9th or 10th.","1月9日か10日にまた始める。"],
+  ["By February 28th, we have to make another decision.","2月28日までに、もう一度決めないといけない。"],
+  ["So far, so good. Everything is fine.","今のところ順調。全部うまくいっている。"]],
+  key:["go down to","make a decision","So far, so good."]}
+];
+
+
+/* 営業資料（Japan Tech Ghana Restaurants・20ページ版 2026-12-20）を、ページの順にそのまま読む練習。GH₵ は「cedis」に直してある */
+const DECK=[
+ {title:"p1〜3 表紙・会社・見立て",lead:"最初に見せる3ページ。会社の紹介と、話の流れ（まずもれを止める→伸ばす）。",segs:[
+  ["Stop the money leaking out. Bring more money in.","お金のもれを止めて、入ってくるお金を増やす。","表紙。ゆっくり、はっきり"],
+  ["World-class Japanese tech, built for businesses in Ghana.","世界水準の日本の技術を、ガーナのお店のために。"],
+  ["We build any system a business runs on. Three kinds.","お店が回るための仕組みなら何でも作ります。3種類です。"],
+  ["AI adoption: let AI do the routine work.","AI の導入：いつもの作業は AI に任せる。"],
+  ["Go digital: paper and notebooks, into one phone app.","デジタル化：紙とノートを、スマホのアプリ1つに。"],
+  ["Get found online: help new customers find you.","ネットで見つけてもらう：新しいお客さんに見つけてもらう。"],
+  ["First, stop money leaking. Then, grow.","まずお金のもれを止める。それから伸ばす。"],
+  ["Part one: stop the leaks, from opening to month-end.","第1部：開店から月末までの、もれを止める。"],
+  ["Part two: grow, once the leaks are closed.","第2部：もれが止まったら、伸ばす。"],
+  ["This is our reading from running kitchens in Accra, not your shop's figures.","これはアクラで厨房を回してきた私たちの見立てで、お宅の数字ではありません。","資料に何度も出る大事な断り"]]},
+ {title:"p4〜5 遅刻（Late）",lead:"開店が遅れても、家にいるオーナーには分からない話と、写真つき打刻。",segs:[
+  ["When the shop opens late, an owner at home can't tell.","店の開店が遅れても、家にいるオーナーには分かりません。"],
+  ["Eight o'clock: opening time. The shop is still shut.","8時、開店の時間。店はまだ閉まっています。"],
+  ["Eight thirty: staff arrive and open up. You are at home and don't know.","8時半、スタッフが来て開けます。あなたは家にいて知りません。"],
+  ["Later: \"I was here at eight.\" There is no way to check.","あとで「8時にいました」。確かめる方法がありません。"],
+  ["Kept waiting at a closed shop, customers don't complain. They go next door.","閉まった店で待たされたお客さんは、文句を言いません。となりへ行きます。"],
+  ["On time or late, everyone is treated the same. The reliable ones leave first.","時間どおりでも遅れても同じ扱い。まじめな人から辞めていきます。"],
+  ["You pay for the late minutes too: 212 cedis a month, even at minimum wage.","遅れた分の給料も払っています。最低賃金でも月212セディ。","6人×1日30分の例"],
+  ["Who came in, and when, with a photo, every day.","だれが何時に来たかが、毎日写真つきで分かります。"],
+  ["Staff tap their name on the shop phone, and the camera takes a photo. No clocking in for a friend.","スタッフが店のスマホで名前を押すと、カメラが写真を撮ります。友だちの代わりの打刻はできません。"],
+  ["Not in fifteen minutes after the shift starts? The app tells you.","シフト開始から15分たっても来ない？アプリが知らせます。"],
+  ["Each month you see how often each person was late. Use it to decide reviews and pay.","毎月、だれが何回遅れたかが分かります。評価や給料を決めるのに使えます。"]]},
+ {title:"p6〜7 在庫（Stock）",lead:"残りが見えないから、売り切れたり捨てたりする話と、在庫の数えと買い出しリスト。",segs:[
+  ["Nobody can see what's left, so you run out, or throw food away.","残りがだれにも見えないので、切らすか、捨てることになります。"],
+  ["Sunday after church: chicken runs out. Fifteen people leave.","日曜の教会のあと、鶏肉が切れて15人が帰ります。"],
+  ["Food packs run out. You turn away takeaway.","容器が切れて、持ち帰りを断ることになります。"],
+  ["Unsure what's left, you buy extra tomatoes. They rot.","残りが分からないのでトマトを多く買い、腐らせます。"],
+  ["A power cut stops the freezer. The chicken is lost.","停電で冷凍庫が止まり、鶏肉がだめになります。"],
+  ["That's 3,790 cedis a month, lost to stock nobody can see.","見えない在庫で、月3,790セディを失っています。","three thousand seven hundred and ninety"],
+  ["After closing, staff count what's left on the shop phone.","閉店後、スタッフが店のスマホで残りを数えます。"],
+  ["Anything at its red line goes on the list, with how much to buy.","🔴ラインまで減った物は、買う量と一緒にリストに出ます。"],
+  ["Whoever does the buying follows the list, even when you're away.","あなたがいなくても、買い出しの人はリストどおりに買います。"],
+  ["Clocking out without the count needs a reason, so fewer counts get missed.","数えずに退勤するには理由が要るので、数え忘れが減ります。"]]},
+ {title:"p8〜10 お金（Money）",lead:"毎回少しずつ多く盛ると、利益がもれていく話と、売れた皿の数・料理ごとの原価。",segs:[
+  ["A little extra on every plate, and your profit leaks away each month.","毎回少しずつ多く盛ると、利益が毎月もれていきます。"],
+  ["A plate sells for 50 cedis. By the recipe, the food costs 20 cedis. That's forty percent.","1皿50セディ。レシピどおりなら食材は20セディ、40%です。"],
+  ["Every day, a little: an extra scoop of rice, a bigger piece of chicken.","毎日少しずつ。ご飯をひとすくい多く、鶏肉を大きめに。"],
+  ["Month-end: food is now forty-five percent. Same sales, less profit, and nobody knows which dish.","月末、原価は45%に。売上は同じで利益は減り、どの料理かだれも分かりません。"],
+  ["What sold, how many, and at what time.","何が、いくつ、何時に売れたか。"],
+  ["Tap the dish each time you sell one. Best sellers and peak time show as charts.","売れるたびに料理を押します。よく売れる料理とピークの時間がグラフで出ます。"],
+  ["Plan tomorrow with numbers, not a guess.","あしたの計画を、勘ではなく数字で。"],
+  ["It does not take payments. Keep your till as it is.","お金は受け取りません。レジは今のままで。"],
+  ["Put in recipes and buying prices. The app shows the food cost of what you sold.","レシピと仕入れ値を入れると、売れた分の原価が出ます。"],
+  ["Dishes over target turn red. Think about price, portion or buying.","目標を超えた料理は赤になります。値段・量・仕入れを考えます。"]]},
+ {title:"p11〜14 新しいお客さん",lead:"スマホで探されて見つからない話と、ホームページ・Google マップ、配達（準備中）。",segs:[
+  ["Part one stopped money leaking out. Part two brings more money in.","第1部でもれを止めました。第2部で入るお金を増やします。"],
+  ["If people can't see where you are, what you sell and what it costs, they choose another shop.","場所・売っている物・値段が見えないと、ほかの店を選びます。"],
+  ["Before lunch, hungry, they search on their phone.","お昼前、お腹がすいてスマホで探します。"],
+  ["If they can't find you, you're not even on the list. They go next door.","見つからなければ、候補にすら入りません。となりへ行きます。"],
+  ["We make your homepage and your Google Maps listing.","ホームページと Google マップの掲載を作ります。"],
+  ["Where you are, when you are open, what you sell and what it costs, at a glance.","場所・営業時間・売っている物・値段が、ひと目で分かります。"],
+  ["Join now and it's free. Usually 3,000 cedis.","今入ると無料です。ふだんは3,000セディ。"],
+  ["Coming soon: people nearby find you on the map, order, and an okada brings it.","もうすぐ：近くの人が地図で見つけて注文し、オカダが届けます。","まだ作っている途中。今あるとは言わない"]]},
+ {title:"p15〜17 常連さん",lead:"売上の半分以上は戻ってくるお客さんから、という話と、スタンプカード・テーブル注文。",segs:[
+  ["More than half your sales come from guests who come back.","売上の半分以上は、また来るお客さんからです。","アメリカの数字。アクラの数字ではない"],
+  ["They forget you. Diners choose from two or three places in their head.","忘れられる。人は頭の中の2〜3軒から選びます。"],
+  ["They visit ten times first, then you say thank you.","先に10回来てもらって、それからお礼をします。"],
+  ["They scan your QR with their own phone. One stamp on the day they come.","自分のスマホで QR を読み、来た日にスタンプ1つ。"],
+  ["At ten stamps, one thank-you: a drink, extra sauce, a bigger size. You choose.","10個でお礼1つ。飲み物・ソース多め・大盛り。お店が決めます。"],
+  ["You never give first, so you never lose.","先にあげないので、損をしません。"],
+  ["No phone number, no app. No paper card to lose.","電話番号もアプリも要りません。なくす紙のカードもありません。"],
+  ["Guests order from the table, with a QR code. No app, no login.","お客さんはテーブルの QR から注文します。アプリもログインも要りません。"],
+  ["The order comes to the shop phone with the table number.","注文はテーブル番号つきで店のスマホに届きます。"],
+  ["Tap \"Served\" and it counts as a dish sold.","「出した」を押すと、売れた皿に数えられます。"]]},
+ {title:"p18〜20 まとめ・料金・次の一歩",lead:"全部でいくらの差になるか、月の値段、申し込みの流れ。最後のひと押し。",segs:[
+  ["All on one phone, and what it adds up to.","全部がスマホ1台に。合わせるとこうなります。"],
+  ["9,752 cedis a month: less money lost, more sales.","月9,752セディ。失うお金が減り、売上が増えます。","nine thousand seven hundred and fifty-two"],
+  ["Switch on only what you need.","要る物だけ ON にします。"],
+  ["Everything in the app, one price a month.","アプリの全部が、月に1つの値段で。"],
+  ["You pay 300 cedis a month, for one shop. Less than one thirtieth of that.","払うのは1店で月300セディ。その30分の1以下です。"],
+  ["Just six more plates a month covers it.","月にあと6皿で元が取れます。"],
+  ["Start with the one you like. Already using something? Keep it. No need to cancel.","気に入った物から始められます。今使っている物があれば、そのままで。やめる必要はありません。"],
+  ["Nothing to install. It opens in the phone's browser, like a website.","インストールは要りません。ホームページのように、スマホのブラウザで開きます。"],
+  ["Set up for your shop: your dishes, your staff, your red lines. You decide.","お店に合わせて設定：料理・スタッフ・🔴ライン。決めるのはあなたです。"],
+  ["Say yes, and we start with your website.","決めていただいたら、まずホームページから始めます。"],
+  ["We take the photos at your shop, or you send them to us on WhatsApp.","写真はお店で撮るか、WhatsApp で送ってもらいます。"],
+  ["Shall we start? Need to think it over? We'll come back on Friday at two.","始めましょうか？考えたいですか？では金曜の2時にまた来ます。","日と時間はその場で決めて入れる"]]}
+];
+/* 自分の英語（コーチへの返事・2026-12-19）。名前は入れない */
+const MINE={title:"コーチへの返事（自分が書いた英語）",lead:"自分の言葉なので、そのまま会話で使えます。音読で口に入れておく。",segs:[
+ ["Thank you for taking the time to listen to me and understand my thoughts so carefully.","私の話を聞いて、考えをていねいに分かろうとしてくれて、ありがとう。"],
+ ["I'm really happy.","本当にうれしいです。"],
+ ["Even though we've only met a few times, I already feel like you're a mentor to me.","まだ数回しか会っていないのに、もう恩師のように感じています。"],
+ ["If I hadn't met you at the café, I would never have had this opportunity.","カフェであなたに会っていなかったら、この機会はありませんでした。","If I hadn't ~, I would never have ~（もし〜していなかったら…なかった）"],
+ ["I'm really experiencing the beauty of traveling that you talked about.","あなたが話していた旅のすばらしさを、本当に味わっています。"],
+ ["I think I can join you two or three times a week.","週に2〜3回参加できると思います。"],
+ ["From late January, I'll be able to join you every day.","1月の終わりからは、毎日参加できます。"],
+ ["I really appreciate your understanding of my concerns about my English and confidence.","英語と自信についての心配を分かってくれて、本当に感謝しています。"],
+ ["Your words really touched me.","あなたの言葉に、本当に心を動かされました。"],
+ ["They reminded me how important it is to treasure every encounter in life.","人生の出会い一つひとつを大切にすることの大事さを、思い出させてくれました。"],
+ ["I'd love to join you from January 9th!","1月9日からぜひ参加したいです！"],
+ ["By the way, when is the last training session of this year?","ところで、今年最後の練習はいつですか？"],
+ ["See you tomorrow morning!","また明日の朝に！"]].map(x=>({en:x[0],jp:x[1],note:x[2]}))};
+/*REC-START*/
+/* 録音（本物の声）。新しい録音は、文字起こしして先頭に足す */
+const REC=[
+
+];
+/*REC-END*/
+
 /*REAL-START*/
 /* 本物のガーナ英語（2026-11-30 の WhatsApp 音声）。公開版にも入れる（2026-12-02 了承） */
 const REAL={src:"voice-1130.mp4",title:"動画で宣伝してくれる人の音声（11/30）",lead:"ガーナ人のクリエイターが、Kofi Rice を自分の動画で宣伝したいと話している音声です。文字は自動で起こしたもので、聞き違いがあるかもしれません（印の付いた行）。",
@@ -552,6 +934,8 @@ VOCAB.forEach((v,i)=>v.id="v"+i);
 PHRASES.forEach((p,i)=>p.id="p"+i);
 NGOK.forEach((p,i)=>p.id="n"+i);
 OWNER.forEach((p,i)=>p.id="o"+i);
+const LINK_ITEMS=LINKS.flatMap((g,gi)=>g.ex.map((e,i)=>({id:"k"+gi+"_"+i,mark:e[0],en:e[0].replace(/\((w|y)\)/g,"").replace(/[()]/g,"").replace(/‿/g," "),sound:e[1],jp:e[2]})));
+const COACH_LINES=COACH.flatMap((c,ci)=>c.s.map((x,i)=>({id:"c"+ci+"_"+i,en:x[0],jp:x[1]})));
 
 /* ---------------- state ---------------- */
 const LS="misemawari-eigo-v1";
@@ -588,14 +972,14 @@ function currentVoice(){
   return VOICES[0]||null;
 }
 if("speechSynthesis" in window){loadVoices(); speechSynthesis.onvoiceschanged=()=>{loadVoices(); if(S.tab==="listen") render();};}
-let sayToken=0;
+let sayToken=0, sayRate=null;
 function say(text,onend){
   if(!("speechSynthesis" in window)){toast("この画面では読み上げが使えません");return;}
   try{
     speechSynthesis.cancel(); const my=++sayToken;
     const u=new SpeechSynthesisUtterance(text.replace(/[“”"]/g,""));
     const v=currentVoice(); u.lang=v?v.lang:"en-GB"; if(v) u.voice=v;
-    u.rate=S.slow?0.72:0.95;
+    u.rate=sayRate!=null?sayRate:(S.slow?0.72:0.95); sayRate=null;
     if(onend){u.onend=()=>{if(my===sayToken) onend();}; u.onerror=()=>{if(my===sayToken) onend();};}
     speechSynthesis.speak(u);
   }catch(e){toast("読み上げに失敗しました");}
@@ -612,18 +996,22 @@ function renderStamps(){
   document.getElementById("stampcard").innerHTML=`<div class="stamps" aria-hidden="true">${st}</div><div class="count">覚えた <b>${n}</b> / ${total}　<span class="mono">単語 ${VOCAB.filter(x=>S.known[x.id]).length} · フレーズ ${PHRASES.filter(x=>S.known[x.id]).length}</span></div>`;
   document.getElementById("sp-normal").setAttribute("aria-pressed",!S.slow);
   document.getElementById("sp-slow").setAttribute("aria-pressed",S.slow);
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.tab));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===S.tab||(b.dataset.v==="ondoku"&&S.tab==="coach")));
+  document.querySelectorAll("#areasw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===area()));
 }
 
 /* ---------------- decks ---------------- */
+/* 営業とサッカーを分ける：単語は「サッカー・コーチ」(6)、フレーズは「練習場で」(8)がサッカー */
+function isSoccer(x){ return x.c===6||x.s===8||(x.id&&/^c\d/.test(x.id)); }
+function inArea(x){ return area()==="soccer"?isSoccer(x):!isSoccer(x); }
 function deckItems(kind){
   const u=UI[kind]; const all=kind==="vocab"?VOCAB:PHRASES; const key=kind==="vocab"?"c":"s";
-  return all.filter(x=>(u.f<0||x[key]===u.f)&&(!u.onlyNew||!S.known[x.id]));
+  return all.filter(x=>inArea(x)&&(u.f<0||x[key]===u.f)&&(!u.onlyNew||!S.known[x.id]));
 }
 function renderDeck(kind){
   const u=UI[kind]; const groups=kind==="vocab"?VOCAB_CATS:SCENES; const items=deckItems(kind);
   let h=`<div class="chips" role="group" aria-label="しぼりこみ"><button class="chip" data-act="filter" data-k="${kind}" data-v="-1" aria-pressed="${u.f<0}">すべて</button>`;
-  groups.forEach((g,i)=>h+=`<button class="chip" data-act="filter" data-k="${kind}" data-v="${i}" aria-pressed="${u.f===i}">${g}</button>`);
+  groups.forEach((g,i)=>{ const soc=kind==="vocab"?i===6:i===8; if(soc!==(area()==="soccer")) return; h+=`<button class="chip" data-act="filter" data-k="${kind}" data-v="${i}" aria-pressed="${u.f===i}">${g}</button>`; });
   h+=`</div><div class="toolbar"><div class="seg" role="group" aria-label="表示"><button data-act="mode" data-k="${kind}" data-v="list" aria-pressed="${u.mode==="list"}">一覧</button><button data-act="mode" data-k="${kind}" data-v="card" aria-pressed="${u.mode==="card"}">カード</button></div>`;
   h+=`<div class="seg" role="group" aria-label="対象"><button data-act="onlynew" data-k="${kind}" data-v="0" aria-pressed="${!u.onlyNew}">全部</button><button data-act="onlynew" data-k="${kind}" data-v="1" aria-pressed="${u.onlyNew}">まだの物だけ</button></div></div>`;
   if(!items.length){return h+`<p class="hint">ここにある物は全部「覚えた」になっています。「全部」に切り替えると見直せます。</p>`;}
@@ -666,7 +1054,7 @@ function renderDeck(kind){
 
 /* ---------------- grammar & ngok ---------------- */
 function renderGrammar(){
-  let h=`<p class="hint">営業でよく使う形を12個。例文は🔈で聞けます。</p>`;
+  let h=`<p class="hint">営業とコーチの英語でよく使う形。例文は🔈で聞けます。</p>`;
   GRAMMAR.forEach(g=>{
     h+=`<section class="gram"><h3>${esc(g.t)}</h3><div class="pattern">${esc(g.p)}</div><p>${esc(g.d)}</p><div class="exs">`;
     g.ex.forEach(e=>h+=`<div class="ex" style="display:flex;gap:8px;align-items:flex-start">${spkBtn(e[0],1)}<div style="min-width:0"><div class="en">${esc(e[0])}</div><div class="note" style="color:var(--muted);font-size:13px">${esc(e[1])}</div></div></div>`);
@@ -689,21 +1077,22 @@ const MODES=[
  {k:"listen",t:"聞き取り",d:"お店の人のセリフやフレーズを聞いて、意味を選ぶ"},
  {k:"dict",t:"穴埋めリスニング",d:"聞いて、文の空いている語を選ぶ"},
  {k:"order",t:"並べかえ",d:"日本語に合うように英語を組み立てる"},
- {k:"ngok",t:"どっちを言う？",d:"お客さんに言っていい方を選ぶ"}
+ {k:"ngok",t:"どっちを言う？",d:"お客さんに言っていい方を選ぶ"},
+ {k:"link",t:"つながる音",d:"つながった英語を聞いて、どの文か選ぶ"}
 ];
 const LISTEN_ITEMS=()=>[...OWNER,...PHRASES];
-const isAudio=m=>m==="listen"||m==="dict";
+const isAudio=m=>m==="listen"||m==="dict"||m==="link";
 const cleanWord=w=>w.replace(/[.,!?;:"“”]/g,"");
 function poolFor(mode,pool){
-  let base= mode.startsWith("v")?VOCAB : mode==="ngok"?NGOK : mode==="order"?PHRASES.filter(p=>p.en.split(" ").length<=12) : isAudio(mode)?LISTEN_ITEMS() : PHRASES;
-  let p=base;
+  let base= mode.startsWith("v")?VOCAB : mode==="ngok"?NGOK : mode==="link"?LINK_ITEMS : mode==="order"?PHRASES.filter(p=>p.en.split(" ").length<=12) : isAudio(mode)?LISTEN_ITEMS() : PHRASES;
+  let p= mode==="link"?base : mode==="ngok"? (area()==="sales"?base:[]) : base.filter(inArea);
   if(pool==="weak") p=base.filter(x=>S.weak[x.id]);
   if(pool==="new") p=base.filter(x=>!S.known[x.id]);
   return p;
 }
 function buildTest(mode,pool){
   const p=poolFor(mode,pool); if(!p.length) return null;
-  const picks=shuffle(p).slice(0,10); const base=mode.startsWith("v")?VOCAB:mode==="ngok"?NGOK:isAudio(mode)?LISTEN_ITEMS():PHRASES;
+  const picks=shuffle(p).slice(0,10); const base=mode.startsWith("v")?VOCAB:mode==="ngok"?NGOK:mode==="link"?LINK_ITEMS:isAudio(mode)?LISTEN_ITEMS():PHRASES;
   return picks.map(x=>{
     if(mode==="ngok") return {x,opts:shuffle([{t:x.ok,ok:true},{t:x.ng,ok:false}])};
     if(mode==="dict"){
@@ -716,8 +1105,8 @@ function buildTest(mode,pool){
       return {x,blank:target.i,opts:shuffle([{t:target.w,ok:true},...wrong.map(w=>({t:w,ok:false}))])};
     }
     if(mode==="order"){const words=x.en.split(" ");return {x,tiles:shuffle(words.map((w,i)=>({w,i}))),built:[]};}
-    const field = mode==="v-jp"?"en":"jp";
-    const same = base.filter(y=>y!==x && (mode.startsWith("v")?y.c===x.c:true));
+    const field = (mode==="v-jp"||mode==="link")?"en":"jp";
+    const same = base.filter(y=>y!==x && (mode==="link"||inArea(y)) && (mode.startsWith("v")?y.c===x.c:true));
     const others = shuffle(same.length>=3?same:base.filter(y=>y!==x)).slice(0,3);
     return {x,opts:shuffle([x,...others]).map(y=>({t:y[field],ok:y===x}))};
   });
@@ -742,7 +1131,7 @@ function renderTest(){
   let h=`<div class="qbox"><div class="qhead"><span class="mono">${MODES.find(m=>m.k===mode).t}</span><span class="mono">${T.i+1} / ${T.qs.length}　正解 ${T.score}</span></div><div class="bar"><i style="width:${T.i/T.qs.length*100}%"></i></div>`;
   if(mode==="v-en") h+=`<div style="display:flex;gap:10px;align-items:center"><div class="prompt en" style="flex:1">${esc(x.en)}</div>${spkBtn(x.en)}</div>`;
   if(mode==="v-jp") h+=`<div class="prompt jpface">${esc(x.jp)}</div>`;
-  if(isAudio(mode)) h+=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" data-act="say" data-v="${esc(x.en)}">${SPK.replace('aria-hidden="true"','aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px;margin-right:6px"')}もう一度聞く</button><span class="prompt-sub">${mode==="listen"?"聞こえた英語の意味は？":"空いている所に入る語は？"}</span></div>`;
+  if(isAudio(mode)) h+=`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" data-act="say" data-v="${esc(x.en)}">${SPK.replace('aria-hidden="true"','aria-hidden="true" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px;margin-right:6px"')}もう一度聞く</button><span class="prompt-sub">${mode==="listen"?"聞こえた英語の意味は？":mode==="link"?"聞こえたのはどの文？":"空いている所に入る語は？"}</span></div>`;
   if(mode==="dict") h+=`<div class="prompt en">${x.en.split(" ").map((w,i)=>i===q.blank?(q.done?`<span class="blank">${esc(w)}</span>`:`<span class="blank">&nbsp;</span>`+esc(w.replace(/^[A-Za-z'’-]+/,""))):esc(w)).join(" ")}</div>`;
   if(mode==="ngok") h+=`<div class="prompt-sub">お客さんに言っていいのはどっち？</div>`;
   if(mode==="order"){
@@ -756,7 +1145,7 @@ function renderTest(){
   if(q.done){
     h+=`<div class="feedback ${q.res?"good":"bad"}"><b>${q.res?"正解":"ざんねん"}</b>`;
     if(mode==="ngok") h+=`<div class="en">${esc(x.ok)}</div><div>${esc(x.okjp)}</div><div class="prompt-sub">${esc(x.why)}</div>`;
-    else h+=`<div class="en">${esc(x.en)}</div><div>${esc(x.jp)}</div>${x.ex?`<div class="prompt-sub en">${esc(x.ex)}</div>`:""}${x.note?`<div class="prompt-sub">${esc(x.note)}</div>`:""}${x.reply?`<div class="prompt-sub">返し方：<span class="en">${esc(x.reply)}</span></div>`:""}`;
+    else h+=`<div class="en">${x.mark?markLink(x.mark):esc(x.en)}</div>${x.sound?`<div class="prompt-sub">${esc(x.sound)}</div>`:""}<div>${esc(x.jp)}</div>${x.ex?`<div class="prompt-sub en">${esc(x.ex)}</div>`:""}${x.note?`<div class="prompt-sub">${esc(x.note)}</div>`:""}${x.reply?`<div class="prompt-sub">返し方：<span class="en">${esc(x.reply)}</span></div>`:""}`;
     h+=`</div><button class="btn primary" data-act="tnext">${T.i+1<T.qs.length?"次へ":"結果を見る"}</button>`;
   }
   return h+`</div>`;
@@ -765,61 +1154,191 @@ function grade(q,ok){
   q.done=true; q.res=ok; const T=UI.test; if(ok){T.score++; if(S.weak[q.x.id]) delete S.weak[q.x.id];} else S.weak[q.x.id]=(S.weak[q.x.id]||0)+1; save();
 }
 
+
+/* ---------------- linking & coach ---------------- */
+function markLink(m){
+  return esc(m).replace(/\(([^)]*)\)/g,'<span class="drop">$1</span>').replace(/‿/g,'<span class="lk" aria-hidden="true">‿</span>');
+}
+function renderLink(){
+  let h=`<p class="hint">緑の <span class="lk">‿</span> の所は、語と語をつなげて1つの音のように言います。うすい字はほとんど聞こえない音。🔈で聞いて、🐢（ゆっくり）とくらべてから、まねして声に出します。聞き取りのテストは「テスト」タブの「つながる音」。</p>`;
+  LINKS.forEach((g,gi)=>{
+    h+=`<section class="gram"><h3>${gi+1}. ${esc(g.t)}</h3><p>${esc(g.d)}</p><div>`;
+    g.ex.forEach((e,i)=>{const x=LINK_ITEMS.find(y=>y.id==="k"+gi+"_"+i);
+      h+=`<div class="lkrow">${spkBtn(x.en,1)}<button class="icon sm" data-act="sayslow" data-v="${esc(x.en)}" aria-label="ゆっくり聞く" title="ゆっくり">🐢</button><div style="min-width:0"><div class="en">${markLink(x.mark)}</div><div class="sound">${esc(x.sound)}</div><div class="jp">${esc(x.jp)}</div></div></div>`;});
+    h+=`</div></section>`;
+  });
+  h+=`<section class="gram"><h3>練習のしかた</h3><p>① 🐢で1語ずつの音を確かめる → ② 🔈でつながった音を聞く → ③ 文字を見ながら同じ速さで言う → ④ 文字を見ずに言う。<br>ガーナの人の英語は1音ずつはっきり言うことが多く、つながりが少なめです（8番）。営業では自分はゆっくりはっきり、聞くときはつながった音にも慣れておく、の2つで十分です。</p></section>`;
+  return h;
+}
+/* 音読（速音読）：APU SALC の手順。録音（本物の声）と、コーチの話・自分の英語（読み上げ） */
+const MATS=[
+ ...DECK.map((d,di)=>({id:"deck"+di,area:"sales",group:"営業資料をページの順に読む",who:"営業資料（読み上げ）",title:d.title,lead:d.lead,segs:d.segs.map(x=>({en:x[0],jp:x[1],note:x[2]}))})),
+ ...(REAL?[Object.assign({id:"gh1130",real:1,area:"sales",group:"本物のガーナ英語",who:"ガーナ人のクリエイター",src:REAL.src},REAL)]:[]),
+ ...REC.map(r=>Object.assign({real:1,area:"soccer",group:"本物の声（練習場の録音）"},r)),
+ Object.assign({id:"me1",area:"soccer",group:"自分の英語",who:"自分（読み上げ）"},MINE),
+ ...COACH.map((c,ci)=>({id:"tts"+ci,area:"soccer",group:"コーチの話（読み上げ）",who:"コーチ（名前は外してある）",title:c.t,lead:c.lead,segs:c.s.map(x=>({en:x[0],jp:x[1]})),key:c.key}))
+];
+const STEPS=[
+ {t:"文字を見ずに聞く",d:"文字は見ないで通して聞きます。だいたい何の話かを考えながら。"},
+ {t:"意味を確かめる",d:"英語と日本語を見て、意味を確かめます。知らない語はメモ。英語は黙読します。"},
+ {t:"日本語を音読してタイム",d:"日本語を声に出して読み、時間を計ります。この時間×1.5が英語の目標タイムです。"},
+ {t:"英語を音読（1回目）",d:"練習せずに、英語をそのまま音読して時間を計ります。目標を切れたら、次は「音声より速く読み終える」が目標。"},
+ {t:"練習",d:"①1文ずつリピート ②音声と同時に読む（オーバーラッピング）③文字なしで少し遅れて追う（シャドーイング）。音のつながり・区切り・強弱を意識して、納得いくまで。"},
+ {t:"英語を音読（2回目）",d:"もう一度時間を計ります。"},
+ {t:"文字を閉じて聞く",d:"文字を閉じて通して聞き、内容を確かめます。最初より遅く聞こえたら成功。"}
+];
+const P={m:null,step:0,link:false,play:null,cur:null,phase:"",sw:null};
+let pTimer=null;
+function area(){ return S.area==="soccer"?"soccer":"sales"; }
+function recOf(m){ S.ondoku=S.ondoku||{}; return S.ondoku[m.id]=S.ondoku[m.id]||{}; }
+const fmt=t=>(Math.round(t*10)/10).toFixed(1);
+function swStop(keep){
+  if(!P.sw) return; const t=(Date.now()-P.sw.t0)/1000, k=P.sw.kind; P.sw=null;
+  if(!keep||!P.m) return; const r=recOf(P.m); r[k]=t;
+  if(k!=="jp"){ r.hist=(r.hist||[]).concat([{d:new Date().toISOString().slice(0,10),k,t:Math.round(t*10)/10}]).slice(-12); r.best=Math.min(r.best||1e9,t); }
+  save();
+}
+setInterval(()=>{ if(P.sw){ const el=document.getElementById("swt"); if(el) el.textContent=fmt((Date.now()-P.sw.t0)/1000); } },100);
+function audioLen(m){ return m.real? m.segs[m.segs.length-1].e-m.segs[0].s : null; }
+/* 音のつながりの目安を自動で付ける（子音→母音、t/d→you、同じ子音） */
+function autoLink(en){
+  const w=en.split(" "); let out=esc(w[0]);
+  for(let i=1;i<w.length;i++){
+    const a=w[i-1].toLowerCase().replace(/[’']/g,""), b=w[i].toLowerCase(); let j=false;
+    if(/[a-z]$/.test(a)){
+      if(/[bcdfgklmnpstvxz]$/.test(a)&&/^[aeio]/.test(b)) j=true;
+      else if(/[td]$/.test(a)&&/^you/.test(b)) j=true;
+      else if(a.slice(-1)===b[0]&&/[bcdfgklmnpstvz]/.test(b[0])) j=true;
+    }
+    out+=(j?'<span class="lk" aria-hidden="true">‿</span>':" ")+esc(w[i]);
+  }
+  return out;
+}
+function pStep(i){
+  const m=P.m, mode=P.play; if(!m||!mode) return;
+  if(i>=m.segs.length){ P.play=null; P.cur=null; P.phase=""; render(); toast("最後まで読みました"); return; }
+  P.cur=i; P.phase="listen"; render();
+  const x=m.segs[i];
+  const after=()=>{ if(P.play!==mode) return;
+    if(mode==="repeat"){ P.phase="say"; render(); const len=x.e!=null?(x.e-x.s)*1000:x.en.split(" ").length*430; pTimer=setTimeout(()=>pStep(i+1),(len*1.15+700)*(S.slow?1.35:1)); }
+    else pTimer=setTimeout(()=>pStep(i+1), m.real?0:200);
+  };
+  if(m.real) playRange(m.src,x.s,x.e,after); else say(x.en,after);
+}
+function sentList(m,opt){
+  let h=`<div class="sents">`;
+  m.segs.forEach((x,i)=>{
+    const now=P.cur===i, hideEn=opt.hide&&!(opt.showNow&&now);
+    h+=`<div class="sent${now?" now":""}"><button class="icon sm" data-act="pseg" data-v="${i}" aria-label="この文を聞く">${SPK}</button><div style="min-width:0">`;
+    if(opt.en) h+= hideEn?`<div class="en" style="color:var(--muted)">${i+1}. ・・・</div>`:`<div class="en">${P.link?autoLink(x.en):esc(x.en)}</div>`;
+    if(opt.jp) h+=`<div class="jp">${esc(x.jp)}</div>`;
+    if(opt.note&&x.note) h+=`<div class="note">${esc(x.note)}</div>`;
+    if(opt.note&&x.unsure) h+=`<div class="note">聞き違いかもしれない行</div>`;
+    h+=`</div></div>`;
+  });
+  return h+`</div>`;
+}
+function swBox(kind){
+  const r=recOf(P.m), run=P.sw&&P.sw.kind===kind, val=r[kind];
+  return `<div class="sw"><span id="swt" class="swt">${run?fmt((Date.now()-P.sw.t0)/1000):val!=null?fmt(val):"0.0"}</span><span>秒</span><button class="btn ${run?"":"primary"}" data-act="sw" data-v="${kind}">${run?"読み終わった（止める）":val!=null?"もう一度計る":"読み始める"}</button></div>`;
+}
+function goalLine(kind){
+  const r=recOf(P.m), goal=r.jp!=null?r.jp*1.5:null, t=r[kind], al=audioLen(P.m);
+  if(goal==null) return `<p class="goal">先に3の「日本語の音読」で目標タイムを出すと、ここで比べられます。</p>`;
+  let h=`<p class="goal">目標 <b>${fmt(goal)}秒</b>（日本語 ${fmt(r.jp)}秒 × 1.5）`;
+  if(al) h+=`　音声の長さ ${fmt(al)}秒`;
+  if(t!=null){ h+= t<=goal?`<br>${fmt(t)}秒で<b>目標達成</b>。${al?(t<=al?"音声より速く読めました。":"次は音声より速く（"+fmt(al)+"秒以内）。"):""}`:`<br>${fmt(t)}秒。目標まであと ${fmt(t-goal)}秒。`; }
+  return h+`</p>`;
+}
+function playBtn(mode,label){ return `<button class="btn${P.play===mode?"":" primary"}" data-act="pplay" data-v="${mode}">${P.play===mode?"止める":label}</button>`; }
+function renderMat(){
+  const m=P.m, st=P.step, r=recOf(m);
+  let h=`<button class="btn" data-act="mback">← 一覧へ</button><h2 class="mtitle">${esc(m.title)}</h2><p class="hint" style="margin:0">${esc(m.who)}・${m.segs.length}文${m.real?"・本物の声":"・読み上げの声"}</p>`;
+  if(m.lead) h+=`<p class="hint">${esc(m.lead)}</p>`;
+  const doneTo={0:1,1:1,2:r.jp!=null,3:r.en1!=null,4:0,5:r.en2!=null,6:r.slower};
+  h+=`<div class="steps" role="group" aria-label="手順">${STEPS.map((x,i)=>`<button class="${doneTo[i]&&i!==st&&(i>1)?"done":""}" data-act="mstep" data-v="${i}" aria-pressed="${i===st}" aria-label="${i+1}. ${x.t}">${i+1}</button>`).join("")}</div>`;
+  h+=`<section class="panel"><h2>${st+1}. ${STEPS[st].t}</h2><p class="lead">${STEPS[st].d}</p>`;
+  const state=P.play?`<p class="hint" style="margin:0">${P.cur!=null?(P.cur+1)+" / "+m.segs.length+"　":""}${P.phase==="say"?"<b>まねして言う</b>":"聞いて…"}</p>`:"";
+  if(st===0){ h+=`<div>${playBtn("whole","通して聞く")}</div>`+state; }
+  if(st===1){ h+=`<div><button class="btn" data-act="mlink" aria-pressed="${P.link}">${P.link?"つながりを消す":"つながりを表示（目安）"}</button></div>`+sentList(m,{en:1,jp:1,note:1}); if(m.points) m.points.forEach(p=>h+=`<div class="tip"><b style="font-size:14px">${esc(p[0])}</b><p>${esc(p[1])}</p></div>`); if(m.key) h+=`<div class="keys">この話の表現：${m.key.map(k=>`<b>${esc(k)}</b>`).join("　")}</div>`; }
+  if(st===2){ h+=swBox("jp")+goalLine("jp").replace(/<br>.*<\/p>$/,"</p>")+`<div class="sents">${m.segs.map(x=>`<div class="sent" style="grid-template-columns:1fr"><div class="en" style="font-weight:400">${esc(x.jp)}</div></div>`).join("")}</div>`; }
+  if(st===3||st===5){ const k=st===3?"en1":"en2"; h+=swBox(k)+goalLine(k)+sentList(m,{en:1}); if(st===5&&r.hist&&r.hist.length) h+=`<div class="keys">これまで：${r.hist.slice(-6).map(x=>`${x.d.slice(5)} ${x.k==="en1"?"1回目":"2回目"} <b>${x.t}秒</b>`).join("　")}</div>`; }
+  if(st===4){ h+=`<div style="display:flex;gap:8px;flex-wrap:wrap">${playBtn("repeat","① 1文ずつリピート")}${playBtn("overlap","② 同時に読む")}${playBtn("shadow","③ シャドーイング")}</div><div><button class="btn" data-act="mlink" aria-pressed="${P.link}">${P.link?"つながりを消す":"つながりを表示（目安）"}</button></div>`+state+sentList(m,{en:1,hide:P.play==="shadow",showNow:false}); }
+  if(st===6){ h+=`<div>${playBtn("whole","通して聞く")}</div>`+state+`<p class="lead" style="margin:0">最初に聞いたときより、遅く聞こえましたか？</p><div style="display:flex;gap:8px"><button class="btn primary" data-act="slower" data-v="1">遅く聞こえた</button><button class="btn" data-act="slower" data-v="0">まだ速い</button></div>${r.done?`<p class="hint" style="margin:0">成功 ${r.done}回（最後 ${esc(r.last||"")}）</p>`:""}`; }
+  h+=`</section><div class="navrow"><button class="btn" data-act="mstep" data-v="${Math.max(0,st-1)}" ${st===0?"disabled":""}>前へ</button><span class="hint" style="margin:0;align-self:center">「ゆっくり」で0.75倍</span><button class="btn primary" data-act="mstep" data-v="${Math.min(6,st+1)}" ${st===6?"disabled":""}>次へ</button></div>`;
+  return h;
+}
+function renderOndoku(){
+  if(P.m) return renderMat();
+  let h=`<p class="hint">APU SALC の「速音読」の手順で練習します。①聞く → ②意味 → ③日本語のタイム → ④英語1回目 → ⑤練習（リピート・同時読み・シャドーイング）→ ⑥英語2回目 → ⑦文字なしで聞く。1日30分ほどを続けると、3か月ほどで英語が速く感じなくなると言われています。</p>`;
+  let g="";
+  MATS.forEach((m,i)=>{
+    if(m.area!==area()) return;
+    if(m.group!==g){ g=m.group; h+=`<div class="mgroup">${esc(g)}</div>`; }
+    const r=(S.ondoku||{})[m.id];
+    h+=`<button class="matcard" data-act="mopen" data-v="${i}"><span class="badge${m.real?" real":""}">${m.real?"本物の声":"読み上げ"}</span><b>${esc(m.title)}</b><span class="who">${esc(m.who)}・${m.segs.length}文${m.real?"・"+fmt(audioLen(m))+"秒":""}</span>${r&&r.best?`<span class="rec">ベスト ${fmt(r.best)}秒${r.jp!=null?"（目標 "+fmt(r.jp*1.5)+"秒）":""}${r.done?"・成功 "+r.done+"回":""}</span>`:""}</button>`;
+  });
+  return h;
+}
+
 /* ---------------- render & events ---------------- */
 function render(){
   renderStamps();
   const v=document.getElementById("view");
-  v.innerHTML = S.tab==="vocab"?renderDeck("vocab") : S.tab==="phrase"?renderDeck("phrase") : S.tab==="grammar"?renderGrammar() : S.tab==="ngok"?renderNgok() : S.tab==="listen"?renderListen() : renderTest();
+  v.innerHTML = S.tab==="vocab"?renderDeck("vocab") : S.tab==="phrase"?renderDeck("phrase") : S.tab==="grammar"?renderGrammar() : S.tab==="ngok"?renderNgok() : S.tab==="listen"?renderListen() : S.tab==="link"?renderLink() : S.tab==="ondoku"||S.tab==="coach"?renderOndoku() : renderTest();
 }
 
 /* ---------------- listening tab ---------------- */
-const L={set:REAL?"real":"owner",sub:"after",rep:1,idx:0,playing:false,phase:"",hide:true,shown:{},whole:false,cur:null};
+const L={set:"owner",sub:"after",rep:1,idx:0,playing:false,phase:"",hide:true,shown:{},whole:false,cur:null};
 let playTimer=null;
-function listenList(){return L.set==="real"&&REAL?REAL.segs:L.set==="owner"?OWNER:L.set==="phrase"?PHRASES:NGOK.map(n=>({id:n.id,en:n.ok,jp:n.okjp}));}
+function listenList(){return area()==="soccer"?PHRASES.filter(isSoccer):L.set==="owner"?OWNER:L.set==="phrase"?PHRASES:NGOK.map(n=>({id:n.id,en:n.ok,jp:n.okjp}));}
 
-/* 本物の音声：区間を切って鳴らす */
-let realAudio=null, segEnd=null, segCb=null;
-let audioReady=null;
-/* 音声を丸ごと読み込んでから鳴らす（どのサーバーでも途中から再生できるように） */
-function withAudio(fn){
-  const a=audioEl(); if(!a) return;
-  if(!audioReady){
-    audioReady=fetch(REAL.src).then(r=>{if(!r.ok) throw 0; return r.blob();}).then(b=>{a.src=URL.createObjectURL(b); return new Promise(res=>{a.addEventListener("loadedmetadata",()=>res(),{once:true}); a.load();});}).catch(()=>{audioReady=null; toast("音声を読み込めませんでした");throw 0;});
+/* 本物の音声：区間を切って鳴らす（録音ごとに丸ごと読み込んでから。どのサーバーでも途中から再生できるように） */
+let realAudio=null, segEnd=null, segCb=null, audioNow=null;
+const audioReady={};
+function withAudio(src,fn){
+  const a=audioEl();
+  if(!audioReady[src]){
+    audioReady[src]=fetch(src).then(r=>{if(!r.ok) throw 0; return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>{delete audioReady[src]; toast("音声を読み込めませんでした"); throw 0;});
     toast("音声を読み込んでいます…");
   }
-  audioReady.then(()=>fn(a)).catch(()=>{});
+  audioReady[src].then(url=>{
+    if(audioNow===src) return fn(a);
+    audioNow=src; a.src=url;
+    a.addEventListener("loadedmetadata",()=>fn(a),{once:true}); a.load();
+  }).catch(()=>{});
 }
 function audioEl(){
-  if(!REAL) return null;
   if(!realAudio){
     realAudio=new Audio(); realAudio.preload="auto";
-    realAudio.addEventListener("timeupdate",()=>{ if(segEnd!==null&&realAudio.currentTime>=segEnd){ realAudio.pause(); segEnd=null; const cb=segCb; segCb=null; L.cur=null; if(cb) cb(); else render(); } });
-    realAudio.addEventListener("ended",()=>{ segEnd=null; L.whole=false; L.cur=null; const cb=segCb; segCb=null; if(cb) cb(); else render(); });
+    realAudio.addEventListener("timeupdate",()=>{ if(segEnd!==null&&realAudio.currentTime>=segEnd){ realAudio.pause(); segEnd=null; const cb=segCb; segCb=null; if(cb) cb(); else render(); } });
+    realAudio.addEventListener("ended",()=>{ segEnd=null; const cb=segCb; segCb=null; if(cb) cb(); else render(); });
     realAudio.addEventListener("error",()=>toast("音声を読み込めませんでした"));
   }
   return realAudio;
 }
-function playSeg(x,cb){
-  try{speechSynthesis.cancel();}catch(e){}
-  L.whole=false; L.cur=x.id;
-  withAudio(a=>{
-    if(L.cur!==x.id) return;
-    segCb=cb||null; segEnd=x.e+0.15;
+let playGen=0;
+function playRange(src,s,e,cb){
+  try{speechSynthesis.cancel();}catch(err){}
+  const my=++playGen;
+  withAudio(src,a=>{
+    if(my!==playGen) return;
+    segCb=cb||null; segEnd=e+0.15;
     a.playbackRate=S.slow?0.75:1;
-    a.currentTime=Math.max(0,x.s-0.1);
+    a.currentTime=Math.max(0,s-0.1);
     const p=a.play(); if(p&&p.catch) p.catch(()=>toast("再生できませんでした。もう一度押してください"));
   });
 }
-function stopAudio(){ if(realAudio){realAudio.pause();} segEnd=null; segCb=null; L.whole=false; L.cur=null; }
-function stopPlay(){L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){} stopAudio();}
+function stopAudio(){ playGen++; if(realAudio){realAudio.pause();} segEnd=null; segCb=null; L.whole=false; L.cur=null; }
+function stopPlay(){P.play=null;P.cur=null;P.phase="";clearTimeout(pTimer);L.playing=false;L.phase="";clearTimeout(playTimer);sayToken++;try{speechSynthesis.cancel();}catch(e){} stopAudio();}
 function playStep(){
   clearTimeout(playTimer);
   const list=listenList(); if(L.idx>=list.length){stopPlay();L.idx=0;render();toast("最後まで聞きました");return;}
   const x=list[L.idx]; let left=L.rep;
-  const speak=(t,cb)=> (L.set==="real"&&REAL) ? playSeg(x,cb) : say(t,cb);
+  const speak=(t,cb)=> say(t,cb);
   const once=()=>{L.phase="listen";render();speak(x.en,()=>{left--; if(!L.playing) return; if(left>0){playTimer=setTimeout(once,600);return;}
     L.phase="repeat";render();
-    const words=x.en.split(" ").length; const pause=(L.set==="real"&&x.e? Math.max(1800,(x.e-x.s)*1000*0.9) : Math.max(1800,words*520))*(S.slow?1.35:1);
+    const words=x.en.split(" ").length; const pause=Math.max(1800,words*520)*(S.slow?1.35:1);
     playTimer=setTimeout(()=>{if(!L.playing) return; L.idx++; playStep();},pause);});};
   once();
 }
@@ -833,35 +1352,21 @@ function voicePanel(){
   else if(!has("wa")) h+=`<p class="lead">この端末にはアフリカ英語の声がまだありません。<br>・Android：設定 →「音声出力（テキスト読み上げ）」→ Google 音声サービス → 音声データをインストール → 英語（ナイジェリア）を入れる<br>・PC：Microsoft Edge で開くと、ナイジェリアやケニアの声が出ます<br>・iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 で、南アフリカなどの声を足せます（ナイジェリアは無いことが多い）<br>入れたら、このページを開き直してください。</p>`;
   return h+`</section>`;
 }
-function realPanel(){
-  if(!REAL) return "";
-  if(!audioReady) setTimeout(()=>withAudio(()=>{}),0);
-  let h=`<section class="panel"><h2>本物のガーナ英語：${esc(REAL.title)}</h2><p class="lead">${esc(REAL.lead)}まず文字を見ずに通して聞き、次に1文ずつ聞いて、押して答え合わせ。「ゆっくり」にすると0.75倍で流れます。</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="rwhole">${L.whole?"止める":"通して聞く（1分50秒）"}</button><button class="btn" data-act="lhide" aria-pressed="${L.hide}">${L.hide?"文字を全部出す":"文字を隠す"}</button></div><div class="list">`;
-  REAL.segs.forEach((o,i)=>{
-    const open=!L.hide||L.shown[o.id]; const now=L.cur===o.id;
-    h+=`<div class="row" style="grid-template-columns:auto 1fr"><button class="icon" data-act="rseg" data-v="${i}" aria-label="この文を聞く" style="${now?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}">${SPK}</button><button class="reveal" data-act="lshow" data-v="${o.id}" aria-expanded="${!!open}"><span class="mono" style="color:var(--muted)">${Math.floor(o.s/60)}:${String(Math.floor(o.s%60)).padStart(2,"0")}${o.unsure?"　聞き違いかも":""}</span><span class="en ${open?"":"hide"}" style="font-weight:600">${esc(o.en)}</span>${open?`<span class="jp" style="font-size:13.5px;color:var(--muted)">${esc(o.jp)}</span>`:`<span style="font-size:12.5px;color:var(--muted)">聞いてから押すと文字が出る</span>`}</button>`;
-    if(open&&o.note) h+=`<div class="detail"><div class="note">${esc(o.note)}</div></div>`;
-    h+=`</div>`;
-  });
-  h+=`</div><div class="tip" style="border-top:0;padding-top:4px"><b>この人の話し方で気づくこと</b></div>`;
-  REAL.points.forEach(p=>h+=`<div class="tip"><b style="font-size:14px">${esc(p[0])}</b><p>${esc(p[1])}</p></div>`);
-  return h+`</section>`;
-}
 function renderListen(){
-  let h=realPanel()+voicePanel();
+  let h=`<p class="hint">録音（本物の声）・営業資料・コーチの話を通して練習するのは「音読」タブ。ここは短い1文ずつの聞き流しと、聞き取りのコツです。</p>`+voicePanel();
   // 聞き流し・シャドーイング
   const list=listenList(); if(L.idx>=list.length) L.idx=0; const x=list[L.idx];
   const showEn = L.sub==="always" || (L.sub==="after"&&L.phase==="repeat");
   const showJp = showEn && L.sub!=="never";
   h+=`<section class="panel"><h2>聞き流し・シャドーイング</h2><p class="lead">英語が流れたあと、少し間があきます。その間に同じように声に出してまねします。字幕は「あとで出す」から始めて、慣れたら「出さない」に。</p>
-  <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="聞く物" style="flex-wrap:wrap">${REAL?`<button data-act="lset" data-v="real" aria-pressed="${L.set==="real"}">本物の音声</button>`:""}<button data-act="lset" data-v="owner" aria-pressed="${L.set==="owner"}">相手のセリフ</button><button data-act="lset" data-v="phrase" aria-pressed="${L.set==="phrase"}">自分のフレーズ</button><button data-act="lset" data-v="ok" aria-pressed="${L.set==="ok"}">言いすぎOK文</button></div></div>
+  ${area()==="soccer"?`<p class="lead" style="margin:0">「練習場で」のフレーズを流します。</p>`:`<div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="聞く物" style="flex-wrap:wrap"><button data-act="lset" data-v="owner" aria-pressed="${L.set==="owner"}">相手のセリフ</button><button data-act="lset" data-v="phrase" aria-pressed="${L.set==="phrase"}">自分のフレーズ</button><button data-act="lset" data-v="ok" aria-pressed="${L.set==="ok"}">言いすぎOK文</button></div></div>`}
   <div class="toolbar" style="margin:0"><div class="seg" role="group" aria-label="字幕"><button data-act="lsub" data-v="after" aria-pressed="${L.sub==="after"}">字幕あとで</button><button data-act="lsub" data-v="always" aria-pressed="${L.sub==="always"}">ずっと</button><button data-act="lsub" data-v="never" aria-pressed="${L.sub==="never"}">出さない</button></div><div class="seg" role="group" aria-label="回数"><button data-act="lrep" data-v="1" aria-pressed="${L.rep===1}">1回</button><button data-act="lrep" data-v="2" aria-pressed="${L.rep===2}">2回ずつ</button></div></div>
   <div class="player"><div class="screen" aria-live="polite"><span class="mono state">${L.idx+1} / ${list.length}　${L.phase==="listen"?"聞いて…":L.phase==="repeat"?"まねして言う":"止まっています"}</span>`;
   if(L.sub==="never") h+=`<div class="en ${L.playing?"veil":""}">${L.playing?"・・・":esc(x.en)}</div>${L.playing?"":`<div>${esc(x.jp)}</div>`}`;
   else h+=`<div class="en ${showEn||!L.playing?"":"veil"}">${esc(x.en)}</div>${showJp||!L.playing?`<div>${esc(x.jp)}</div>`:""}`;
   h+=`</div><div class="cardctl"><button class="btn" data-act="lprev">前へ</button><button class="btn primary" data-act="lplay">${L.playing?"止める":"再生"}</button><button class="btn" data-act="lnext">次へ</button></div></div></section>`;
-  // 相手のセリフ
+  // 相手のセリフ（営業のときだけ）
+  if(area()==="sales"){
   h+=`<section class="panel"><h2>お店の人が言いそうなこと</h2><p class="lead">🔈で聞いて、何と言ったか考えてから行を押すと、文字と返し方が出ます。ガーナ英語の言い回しも混ぜてあります。</p><div class="toolbar" style="margin:0"><div class="seg" role="group"><button data-act="lhide" aria-pressed="${L.hide}">文字を隠す</button></div></div><div class="list">`;
   OWNER.forEach(o=>{
     const open=!L.hide||L.shown[o.id];
@@ -870,6 +1375,7 @@ function renderListen(){
     h+=`</div>`;
   });
   h+=`</div></section>`;
+  }
   // なまりのコツ
   h+=`<section class="panel"><h2>ガーナ英語の聞き取りのコツ</h2><p class="lead">よく言われる特徴です（人によって違います）。読み上げの声は本物のガーナなまりと同じではないので、実際の会話を聞くときの手がかりにしてください。カタカナは聞こえ方の目安です。</p>`;
   ACCENT.forEach(t=>{
@@ -883,8 +1389,18 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]"); if(!b) return;
   const a=b.dataset.act, v=b.dataset.v, k=b.dataset.k;
   if(a==="say"){say(v);return;}
+  if(a==="sayslow"){sayRate=0.55;say(v);return;}
+  if(a==="mopen"){stopPlay(); P.m=MATS[+v]; P.step=0; P.link=false; window.scrollTo({top:0});}
+  if(a==="mback"){stopPlay(); swStop(false); P.m=null; window.scrollTo({top:0});}
+  if(a==="mstep"){stopPlay(); swStop(false); P.step=+v; window.scrollTo({top:0});}
+  if(a==="mlink"){P.link=!P.link;}
+  if(a==="pplay"){ const was=P.play===v; stopPlay(); if(!was){P.play=v; pStep(0); return;} }
+  if(a==="pseg"){ stopPlay(); const m=P.m, x=m.segs[+v]; P.cur=+v; if(m.real) playRange(m.src,x.s,x.e,()=>{P.cur=null;render();}); else say(x.en,()=>{P.cur=null;render();}); }
+  if(a==="sw"){ if(P.sw&&P.sw.kind===v) swStop(true); else {swStop(false); P.sw={kind:v,t0:Date.now()};} }
+  if(a==="slower"){ const r=recOf(P.m); r.slower=v==="1"; r.done=(r.done||0)+(v==="1"?1:0); r.last=new Date().toISOString().slice(0,10); save(); toast(v==="1"?"成功！また別の日にもう一周":"また明日、練習から"); }
   if(a==="speed"){S.slow=v==="1";save();renderStamps();return;}
-  if(a==="tab"){stopPlay();S.tab=v;save();render();window.scrollTo({top:0});return;}
+  if(a==="area"){stopPlay();swStop(false);S.area=v;save();P.m=null;UI.vocab.f=UI.phrase.f=-1;UI.vocab.i=UI.phrase.i=0;UI.test=null;}
+  if(a==="tab"){stopPlay();swStop(false);S.tab=v;save();render();window.scrollTo({top:0});return;}
   if(a==="filter"){UI[k].f=+v;UI[k].i=0;UI[k].flip=false;}
   if(a==="mode"){UI[k].mode=v;UI[k].flip=false;}
   if(a==="onlynew"){UI[k].onlyNew=v==="1";UI[k].i=0;UI[k].flip=false;}
@@ -923,9 +1439,7 @@ document.addEventListener("click",e=>{
   if(a==="lprev"){L.idx=Math.max(0,L.idx-1); if(L.playing){playStep();return;}}
   if(a==="lnext"){L.idx=Math.min(listenList().length-1,L.idx+1); if(L.playing){playStep();return;}}
   if(a==="lhide"){L.hide=!L.hide; L.shown={};}
-  if(a==="lshow"){L.shown[v]=!L.shown[v]; if(L.shown[v]&&v[0]==="o"){const o=OWNER.find(x=>x.id===v); if(o) say(o.en);}}
-  if(a==="rseg"){stopPlay(); playSeg(REAL.segs[+v]);}
-  if(a==="rwhole"){ if(L.whole){stopPlay();} else {stopPlay(); L.whole=true; withAudio(au=>{ if(!L.whole) return; au.playbackRate=S.slow?0.75:1; au.currentTime=0; const p=au.play(); if(p&&p.catch) p.catch(()=>{L.whole=false;toast("再生できませんでした");render();}); }); } }
+  if(a==="lshow"){L.shown[v]=!L.shown[v]; if(L.shown[v]&&v[0]==="o"){const o=OWNER.find(x=>x.id===v); if(o) say(o.en);} if(L.shown[v]&&v[0]==="c"){const o=COACH_LINES.find(x=>x.id===v); if(o) say(o.en);}}
   render();
 });
 render();

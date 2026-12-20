@@ -1,5 +1,5 @@
 // 店まわり英語帳：一度開けば電波が無くても使えるようにする
-const CACHE = "misemawari-20261217165502";
+const CACHE = "misemawari-20261220183038";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./voice-1130.mp4", "./calc/"];
 
 self.addEventListener("install", e => {
