@@ -1531,7 +1531,7 @@ function voicePanel(){
   const v=currentVoice(); const has=k=>voicesFor(k).length>0;
   const sel=S.accent||"wa";
   const vx=S.vox||"gh";
-  let h=`<section class="panel"><h2>読む声</h2><p class="lead">上の「声」で切り替えます。<br>・ガーナ寄り：ガーナの声は無いので、いちばん近いナイジェリア英語の声<br>・ドイツなまり：ドイツ語の声に英語を読ませた声（コーチの英語に近い）<br>・アメリカ：アメリカ英語の声<br>・端末：スマホに入っている声（下で選ぶ）<br>3つの声は前もって作った音声なので、どのスマホでも同じ声です。</p>${vx!=="dev"?`<div><button class="btn primary" data-act="savevox">この声を電波なしでも使えるように保存</button></div>${(S.saved||{})[vx]?`<p class="hint" style="margin:0">保存済み（${esc(S.saved[vx])}）。教材を足したらもう一度押してください。</p>`:`<p class="hint" style="margin:0">1つの声で 10MB ほど。Wi-Fi のときに。</p>`}`:""}</section>`;
+  let h=`<section class="panel"><h2>読む声</h2><p class="lead">上の「声」で切り替えます。<br>・ガーナ寄り：ガーナの声は無いので、いちばん近いナイジェリア英語の声<br>・ドイツなまり：ドイツ語の声に英語を読ませた声（コーチの英語に近い）<br>・アメリカ：アメリカ英語の声<br>・端末：スマホに入っている声（下で選ぶ）<br>3つの声は前もって作った音声なので、どのスマホでも同じ声です。</p>${vx!=="dev"?`<div><button class="btn primary" data-act="savevox">この声を電波なしでも使えるように保存</button></div>${(S.saved||{})[vx]?`<p class="hint" style="margin:0">保存済み（${esc(S.saved[vx])}）。教材を足したらもう一度押してください。</p>`:`<p class="hint" style="margin:0">1つの声で 25MB ほど。Wi-Fi のときに。</p>`}`:""}</section>`;
   if(vx!=="dev") return h;
   h+=`<section class="panel"><h2>端末の声のなまりを選ぶ</h2><p class="lead">この端末に入っている英語の声から選びます。ガーナの声はほとんどの端末に無いので、近い西アフリカ（ナイジェリア）の声を使います。</p><div class="voices" role="group" aria-label="なまり">`;
   ACCENTS.forEach(a=>{const n=voicesFor(a.k).length; h+=`<button class="chip" data-act="accent" data-v="${a.k}" aria-pressed="${sel===a.k}" ${n?"":"disabled"}>${a.t}${n?"":"（無し）"}</button>`;});
